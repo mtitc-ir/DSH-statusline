@@ -100,6 +100,31 @@ The strip writes down the figure the lane is drawing: `decodeTokens / decodeMs` 
 
 Off by default, because the composer already draws the harness's own context ring. Turn on **context gauge** in Settings → Plugins and the strip adds a compact fuel gauge to the right-hand cluster: a 22×6 runway, a fill proportional to `contextPressure`, and the percentage. It is a reading, not decoration, so the fill is semantic: the accent while there is room, amber from 75%, red from 90% — and those colours never theme, because a warning that recolours itself stops being a warning. The tooltip carries the absolute pair (`32% (41.0k / 128.0k)`). It is also in the settings preview, so you can see it before switching it on.
 
+### The compaction marker
+
+At the head of the same cluster there is a small square that answers one question: *is it time to compact?* Its thresholds are the room left, not the room used, and they follow the harness's own compaction behaviour — so the marker lights up when the composer's `compact` would actually do something.
+| context used | square | behaviour | tooltip |
+|---|---|---|---|
+| under 20% | — | nothing is drawn | — |
+| 20% – 25% | amber | slow pulse (2.4 s) | `context filling — compacting soon` |
+| 25% and over | red | blink (0.85 s decay) | `Compacting Required` |
+
+Three decisions worth knowing, because each one looks arbitrary until it is not:
+
+- **Nothing below 20%.** A permanent green dot on every session is the status-bar equivalent of a car that never stops beeping: after a day it reads as decoration, and the one time it turns amber you are already blind to it. The marker appears when there is something to say, and until then the strip is exactly as quiet as it was.
+- **The red band blinks; the amber band does not blink hard.** A pulse says *approaching*; a blink says *act*. If both blinked, the eye would rank them as two equally urgent alarms.
+- **The colour is a fixed literal, not a palette variable.** Amber `#ffc400`, red `#ff3b30` — the same two the context gauge uses above, and for the same reason. On the default blue palette a themed warning is blue, indistinguishable from every other accent on the strip, and on the red `blood` palette it is a red dot warning you that red is bad situation. A warning that recolours itself stops being one. Everything else in this plugin follows the palette; these two do not, on purpose.
+
+The marker is a **square**, not the round bead the flow lane uses. Shape carries meaning even when colour does not reach the reader — a red-green colour-blind reader sees a blinking square where a dimmed green dot would be invisible, and so does someone with the strip at 20% opacity in a screenshot.
+
+Accessibility and reduced motion:
+
+- `role="img"` with the full sentence as `aria-label`, and the same sentence as the `title` tooltip, so hovering answers *why* and not just *how much*.
+- Under `prefers-reduced-motion: reduce` the blinking stops and the square stays a solid red. The state is still readable; only the motion is gone. A warning that strobes is a warning someone has to look away from.
+- In **pixel** mode the animation steps at a low frame rate instead of easing, the same treatment every other motion on the strip gets.
+
+The marker is **not** behind. A warning you have to switch on is not a warning, and the cost is eight pixels.
+
 ## Interactions
 
 Every tool button in the card reads as **the state it is in**, and a latched toggle wears the accent colour: `fx on` glowing means the effects are running, `fx off` greyed means they are suppressed. The label is always the current state, never the action; the action is in the tooltip. (This is a correction: `fx off` used to be the *action* label, so a strip with the effects running said "fx off" and read as its own opposite.)

@@ -107,6 +107,26 @@ window.__ModuleLoader__.load({
       '.dsh-sb-shell [data-sb] .sb-ctx.warn .sb-ctx-fill{background:#ffc400}' +
       '.dsh-sb-shell [data-sb] .sb-ctx.bad .sb-ctx-fill{background:#ff5252}' +
       '.dsh-sb-shell [data-sb] .sb-ctx-v{font-size:10px;line-height:1;opacity:.78;min-width:3ch;text-align:right}' +
+      /* ---- the compaction marker --------------------------------------------
+         A square, not the strip's usual round bead: shape carries the warning
+         when the colour does not. Below the amber line no element is rendered at
+         all, so the `.ok` rule is only a colour for the state the marker never
+         draws itself in - kept so a class lookup cannot miss.
+         Blink is a hard steps() decay because this one says *act*; the amber band
+         only pulses, which says *approaching*. Pixel mode steps both more slowly
+         rather than easing them, and reduced motion drops the animation entirely,
+         leaving a solid red square: a warning that strobes is a warning someone
+         has to look away from. */
+      '.dsh-sb-shell [data-sb] .sb-ctxmark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:11px;height:11px;margin:0 1px;cursor:help}' +
+      '.dsh-sb-shell [data-sb] .sb-ctxmark-dot{display:block;width:7px;height:7px;border-radius:1.5px;background:currentColor}' +
+      '.dsh-sb-shell [data-sb] .sb-ctxmark.ok{color:#00e676;opacity:.62}' +
+      '.dsh-sb-shell [data-sb] .sb-ctxmark.warn{color:#ffc400;opacity:1;animation:sb-ctxmark-pulse 2.4s ease-in-out infinite}' +
+      '.dsh-sb-shell [data-sb] .sb-ctxmark.danger{color:#ff3b30;opacity:1;box-shadow:0 0 7px rgba(255,59,48,.55);animation:sb-ctxmark-blink .85s steps(2,jump-none) infinite}' +
+      '@keyframes sb-ctxmark-pulse{0%,100%{opacity:.75}50%{opacity:1}}' +
+      '@keyframes sb-ctxmark-blink{0%,100%{opacity:1}50%{opacity:.12}}' +
+      '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctxmark.warn{animation:sb-ctxmark-pulse 1.4s steps(2,jump-none) infinite}' +
+      '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctxmark.danger{animation:sb-ctxmark-blink 1.1s steps(2,jump-none) infinite}' +
+      '@media (prefers-reduced-motion:reduce){.dsh-sb-shell [data-sb] .sb-ctxmark{animation:none!important}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctx-fill{transition:none!important}' +
       '@keyframes sb-tps-pulse{0%,100%{opacity:.4}50%{opacity:1}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-fill,.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-needle{transition:none!important}' +
@@ -975,6 +995,55 @@ window.__ModuleLoader__.load({
           h('span', { className: 'sb-ctx-fill', style: { width: shown + '%' } }),
         ),
         h('span', { className: 'sb-ctx-v' }, has ? shown + '%' : '\u2014'),
+      );
+    }
+
+    /* ---- the compaction marker -------------------------------------------
+       Context occupancy, read as a traffic light rather than a number: green
+       while there is room, amber as the turn approaches, blinking red once the
+       context is far enough gone that the next meaningful step needs a compact.
+
+       Thresholds are the harness's own. Its context meter turns amber at 20%
+       and red at 25%, and the composer offers `compact` in the red band - so a
+       marker that lit at a different point would contradict the control sitting
+       two inches away from it. Below 20% there is nothing to say and no glyph
+       is drawn at all; a permanent green dot on every session would be the
+       status-bar equivalent of a car that never stops beeping.
+
+       Colour is semantic and never themes, for the same reason the fuel gauge's
+       is not: a warning that recolours itself stops being a warning. It is a
+       shape as well as a hue - a square, not the strip's usual round bead - so
+       it still reads as a warning when the colour does not. */
+    const CTX_WARN = 20;
+    const CTX_DANGER = 25;
+
+    function ctxTone(percent) {
+      if (percent === null || percent === undefined) return '';
+      if (percent >= CTX_DANGER) return 'danger';
+      if (percent >= CTX_WARN) return 'warn';
+      return 'ok';
+    }
+
+    function ctxMarker(percent, t) {
+      const tone = ctxTone(percent);
+      /* Room to spare: silence, not a green light. */
+      if (tone === '' || tone === 'ok') return null;
+      const label =
+        tone === 'danger'
+          ? t('ctx.danger') + ' \u00B7 ' + Math.round(percent) + '%'
+          : /* Floored, not rounded: 24.9% must not read as "25%", the band
+               where the text above changes its meaning. */
+            t('ctx.warn') + ' \u00B7 ' + Math.floor(percent) + '%';
+      return h(
+        'span',
+        {
+          key: 'ctxmark',
+          className: 'sb-ctxmark ' + tone,
+          title: label,
+          role: 'img',
+          'aria-label': label,
+        },
+        h('i', { className: 'sb-ctxmark-dot', 'aria-hidden': true }),
       );
     }
 
@@ -2285,9 +2354,19 @@ window.__ModuleLoader__.load({
           : t('metric.ctx') + ': ' + contextPercent + '% (' + compact(occupied) + ' / ' + compact(windowSize) + ')';
       const ctxGauge = contextOn ? contextGauge(contextPercent, ctxTitle) : null;
 
+      /* The compaction marker sits at the head of the right-hand cluster, before
+         the cache meter and the token split: it is the one figure there that can
+         demand an action, so it is not buried among readings. It is drawn
+         whenever the context passes the amber line, whatever the settings above
+         say - a warning you have to switch on is not a warning. */
+      const ctxMark = ctxMarker(contextPercent, t);
+      const markSep = ctxMark === null ? null : h('span', { className: 'sb-sep' }, '\u00B7');
+
       const rightGroup = h(
         'div',
         { className: 'sb-group end' },
+        ctxMark,
+        markSep,
         ctxGauge,
         ctxGauge === null ? null : h('span', { className: 'sb-sep' }, '\u00B7'),
         cachePercent === null
@@ -3252,6 +3331,8 @@ window.__ModuleLoader__.load({
       'context.title.show': 'show the context window gauge on the strip',
       'context.title.hide': 'hide the context window gauge',
       'metric.ctx': 'context window',
+      'ctx.warn': 'context filling — compacting soon',
+      'ctx.danger': 'Compacting Required',
       'settings.float.position': 'card position',
       'float.reset': 'put it back',
       'float.reset.title': 'return the floating card to its seat above the line',
@@ -3389,6 +3470,8 @@ window.__ModuleLoader__.load({
       'context.title.show': '在状态条上显示上下文窗口仪表',
       'context.title.hide': '隐藏上下文窗口仪表',
       'metric.ctx': '上下文窗口',
+      'ctx.warn': '上下文接近占满 — 即将需要压缩',
+      'ctx.danger': '需要压缩上下文',
       'settings.float.position': '卡片位置',
       'float.reset': '放回原处',
       'float.reset.title': '把浮动卡片放回状态条上方',
