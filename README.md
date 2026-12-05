@@ -108,7 +108,9 @@ Beside the model ribbon - its own cell in the same header utilities, to the ribb
 |---|---|---|---|
 | under 20% | - | nothing is drawn | - |
 | 20% - 25% | amber | slow pulse (2.4 s) | `context filling - compacting soon . 24%` |
-| 25% and over | red | blink (0.85 s) | `Compacting Required . 40%` |
+| 25% and over | **alternates red and amber** | 1 s handover, both colours | `Compacting Required . 40%` |
+
+**The danger band alternates two hues; it does not fade one.** A red that fades reads as a red thing blinking; a red that hands over to amber and back reads as an alarm, and the transition is what a glance catches. It also keeps working on the `blood` palette, where a red-only blink slowly became invisible against the strip's own accent. The text follows the same handover, so the pill never shows red type on an amber ground.
 
 **The text is printed, not hovered.** A warning that only appears on a tooltip is a warning that is not shown: the sentence sits beside the ellipse, which is also what makes the state legible without telling two hues apart.
 
@@ -117,8 +119,10 @@ Beside the model ribbon - its own cell in the same header utilities, to the ribb
 Three decisions worth knowing:
 
 - **Nothing below 20%.** A permanent green pill on every session is the status-bar equivalent of a car that never stops beeping: after a day it reads as decoration, and the one time it turns amber you are already blind to it.
-- **The red band blinks; the amber band pulses.** A pulse says *approaching*; a blink says *act*. If both blinked the eye would rank them as equally urgent.
+- **The red band alternates; the amber band pulses.** A pulse says *approaching*; a handover between two hues says *act*. If both animated the same way the eye would rank them as equally urgent.
 - **Colour is a fixed literal, not a palette variable.** Amber `#ffc400`, red `#ff3b30` - the same two the context gauge uses. On the default blue palette a themed warning is indistinguishable from the accent, and on the red `blood` palette it is a red pill warning that red is bad.
+
+**One honest limit.** `contextPressure` documents its token fields as *absent until a provider reports usage*, and a compaction reports no usage of its own — so for a moment after compacting the reading is unknown rather than zero. The pill cannot invent a number it does not have, and it hides. The difference between "unknown" and "comfortably under 20%" is invisible in the header; the strip's own context gauge, if you have it switched on, still shows the literal `—` for it.
 
 The pill is fenced in **dashes**, which is what keeps it reading as a different kind of measurement from the solid tag beside it.
 

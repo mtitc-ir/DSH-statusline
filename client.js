@@ -124,9 +124,19 @@ window.__ModuleLoader__.load({
       '.dsh-sb-ctxpill .sb-ctxpill-oval{display:block;flex:0 0 auto;width:14px;height:8px;border-radius:50%;background:currentColor}' +
       '.dsh-sb-ctxpill .sb-ctxpill-text{flex:0 0 auto;font-weight:600;letter-spacing:.2px;color:currentColor}' +
       '.dsh-sb-ctxpill.warn{color:#ffc400;border-color:rgba(255,196,0,.42);background:rgba(255,196,0,.09);animation:sb-ctxpill-pulse 2.4s ease-in-out infinite}' +
-      '.dsh-sb-ctxpill.danger{color:#ff3b30;border-color:rgba(255,59,48,.5);background:rgba(255,59,48,.1);animation:sb-ctxpill-blink .85s steps(2,jump-none) infinite}' +
+      /* The danger band alternates two hues rather than fading one. A red that
+         fades reads as a red thing blinking; a red that hands over to amber and
+         back reads as an alarm, and it survives a glance - the transition is
+         what the eye catches, not the colour. It also keeps working on the red
+         palette, where a red-only blink slowly became invisible against the
+         strip's own accent. The text follows the same handover, so the pill
+         never shows red text on amber ground. */
+      '.dsh-sb-ctxpill.danger{color:#ff3b30;border-color:rgba(255,59,48,.55);background:rgba(255,59,48,.12);animation:sb-ctxpill-alarm 1s ease-in-out infinite}' +
       '@keyframes sb-ctxpill-pulse{0%,100%{opacity:.78}50%{opacity:1}}' +
-      '@keyframes sb-ctxpill-blink{0%,100%{opacity:1}50%{opacity:.45}}' +
+      '@keyframes sb-ctxpill-alarm{' +
+        '0%,49.99%{color:#ff3b30;border-color:rgba(255,59,48,.6);background:rgba(255,59,48,.14)}' +
+        '50%,100%{color:#ffc400;border-color:rgba(255,196,0,.6);background:rgba(255,196,0,.14)}' +
+      '}' +
       '@media (prefers-reduced-motion:reduce){.dsh-sb-ctxpill{animation:none!important}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctx-fill{transition:none!important}' +
       '@keyframes sb-tps-pulse{0%,100%{opacity:.4}50%{opacity:1}}' +
@@ -1031,6 +1041,13 @@ window.__ModuleLoader__.load({
      * `contextPressure` is read as `projectedTokens ?? pressureTokens` over
      * `contextWindow` - the same pair the strip's own gauge uses - but a host
      * that publishes the value only as a plain number is accepted too.
+     *
+     * Absent is not zero. A compaction shadows a span and reports no usage of
+     * its own, so for a moment after one the projection can come back with the
+     * token fields missing while the window is still there. That is "unknown",
+     * not "empty", and reporting it as 0% would hide the pill at the one moment
+     * the reader wants to know where they stand. It returns null either way;
+     * the caller decides what an unknown reading looks like.
      * @param face - the projection value, a face store, or a bare number.
      * @returns the percentage clamped at 100, or null when it cannot be known.
      */
@@ -1038,14 +1055,12 @@ window.__ModuleLoader__.load({
       const value = isFace(face) ? face.getSnapshot() : face;
       if (typeof value === 'number') return isFinite(value) ? Math.min(100, Math.round(value)) : null;
       if (value === null || typeof value !== 'object') return null;
-      const occupied =
-        typeof value.projectedTokens === 'number'
-          ? value.projectedTokens
-          : typeof value.pressureTokens === 'number'
-            ? value.pressureTokens
-            : null;
+      const hasProjected = typeof value.projectedTokens === 'number';
+      const hasPressure = typeof value.pressureTokens === 'number';
+      if (!hasProjected && !hasPressure) return null;
+      const occupied = hasProjected ? value.projectedTokens : value.pressureTokens;
       const windowSize = typeof value.contextWindow === 'number' ? value.contextWindow : null;
-      if (occupied === null || windowSize === null || windowSize <= 0) return null;
+      if (windowSize === null || windowSize <= 0) return null;
       return Math.min(100, Math.round((occupied / windowSize) * 100));
     }
 
@@ -1577,10 +1592,12 @@ window.__ModuleLoader__.load({
         }
       };
       const pressureFace = useFaceValue(projectionHook, 'contextPressure');
-      const percent = readContextPercent(pressureFace);
-      const pill = ctxPill(percent, t);
-      if (pill === null) return null;
-      return pill;
+      /* Presence, not value: `null` means the host has no figure for this
+         session yet, and a pill cannot be drawn for a number that does not
+         exist. Absent and "under 20%" therefore look the same on screen, which
+         is the one place this design has to be honest about a limit. */
+      const pill = ctxPill(readContextPercent(pressureFace), t);
+      return pill === null ? null : pill;
     }
 
     /** The header must never take the page down either. */
