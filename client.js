@@ -123,6 +123,9 @@ window.__ModuleLoader__.load({
       '.dsh-sb-ctxpill{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:22px;padding:0 9px 0 6px;border:1px dashed transparent;border-radius:var(--dsw-radius-xs,6px);font-size:11.5px;line-height:22px;white-space:nowrap;vertical-align:middle}' +
       '.dsh-sb-ctxpill .sb-ctxpill-oval{display:block;flex:0 0 auto;width:14px;height:8px;border-radius:50%;background:currentColor}' +
       '.dsh-sb-ctxpill .sb-ctxpill-text{flex:0 0 auto;font-weight:600;letter-spacing:.2px;color:currentColor}' +
+      /* Healthy: drawn, but still. Green is a reading, not an alarm - a green
+         that blinked would compete with the red band for the same attention. */
+      '.dsh-sb-ctxpill.ok{color:#00e676;border-color:rgba(0,230,118,.34);background:rgba(0,230,118,.07);opacity:.8}' +
       '.dsh-sb-ctxpill.warn{color:#ffc400;border-color:rgba(255,196,0,.42);background:rgba(255,196,0,.09);animation:sb-ctxpill-pulse 2.4s ease-in-out infinite}' +
       /* The danger band alternates two hues rather than fading one. A red that
          fades reads as a red thing blinking; a red that hands over to amber and
@@ -132,12 +135,25 @@ window.__ModuleLoader__.load({
          strip's own accent. The text follows the same handover, so the pill
          never shows red text on amber ground. */
       '.dsh-sb-ctxpill.danger{color:#ff3b30;border-color:rgba(255,59,48,.55);background:rgba(255,59,48,.12);animation:sb-ctxpill-alarm 1s ease-in-out infinite}' +
+      /* No reading yet: the pill is present and says so, in neutral grey, so
+         "I cannot see this session's context" never looks like "comfortably
+         under 20%". */
+      '.dsh-sb-ctxpill.idle{color:var(--dsw-alias-label-tertiary);border-color:rgba(128,136,152,.4);background:rgba(128,136,152,.08)}' +
       '@keyframes sb-ctxpill-pulse{0%,100%{opacity:.78}50%{opacity:1}}' +
       '@keyframes sb-ctxpill-alarm{' +
         '0%,49.99%{color:#ff3b30;border-color:rgba(255,59,48,.6);background:rgba(255,59,48,.14)}' +
         '50%,100%{color:#ffc400;border-color:rgba(255,196,0,.6);background:rgba(255,196,0,.14)}' +
       '}' +
-      '@media (prefers-reduced-motion:reduce){.dsh-sb-ctxpill{animation:none!important}}' +
+      /* Reduced motion stops the amber band breathing, but the alarm keeps its
+         handover. Switching both off - the obvious reading of this query - is
+         what made the danger band a static red pill on a machine that asks for
+         reduced motion, which is the one state that must still be noticed.
+         "Reduced" is not "none": the pill loses its decorative pulse and keeps
+         the signal. */
+      '@media (prefers-reduced-motion:reduce){' +
+        '.dsh-sb-ctxpill.warn{animation:none!important;opacity:1}' +
+        '.dsh-sb-ctxpill.danger{animation:sb-ctxpill-alarm 1.4s steps(2,jump-none) infinite!important}' +
+      '}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctx-fill{transition:none!important}' +
       '@keyframes sb-tps-pulse{0%,100%{opacity:.4}50%{opacity:1}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-fill,.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-needle{transition:none!important}' +
@@ -1029,7 +1045,9 @@ window.__ModuleLoader__.load({
     const CTX_DANGER = 25;
 
     function ctxTone(percent) {
-      if (percent === null || percent === undefined) return '';
+      /* Unknown is its own state, not an absent one: the host has no figure
+         yet, so the pill says so instead of vanishing (see ctxPill). */
+      if (percent === null || percent === undefined) return 'idle';
       if (percent >= CTX_DANGER) return 'danger';
       if (percent >= CTX_WARN) return 'warn';
       return 'ok';
@@ -1068,29 +1086,47 @@ window.__ModuleLoader__.load({
      * The compaction pill: an ellipse and, to its right, the sentence that goes
      * with its colour.
      *
-     * Below the amber line nothing is drawn - a permanent green pill on every
-     * session is the status-bar equivalent of a car that never stops beeping,
-     * and it would spend the reader's attention before there is anything to
-     * spend it on.
+     * Four states, and the pill is drawn in three of them - it is never absent
+     * once the header has a session to describe:
+     *
+     *   unknown   grey       `Initializing Context`   no reading from the host yet
+     *   under 20% green      `N%`                     room to spare
+     *   20-25%    amber      `context filling . N%`   approaching
+     *   25%+      red/amber  `Compacting Required . N%`  act now
+     *
+     * Grey for unknown exists because hiding the pill made "the host has no
+     * figure" look exactly like "comfortably under 20%", and the moment a reader
+     * most wants to know where they stand is right after a compaction, which is
+     * precisely when the host has no figure to give.
      * @param percent - context occupancy, or null when unknown.
      * @param t - locale lookup.
-     * @returns the pill element, or null when there is nothing to say.
+     * @returns the pill element.
      */
     function ctxPill(percent, t) {
       const tone = ctxTone(percent);
-      if (tone === '' || tone === 'ok') return null;
-      /* Floored in the amber band so 24.9% cannot read as "25%", where the
-         sentence beside it changes meaning; rounded in the red band, where the
-         extra precision is the more useful answer. */
-      const shown = tone === 'danger' ? Math.round(percent) : Math.floor(percent);
-      const text = (tone === 'danger' ? t('ctx.danger') : t('ctx.warn')) + ' \u00B7 ' + shown + '%';
+      const text =
+        tone === 'idle'
+          ? t('ctx.idle')
+          : tone === 'ok'
+            ? /* A healthy session needs no sentence: the percentage is the whole
+                 message, and a green pill that says "everything is fine" in
+                 words spends the header on reassurance. */
+              Math.floor(percent) + '%'
+            : /* Floored in the amber band so 24.9% cannot read as "25%", where
+                 the sentence beside it changes meaning; rounded in the red band,
+                 where the extra precision is the more useful answer. */
+              (tone === 'danger' ? t('ctx.danger') : t('ctx.warn')) +
+              ' \u00B7 ' +
+              (tone === 'danger' ? Math.round(percent) : Math.floor(percent)) +
+              '%';
       return h(
         'span',
         {
           key: 'ctxpill',
           className: 'dsh-sb-ctxpill ' + tone,
-          /* No `title`: the sentence is rendered beside the ellipse, so hovering
-             for it would be a second way to read what is already on screen. */
+          /* No `title` in any band: the sentence is rendered beside the ellipse,
+             so hovering for it would be a second way to read what is already on
+             screen. */
           role: 'status',
           'aria-label': text,
         },
@@ -3414,6 +3450,7 @@ window.__ModuleLoader__.load({
       'metric.ctx': 'context window',
       'ctx.warn': 'context filling — compacting soon',
       'ctx.danger': 'Compacting Required',
+      'ctx.idle': 'Initializing Context',
       'settings.float.position': 'card position',
       'float.reset': 'put it back',
       'float.reset.title': 'return the floating card to its seat above the line',
@@ -3553,6 +3590,7 @@ window.__ModuleLoader__.load({
       'metric.ctx': '上下文窗口',
       'ctx.warn': '上下文接近占满 — 即将需要压缩',
       'ctx.danger': '需要压缩上下文',
+      'ctx.idle': '上下文初始化中',
       'settings.float.position': '卡片位置',
       'float.reset': '放回原处',
       'float.reset.title': '把浮动卡片放回状态条上方',

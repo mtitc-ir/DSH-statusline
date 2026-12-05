@@ -106,9 +106,14 @@ Beside the model ribbon - its own cell in the same header utilities, to the ribb
 
 | context used | pill | behaviour | text |
 |---|---|---|---|
-| under 20% | - | nothing is drawn | - |
+| unknown | grey | still | `Initializing Context` |
+| under 20% | green | still | `6%` |
 | 20% - 25% | amber | slow pulse (2.4 s) | `context filling - compacting soon . 24%` |
-| 25% and over | **alternates red and amber** | 1 s handover, both colours | `Compacting Required . 40%` |
+| 25% and over | **alternates red and amber** | 1 s handover | `Compacting Required . 45%` |
+
+**Unknown is a state, not an absence.** The host publishes no context figure until a provider reports usage, and a compaction reports none of its own — so right after compacting, the reading is missing rather than zero. The pill then reads `Initializing Context` in grey instead of vanishing, because hiding it made *"no figure yet"* look exactly like *"comfortably under 20%"*, and that is the moment a reader most wants to know.
+
+**Green is a reading, not an alarm.** It is drawn but still; only the bands worth acting on animate. Its text is just the percentage — a green pill that says *everything is fine* in words spends header space on reassurance.
 
 **The danger band alternates two hues; it does not fade one.** A red that fades reads as a red thing blinking; a red that hands over to amber and back reads as an alarm, and the transition is what a glance catches. It also keeps working on the `blood` palette, where a red-only blink slowly became invisible against the strip's own accent. The text follows the same handover, so the pill never shows red type on an amber ground.
 
@@ -118,18 +123,16 @@ Beside the model ribbon - its own cell in the same header utilities, to the ribb
 
 Three decisions worth knowing:
 
-- **Nothing below 20%.** A permanent green pill on every session is the status-bar equivalent of a car that never stops beeping: after a day it reads as decoration, and the one time it turns amber you are already blind to it.
+- **The green band is still.** Green is a reading; only the bands worth acting on animate, and a green that blinked would compete with the red one for the same attention.
 - **The red band alternates; the amber band pulses.** A pulse says *approaching*; a handover between two hues says *act*. If both animated the same way the eye would rank them as equally urgent.
-- **Colour is a fixed literal, not a palette variable.** Amber `#ffc400`, red `#ff3b30` - the same two the context gauge uses. On the default blue palette a themed warning is indistinguishable from the accent, and on the red `blood` palette it is a red pill warning that red is bad.
-
-**One honest limit.** `contextPressure` documents its token fields as *absent until a provider reports usage*, and a compaction reports no usage of its own — so for a moment after compacting the reading is unknown rather than zero. The pill cannot invent a number it does not have, and it hides. The difference between "unknown" and "comfortably under 20%" is invisible in the header; the strip's own context gauge, if you have it switched on, still shows the literal `—` for it.
+- **Colour is a fixed literal, not a palette variable.** Amber `#ffc400`, red `#ff3b30`, green `#00e676` - the same three the context gauge uses. On the default blue palette a themed warning is indistinguishable from the accent, and on the red `blood` palette it is a red pill warning that red is bad.
 
 The pill is fenced in **dashes**, which is what keeps it reading as a different kind of measurement from the solid tag beside it.
 
 Accessibility and reduced motion:
 
 - `role="status"` with the full sentence as `aria-label`; the visible text is `aria-hidden` so a screen reader reads it once, not twice.
-- Under `prefers-reduced-motion: reduce` the blink stops and the pill keeps its colour and its sentence. The state still reads; only the motion is gone.
+- Under `prefers-reduced-motion: reduce` the amber pulse stops while **the danger handover is kept**, at a slower step. "Reduced" is not "none": the one state that must be noticed keeps its signal, and only the decorative motion is dropped.
 - Percentages are **floored** in the amber band so 24.9% cannot read as "25%", where the sentence changes meaning, and **rounded** in the red band where precision is the more useful answer.
 
 ## Interactions
