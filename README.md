@@ -107,13 +107,13 @@ Beside the model ribbon - its own cell in the same header utilities, to the ribb
 | context used | pill | behaviour | text |
 |---|---|---|---|
 | unknown | grey | still | `Initializing Context` |
-| under 20% | green | still | `6%` |
+| under 20% | green | still | `Context Usage OK . 6%` |
 | 20% - 25% | amber | slow pulse (2.4 s) | `context filling - compacting soon . 24%` |
 | 25% and over | **alternates red and amber** | 1 s handover | `Compacting Required . 45%` |
 
 **Unknown is a state, not an absence.** The host publishes no context figure until a provider reports usage, and a compaction reports none of its own — so right after compacting, the reading is missing rather than zero. The pill then reads `Initializing Context` in grey instead of vanishing, because hiding it made *"no figure yet"* look exactly like *"comfortably under 20%"*, and that is the moment a reader most wants to know.
 
-**Green is a reading, not an alarm.** It is drawn but still; only the bands worth acting on animate. Its text is just the percentage — a green pill that says *everything is fine* in words spends header space on reassurance.
+**Green names its state and holds still.** It is the one band that does not animate — green is a reading, not an alarm, and a green that blinked would compete with the red one for the same attention. Its border and wash are strong enough to read as a pill rather than a gap: an earlier version leaned on a 7% wash at 0.8 opacity and simply disappeared against anything but a dark strip.
 
 **The danger band alternates two hues; it does not fade one.** A red that fades reads as a red thing blinking; a red that hands over to amber and back reads as an alarm, and the transition is what a glance catches. It also keeps working on the `blood` palette, where a red-only blink slowly became invisible against the strip's own accent. The text follows the same handover, so the pill never shows red type on an amber ground.
 

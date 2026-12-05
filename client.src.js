@@ -123,9 +123,12 @@ window.__ModuleLoader__.load({
       '.dsh-sb-ctxpill{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:22px;padding:0 9px 0 6px;border:1px dashed transparent;border-radius:var(--dsw-radius-xs,6px);font-size:11.5px;line-height:22px;white-space:nowrap;vertical-align:middle}' +
       '.dsh-sb-ctxpill .sb-ctxpill-oval{display:block;flex:0 0 auto;width:14px;height:8px;border-radius:50%;background:currentColor}' +
       '.dsh-sb-ctxpill .sb-ctxpill-text{flex:0 0 auto;font-weight:600;letter-spacing:.2px;color:currentColor}' +
-      /* Healthy: drawn, but still. Green is a reading, not an alarm - a green
-         that blinked would compete with the red band for the same attention. */
-      '.dsh-sb-ctxpill.ok{color:#00e676;border-color:rgba(0,230,118,.34);background:rgba(0,230,118,.07);opacity:.8}' +
+      /* Healthy: drawn, and clearly so. The earlier version leaned on a 7%
+         wash and 0.8 opacity, which is legible over a dark strip and all but
+         invisible over anything else - the pill looked absent rather than
+         calm. Green is a reading, not an alarm, so it holds a solid ellipse
+         and full-strength text and simply does not animate. */
+      '.dsh-sb-ctxpill.ok{color:#00e676;border-color:rgba(0,230,118,.5);background:rgba(0,230,118,.12)}' +
       '.dsh-sb-ctxpill.warn{color:#ffc400;border-color:rgba(255,196,0,.42);background:rgba(255,196,0,.09);animation:sb-ctxpill-pulse 2.4s ease-in-out infinite}' +
       /* The danger band alternates two hues rather than fading one. A red that
          fades reads as a red thing blinking; a red that hands over to amber and
@@ -1108,10 +1111,7 @@ window.__ModuleLoader__.load({
         tone === 'idle'
           ? t('ctx.idle')
           : tone === 'ok'
-            ? /* A healthy session needs no sentence: the percentage is the whole
-                 message, and a green pill that says "everything is fine" in
-                 words spends the header on reassurance. */
-              Math.floor(percent) + '%'
+            ? t('ctx.ok') + ' \u00B7 ' + Math.floor(percent) + '%'
             : /* Floored in the amber band so 24.9% cannot read as "25%", where
                  the sentence beside it changes meaning; rounded in the red band,
                  where the extra precision is the more useful answer. */
@@ -3451,6 +3451,7 @@ window.__ModuleLoader__.load({
       'ctx.warn': 'context filling — compacting soon',
       'ctx.danger': 'Compacting Required',
       'ctx.idle': 'Initializing Context',
+      'ctx.ok': 'Context Usage OK',
       'settings.float.position': 'card position',
       'float.reset': 'put it back',
       'float.reset.title': 'return the floating card to its seat above the line',
@@ -3591,6 +3592,7 @@ window.__ModuleLoader__.load({
       'ctx.warn': '上下文接近占满 — 即将需要压缩',
       'ctx.danger': '需要压缩上下文',
       'ctx.idle': '上下文初始化中',
+      'ctx.ok': '上下文用量正常',
       'settings.float.position': '卡片位置',
       'float.reset': '放回原处',
       'float.reset.title': '把浮动卡片放回状态条上方',
