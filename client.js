@@ -107,30 +107,27 @@ window.__ModuleLoader__.load({
       '.dsh-sb-shell [data-sb] .sb-ctx.warn .sb-ctx-fill{background:#ffc400}' +
       '.dsh-sb-shell [data-sb] .sb-ctx.bad .sb-ctx-fill{background:#ff5252}' +
       '.dsh-sb-shell [data-sb] .sb-ctx-v{font-size:10px;line-height:1;opacity:.78;min-width:3ch;text-align:right}' +
-      /* ---- the compaction marker --------------------------------------------
-         Lives in the session header's ribbon, beside the model id, not in the
-         strip: it answers "is it time to compact?", which is a question about
-         where the session is going, not one of the strip's readings of what it
-         has spent. Keeping it out of the strip also keeps the strip's own
-         counters (turns, steps, tok/s, the token split) exactly where they were.
+      /* ---- the compaction pill ----------------------------------------------
+         Its own seat beside the ribbon, not inside it: the tag names the route
+         the session runs, this names a condition of it, and nesting the warning
+         in the tag would make it part of the label.
 
-         A square, not the strip's usual round bead: shape carries the warning
-         when the colour does not. Below the amber line no element is rendered at
-         all, so the `.ok` rule is only a colour for the state the marker never
-         draws itself in - kept so a class lookup cannot miss.
-         Blink is a hard steps() decay because this one says *act*; the amber band
-         only pulses, which says *approaching*. Pixel mode steps both more slowly
-         rather than easing them, and reduced motion drops the animation entirely,
-         leaving a solid red square: a warning that strobes is a warning someone
-         has to look away from. */
-      '.dsh-sb-ribbon .sb-ctxmark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:11px;height:11px;margin:0 2px;cursor:help}' +
-      '.dsh-sb-ribbon .sb-ctxmark-dot{display:block;width:7px;height:7px;border-radius:1.5px;background:currentColor}' +
-      '.dsh-sb-ribbon .sb-ctxmark.ok{color:#00e676;opacity:.62}' +
-      '.dsh-sb-ribbon .sb-ctxmark.warn{color:#ffc400;opacity:1;animation:sb-ctxmark-pulse 2.4s ease-in-out infinite}' +
-      '.dsh-sb-ribbon .sb-ctxmark.danger{color:#ff3b30;opacity:1;box-shadow:0 0 7px rgba(255,59,48,.55);animation:sb-ctxmark-blink .85s steps(2,jump-none) infinite}' +
-      '@keyframes sb-ctxmark-pulse{0%,100%{opacity:.75}50%{opacity:1}}' +
-      '@keyframes sb-ctxmark-blink{0%,100%{opacity:1}50%{opacity:.12}}' +
-      '@media (prefers-reduced-motion:reduce){.dsh-sb-ribbon .sb-ctxmark{animation:none!important}}' +
+         A horizontal ellipse plus the sentence that goes with its colour, to the
+         ellipse's right. The text is printed, not hovered - a warning that only
+         appears on a tooltip is a warning that is not shown - and it is what
+         makes the state legible without telling two hues apart.
+
+         Solid edge when the pill is alone would compete with the ribbon's own
+         border; dashed says "this is a different kind of reading" in a way a
+         second bordered box of the same weight cannot. */
+      '.dsh-sb-ctxpill{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:22px;padding:0 9px 0 6px;border:1px dashed transparent;border-radius:var(--dsw-radius-xs,6px);font-size:11.5px;line-height:22px;white-space:nowrap;vertical-align:middle}' +
+      '.dsh-sb-ctxpill .sb-ctxpill-oval{display:block;flex:0 0 auto;width:14px;height:8px;border-radius:50%;background:currentColor}' +
+      '.dsh-sb-ctxpill .sb-ctxpill-text{flex:0 0 auto;font-weight:600;letter-spacing:.2px;color:currentColor}' +
+      '.dsh-sb-ctxpill.warn{color:#ffc400;border-color:rgba(255,196,0,.42);background:rgba(255,196,0,.09);animation:sb-ctxpill-pulse 2.4s ease-in-out infinite}' +
+      '.dsh-sb-ctxpill.danger{color:#ff3b30;border-color:rgba(255,59,48,.5);background:rgba(255,59,48,.1);animation:sb-ctxpill-blink .85s steps(2,jump-none) infinite}' +
+      '@keyframes sb-ctxpill-pulse{0%,100%{opacity:.78}50%{opacity:1}}' +
+      '@keyframes sb-ctxpill-blink{0%,100%{opacity:1}50%{opacity:.45}}' +
+      '@media (prefers-reduced-motion:reduce){.dsh-sb-ctxpill{animation:none!important}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctx-fill{transition:none!important}' +
       '@keyframes sb-tps-pulse{0%,100%{opacity:.4}50%{opacity:1}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-fill,.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-needle{transition:none!important}' +
@@ -432,13 +429,6 @@ window.__ModuleLoader__.load({
       /* The effort changes behaviour (same id, different budget), so it is a
          token colour at a readable size rather than a dimmed 9.5px whisper. */
       '.dsh-sb-ribbon .sb-rb-effort{flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary)}' +
-      /* The marker's own room, fenced in dashes. It butts against the tag with a
-         small gap rather than a `·` gap: a dashed edge reads as a boundary, a dot
-         reads as a separator, and the point is that this figure is not part of
-         the route the tag names. It takes the same 22px height, so the ribbon
-         does not change shape when the marker appears. */
-      '.dsh-sb-ribbon .sb-rb-room{display:inline-flex;align-items:center;flex:0 0 auto;height:22px;margin-left:2px;padding:0 5px;border:1px dashed rgba(128,136,152,.55);border-radius:var(--dsw-radius-xs,6px)}' +
-      '.dsh-sb-ribbon[data-sb-rb="relabel"] .sb-rb-room{border-color:color-mix(in srgb,var(--sb-rb-accent) 60%,transparent)}' +
       /* Provider goes first: `kilo/` in front of the id costs 5ch and says
          nothing at this width. The namespace goes with it - keeping
          `cmc-b/deepseek/` while it ellipsizes would spend the cap on path and
@@ -1035,26 +1025,62 @@ window.__ModuleLoader__.load({
       return 'ok';
     }
 
-    function ctxMarker(percent, t) {
+    /**
+     * Occupancy as a percentage, from whichever shape the host publishes.
+     *
+     * `contextPressure` is read as `projectedTokens ?? pressureTokens` over
+     * `contextWindow` - the same pair the strip's own gauge uses - but a host
+     * that publishes the value only as a plain number is accepted too.
+     * @param face - the projection value, a face store, or a bare number.
+     * @returns the percentage clamped at 100, or null when it cannot be known.
+     */
+    function readContextPercent(face) {
+      const value = isFace(face) ? face.getSnapshot() : face;
+      if (typeof value === 'number') return isFinite(value) ? Math.min(100, Math.round(value)) : null;
+      if (value === null || typeof value !== 'object') return null;
+      const occupied =
+        typeof value.projectedTokens === 'number'
+          ? value.projectedTokens
+          : typeof value.pressureTokens === 'number'
+            ? value.pressureTokens
+            : null;
+      const windowSize = typeof value.contextWindow === 'number' ? value.contextWindow : null;
+      if (occupied === null || windowSize === null || windowSize <= 0) return null;
+      return Math.min(100, Math.round((occupied / windowSize) * 100));
+    }
+
+    /**
+     * The compaction pill: an ellipse and, to its right, the sentence that goes
+     * with its colour.
+     *
+     * Below the amber line nothing is drawn - a permanent green pill on every
+     * session is the status-bar equivalent of a car that never stops beeping,
+     * and it would spend the reader's attention before there is anything to
+     * spend it on.
+     * @param percent - context occupancy, or null when unknown.
+     * @param t - locale lookup.
+     * @returns the pill element, or null when there is nothing to say.
+     */
+    function ctxPill(percent, t) {
       const tone = ctxTone(percent);
-      /* Room to spare: silence, not a green light. */
       if (tone === '' || tone === 'ok') return null;
-      const label =
-        tone === 'danger'
-          ? t('ctx.danger') + ' \u00B7 ' + Math.round(percent) + '%'
-          : /* Floored, not rounded: 24.9% must not read as "25%", the band
-               where the text above changes its meaning. */
-            t('ctx.warn') + ' \u00B7 ' + Math.floor(percent) + '%';
+      /* Floored in the amber band so 24.9% cannot read as "25%", where the
+         sentence beside it changes meaning; rounded in the red band, where the
+         extra precision is the more useful answer. */
+      const shown = tone === 'danger' ? Math.round(percent) : Math.floor(percent);
+      const text = (tone === 'danger' ? t('ctx.danger') : t('ctx.warn')) + ' \u00B7 ' + shown + '%';
       return h(
         'span',
         {
-          key: 'ctxmark',
-          className: 'sb-ctxmark ' + tone,
-          title: label,
-          role: 'img',
-          'aria-label': label,
+          key: 'ctxpill',
+          className: 'dsh-sb-ctxpill ' + tone,
+          /* No `title`: the sentence is rendered beside the ellipse, so hovering
+             for it would be a second way to read what is already on screen. */
+          role: 'status',
+          'aria-label': text,
         },
-        h('i', { className: 'sb-ctxmark-dot', 'aria-hidden': true }),
+        h('i', { className: 'sb-ctxpill-oval', 'aria-hidden': true }),
+        h('span', { className: 'sb-ctxpill-text', 'aria-hidden': true }, text),
       );
     }
 
@@ -1431,34 +1457,10 @@ window.__ModuleLoader__.load({
           return undefined;
         }
       };
-      /* Reading `contextPressure` here, in parallel with `modelSelection`, is
-         what lets the ribbon carry the compaction marker: the same projection
-         the strip reads, resolved for this session by the same seat. */
-      const pressureFace = useFaceValue(projectionHook, 'contextPressure');
-      const occupiedCtx =
-        pressureFace !== null && typeof pressureFace === 'object'
-          ? typeof pressureFace.projectedTokens === 'number'
-            ? pressureFace.projectedTokens
-            : typeof pressureFace.pressureTokens === 'number'
-              ? pressureFace.pressureTokens
-              : null
-          : pressureFace;
-      const windowCtx =
-        pressureFace !== null && typeof pressureFace === 'object' && typeof pressureFace.contextWindow === 'number'
-          ? pressureFace.contextWindow
-          : null;
-      /* The ribbon reads both projections from the same guarded door: the model
-         it names, and the context band that decides whether the marker is drawn
-         beside it. Reading them here rather than from the strip is what keeps the
-         marker in the header when the strip is off, floating, or not docked. */
       const modelFace = useFaceValue(projectionHook, 'modelSelection');
       const selection = readSelection(modelFace);
-      const ctxPercent =
-        typeof occupiedCtx === 'number' && windowCtx !== null && windowCtx > 0
-          ? Math.min(100, Math.round((occupiedCtx / windowCtx) * 100))
-          : null;
-      const ctxMark = ctxMarker(ctxPercent, t);
-
+      /* The ribbon reads only the number it names. The compaction pill is its
+         own seat beside this one, and reads the context itself. */
       const [on, setOn] = React.useState(readRibbon);
       const [theme, setTheme] = React.useState(() => readStored(STORE_THEME, 'deepseek', THEME_IDS));
 
@@ -1548,14 +1550,42 @@ window.__ModuleLoader__.load({
         selection.effort === ''
           ? null
           : h('span', { className: 'sb-rb-effort' }, selection.effort),
-        /* The compaction marker, in its own dashed room on the ribbon. It is
-           drawn in the same pass as the model because it is read from the same
-           seat, and the dashed edge is what keeps the two apart: the tag names
-           where the session *is*, the square says whether that place can still
-           hold the next step. No dot between them, because a dot would join
-           what the dashes are meant to separate. */
-        ctxMark === null ? null : h('span', { className: 'sb-rb-room' }, ctxMark),
       );
+    }
+
+    /**
+     * The compaction pill, as its own seat beside the ribbon.
+     *
+     * Not nested in the ribbon: the tag names the route the session runs, and
+     * this names a condition of it. Sharing the chip's surface would make the
+     * warning part of the label - a reader would read "this route, and also,
+     * incidentally, a square". It gets its own dashed shell at the same height,
+     * so it belongs to the same header row without being inside the tag.
+     *
+     * The label is text, not a tooltip. A warning that only appears on hover is
+     * a warning that is not shown; the sentence is printed where its colour can
+     * be read against it, which is also what makes the state legible without
+     * distinguishing the two hues.
+     */
+    function CtxPill(props) {
+      const t = typeof props.t === 'function' ? props.t : (key) => key;
+      const projectionHook = (key) => {
+        try {
+          return typeof props.useProjection === 'function' ? props.useProjection(key) : undefined;
+        } catch (error) {
+          return undefined;
+        }
+      };
+      const pressureFace = useFaceValue(projectionHook, 'contextPressure');
+      const percent = readContextPercent(pressureFace);
+      const pill = ctxPill(percent, t);
+      if (pill === null) return null;
+      return pill;
+    }
+
+    /** The header must never take the page down either. */
+    function CtxPillSafe(props) {
+      return h(Guard, { fallback: () => null }, h(CtxPill, props));
     }
 
     /** The header must never take the page down either. */
@@ -3582,12 +3612,20 @@ window.__ModuleLoader__.load({
          must cost the ribbon alone. Losing the strip to it would be a worse
          trade than never showing it. */
       try {
-        ctx.slots.inject('conversation.session.header.utilities', () =>
-          ctx.slots.register(
+        ctx.slots.inject('conversation.session.header.utilities', function* () {
+          yield ctx.slots.register(
             { name: 'conversation.session.header.utilities', id: 'statusline-model', order: -10, locale: NS, label: 'Model' },
             ModelRibbonSafe,
-          ),
-        );
+          );
+          /* The compaction pill is a second, independent cell at order -9: to
+             the ribbon's right, and rendered even when the ribbon is switched
+             off. It is a warning about the session, not a decoration on the tag,
+             so it must not inherit the tag's switch. */
+          yield ctx.slots.register(
+            { name: 'conversation.session.header.utilities', id: 'statusline-ctx', order: -9, locale: NS, label: 'Context' },
+            CtxPillSafe,
+          );
+        });
       } catch (error) {
         /* No header utilities seat in this host: the strip still runs. */
       }

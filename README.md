@@ -100,30 +100,33 @@ The strip writes down the figure the lane is drawing: `decodeTokens / decodeMs` 
 
 Off by default, because the composer already draws the harness's own context ring. Turn on **context gauge** in Settings → Plugins and the strip adds a compact fuel gauge to the right-hand cluster: a 22×6 runway, a fill proportional to `contextPressure`, and the percentage. It is a reading, not decoration, so the fill is semantic: the accent while there is room, amber from 75%, red from 90% — and those colours never theme, because a warning that recolours itself stops being a warning. The tooltip carries the absolute pair (`32% (41.0k / 128.0k)`). It is also in the settings preview, so you can see it before switching it on.
 
-### The compaction marker
+### The compaction pill
 
-At the head of the same cluster there is a small square that answers one question: *is it time to compact?* Its thresholds are the room left, not the room used, and they follow the harness's own compaction behaviour — so the marker lights up when the composer's `compact` would actually do something.
-| context used | square | behaviour | tooltip |
+Beside the model ribbon - its own cell in the same header utilities, to the ribbon's right - there is a small horizontal ellipse and, to its right, the sentence that goes with its colour: *is it time to compact?*
+
+| context used | pill | behaviour | text |
 |---|---|---|---|
-| under 20% | — | nothing is drawn | — |
-| 20% – 25% | amber | slow pulse (2.4 s) | `context filling — compacting soon` |
-| 25% and over | red | blink (0.85 s decay) | `Compacting Required` |
+| under 20% | - | nothing is drawn | - |
+| 20% - 25% | amber | slow pulse (2.4 s) | `context filling - compacting soon . 24%` |
+| 25% and over | red | blink (0.85 s) | `Compacting Required . 40%` |
 
-Three decisions worth knowing, because each one looks arbitrary until it is not:
+**The text is printed, not hovered.** A warning that only appears on a tooltip is a warning that is not shown: the sentence sits beside the ellipse, which is also what makes the state legible without telling two hues apart.
 
-- **Nothing below 20%.** A permanent green dot on every session is the status-bar equivalent of a car that never stops beeping: after a day it reads as decoration, and the one time it turns amber you are already blind to it. The marker appears when there is something to say, and until then the strip is exactly as quiet as it was.
-- **The red band blinks; the amber band does not blink hard.** A pulse says *approaching*; a blink says *act*. If both blinked, the eye would rank them as two equally urgent alarms.
-- **The colour is a fixed literal, not a palette variable.** Amber `#ffc400`, red `#ff3b30` — the same two the context gauge uses above, and for the same reason. On the default blue palette a themed warning is blue, indistinguishable from every other accent on the strip, and on the red `blood` palette it is a red dot warning you that red is bad situation. A warning that recolours itself stops being one. Everything else in this plugin follows the palette; these two do not, on purpose.
+**It is its own cell, not part of the ribbon.** The tag names the route the session runs; the pill names a condition of it. Nesting the warning inside the tag would make it part of the label - a reader would read *this route, and also incidentally a shape*. Two cells at order `-10` and `-9` also mean the pill survives when the ribbon is switched off, which is what you want from a warning.
 
-The marker is a **square**, not the round bead the flow lane uses. Shape carries meaning even when colour does not reach the reader — a red-green colour-blind reader sees a blinking square where a dimmed green dot would be invisible, and so does someone with the strip at 20% opacity in a screenshot.
+Three decisions worth knowing:
+
+- **Nothing below 20%.** A permanent green pill on every session is the status-bar equivalent of a car that never stops beeping: after a day it reads as decoration, and the one time it turns amber you are already blind to it.
+- **The red band blinks; the amber band pulses.** A pulse says *approaching*; a blink says *act*. If both blinked the eye would rank them as equally urgent.
+- **Colour is a fixed literal, not a palette variable.** Amber `#ffc400`, red `#ff3b30` - the same two the context gauge uses. On the default blue palette a themed warning is indistinguishable from the accent, and on the red `blood` palette it is a red pill warning that red is bad.
+
+The pill is fenced in **dashes**, which is what keeps it reading as a different kind of measurement from the solid tag beside it.
 
 Accessibility and reduced motion:
 
-- `role="img"` with the full sentence as `aria-label`, and the same sentence as the `title` tooltip, so hovering answers *why* and not just *how much*.
-- Under `prefers-reduced-motion: reduce` the blinking stops and the square stays a solid red. The state is still readable; only the motion is gone. A warning that strobes is a warning someone has to look away from.
-- In **pixel** mode the animation steps at a low frame rate instead of easing, the same treatment every other motion on the strip gets.
-
-The marker is **not** behind. A warning you have to switch on is not a warning, and the cost is eight pixels.
+- `role="status"` with the full sentence as `aria-label`; the visible text is `aria-hidden` so a screen reader reads it once, not twice.
+- Under `prefers-reduced-motion: reduce` the blink stops and the pill keeps its colour and its sentence. The state still reads; only the motion is gone.
+- Percentages are **floored** in the amber band so 24.9% cannot read as "25%", where the sentence changes meaning, and **rounded** in the red band where precision is the more useful answer.
 
 ## Interactions
 
