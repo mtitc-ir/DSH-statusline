@@ -9,7 +9,7 @@ This repository is a **fork** of [`devopshelper/DSH-statusline`](https://github.
 | | |
 |---|---|
 | Upstream | `devopshelper/DSH-statusline` |
-| Fork | `kashiparsavan/DSH-statusline` |
+| Fork | `mtitc-ir/DSH-statusline` |
 | Upstream authors | `devopshelper` (all commits before the fork) |
 | Upstream license | **none declared** |
 

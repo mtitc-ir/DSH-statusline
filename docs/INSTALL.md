@@ -28,13 +28,13 @@ The plugin does not need Node, Git or pnpm on your `PATH`: the installer locates
 From PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/kashiparsavan/DSH-statusline/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/mtitc-ir/DSH-statusline/main/install.ps1 | iex
 ```
 
 From `cmd.exe` or a double-click:
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/kashiparsavan/DSH-statusline/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/mtitc-ir/DSH-statusline/main/install.ps1 | iex"
 ```
 
 The same command installs **and** updates. Re-running is safe.
@@ -42,7 +42,7 @@ The same command installs **and** updates. Re-running is safe.
 ## From a checkout
 
 ```powershell
-git clone https://github.com/kashiparsavan/DSH-statusline
+git clone https://github.com/mtitc-ir/DSH-statusline
 cd DSH-statusline
 
 .\install.cmd              # install or repair
@@ -99,7 +99,7 @@ The install is a link, not a copy. **The checkout is the installed code**, so do
 ## Updating
 
 ```powershell
-irm https://raw.githubusercontent.com/kashiparsavan/DSH-statusline/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/mtitc-ir/DSH-statusline/main/install.ps1 | iex
 ```
 
 From a checkout, `.\update.cmd` or `.\install.ps1 -Update`: `git pull --ff-only`, then `dsh plugin remove` + `add` so DSH builds a new module generation, then re-registers the bundle. Reload with Ctrl+Shift+R; restart DSH if the old strip is still on screen.

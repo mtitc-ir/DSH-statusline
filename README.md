@@ -454,13 +454,13 @@ The script uses `JSON.stringify` for the splice. That detail matters: serializin
 From PowerShell (Windows PowerShell 5.1 included):
 
 ```powershell
-irm https://raw.githubusercontent.com/kashiparsavan/DSH-statusline/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/mtitc-ir/DSH-statusline/main/install.ps1 | iex
 ```
 
 From cmd.exe:
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/kashiparsavan/DSH-statusline/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/mtitc-ir/DSH-statusline/main/install.ps1 | iex"
 ```
 
 It finds the DSH profile, the CLI/runtime (even when `dsh` is not on PATH or Node is not installed), and a checkout: an existing linked checkout is reused, otherwise the repo is cloned into `%LOCALAPPDATA%\DSH\dsh-statusline` (or downloaded as a zip when Git is missing). It then links the package into the profile and registers it in `dsh.profile.bundles`, which is the step that activates it. Re-running the same command pulls the checkout and relinks, so one command both installs and updates.
@@ -504,7 +504,7 @@ The first installs, the second only repairs the activation entry.
 Run the same one-liner:
 
 ```powershell
-irm https://raw.githubusercontent.com/kashiparsavan/DSH-statusline/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/mtitc-ir/DSH-statusline/main/install.ps1 | iex
 ```
 
 From a checkout, `.\update.cmd` (or `.\install.ps1 -Update`) does the same: `git pull --ff-only`, then `dsh plugin remove` + `add` so DSH builds a new module generation, then re-registers the bundle. Reload with Ctrl+Shift+R; restart if the old strip is still on screen.

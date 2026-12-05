@@ -12,13 +12,13 @@
     "dsh-bundle",
     "dsh-plugin"
   ],
-  "homepage": "https://github.com/kashiparsavan/DSH-statusline#readme",
+  "homepage": "https://github.com/mtitc-ir/DSH-statusline#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kashiparsavan/DSH-statusline.git"
+    "url": "git+https://github.com/mtitc-ir/DSH-statusline.git"
   },
   "bugs": {
-    "url": "https://github.com/kashiparsavan/DSH-statusline/issues"
+    "url": "https://github.com/mtitc-ir/DSH-statusline/issues"
   },
   "exports": {
     ".": "./index.js",
