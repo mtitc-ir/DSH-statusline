@@ -108,6 +108,12 @@ window.__ModuleLoader__.load({
       '.dsh-sb-shell [data-sb] .sb-ctx.bad .sb-ctx-fill{background:#ff5252}' +
       '.dsh-sb-shell [data-sb] .sb-ctx-v{font-size:10px;line-height:1;opacity:.78;min-width:3ch;text-align:right}' +
       /* ---- the compaction marker --------------------------------------------
+         Lives in the session header's ribbon, beside the model id, not in the
+         strip: it answers "is it time to compact?", which is a question about
+         where the session is going, not one of the strip's readings of what it
+         has spent. Keeping it out of the strip also keeps the strip's own
+         counters (turns, steps, tok/s, the token split) exactly where they were.
+
          A square, not the strip's usual round bead: shape carries the warning
          when the colour does not. Below the amber line no element is rendered at
          all, so the `.ok` rule is only a colour for the state the marker never
@@ -117,16 +123,14 @@ window.__ModuleLoader__.load({
          rather than easing them, and reduced motion drops the animation entirely,
          leaving a solid red square: a warning that strobes is a warning someone
          has to look away from. */
-      '.dsh-sb-shell [data-sb] .sb-ctxmark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:11px;height:11px;margin:0 1px;cursor:help}' +
-      '.dsh-sb-shell [data-sb] .sb-ctxmark-dot{display:block;width:7px;height:7px;border-radius:1.5px;background:currentColor}' +
-      '.dsh-sb-shell [data-sb] .sb-ctxmark.ok{color:#00e676;opacity:.62}' +
-      '.dsh-sb-shell [data-sb] .sb-ctxmark.warn{color:#ffc400;opacity:1;animation:sb-ctxmark-pulse 2.4s ease-in-out infinite}' +
-      '.dsh-sb-shell [data-sb] .sb-ctxmark.danger{color:#ff3b30;opacity:1;box-shadow:0 0 7px rgba(255,59,48,.55);animation:sb-ctxmark-blink .85s steps(2,jump-none) infinite}' +
+      '.dsh-sb-ribbon .sb-ctxmark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:11px;height:11px;margin:0 2px;cursor:help}' +
+      '.dsh-sb-ribbon .sb-ctxmark-dot{display:block;width:7px;height:7px;border-radius:1.5px;background:currentColor}' +
+      '.dsh-sb-ribbon .sb-ctxmark.ok{color:#00e676;opacity:.62}' +
+      '.dsh-sb-ribbon .sb-ctxmark.warn{color:#ffc400;opacity:1;animation:sb-ctxmark-pulse 2.4s ease-in-out infinite}' +
+      '.dsh-sb-ribbon .sb-ctxmark.danger{color:#ff3b30;opacity:1;box-shadow:0 0 7px rgba(255,59,48,.55);animation:sb-ctxmark-blink .85s steps(2,jump-none) infinite}' +
       '@keyframes sb-ctxmark-pulse{0%,100%{opacity:.75}50%{opacity:1}}' +
       '@keyframes sb-ctxmark-blink{0%,100%{opacity:1}50%{opacity:.12}}' +
-      '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctxmark.warn{animation:sb-ctxmark-pulse 1.4s steps(2,jump-none) infinite}' +
-      '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctxmark.danger{animation:sb-ctxmark-blink 1.1s steps(2,jump-none) infinite}' +
-      '@media (prefers-reduced-motion:reduce){.dsh-sb-shell [data-sb] .sb-ctxmark{animation:none!important}}' +
+      '@media (prefers-reduced-motion:reduce){.dsh-sb-ribbon .sb-ctxmark{animation:none!important}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-ctx-fill{transition:none!important}' +
       '@keyframes sb-tps-pulse{0%,100%{opacity:.4}50%{opacity:1}}' +
       '.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-fill,.dsh-sb-shell [data-sb][data-sb-pixel] .sb-tps-needle{transition:none!important}' +
@@ -428,6 +432,13 @@ window.__ModuleLoader__.load({
       /* The effort changes behaviour (same id, different budget), so it is a
          token colour at a readable size rather than a dimmed 9.5px whisper. */
       '.dsh-sb-ribbon .sb-rb-effort{flex:0 0 auto;font-size:10.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary)}' +
+      /* The marker's own room, fenced in dashes. It butts against the tag with a
+         small gap rather than a `·` gap: a dashed edge reads as a boundary, a dot
+         reads as a separator, and the point is that this figure is not part of
+         the route the tag names. It takes the same 22px height, so the ribbon
+         does not change shape when the marker appears. */
+      '.dsh-sb-ribbon .sb-rb-room{display:inline-flex;align-items:center;flex:0 0 auto;height:22px;margin-left:2px;padding:0 5px;border:1px dashed rgba(128,136,152,.55);border-radius:var(--dsw-radius-xs,6px)}' +
+      '.dsh-sb-ribbon[data-sb-rb="relabel"] .sb-rb-room{border-color:color-mix(in srgb,var(--sb-rb-accent) 60%,transparent)}' +
       /* Provider goes first: `kilo/` in front of the id costs 5ch and says
          nothing at this width. The namespace goes with it - keeping
          `cmc-b/deepseek/` while it ellipsizes would spend the cap on path and
@@ -1420,7 +1431,33 @@ window.__ModuleLoader__.load({
           return undefined;
         }
       };
-      const selection = readSelection(useFaceValue(projectionHook, 'modelSelection'));
+      /* Reading `contextPressure` here, in parallel with `modelSelection`, is
+         what lets the ribbon carry the compaction marker: the same projection
+         the strip reads, resolved for this session by the same seat. */
+      const pressureFace = useFaceValue(projectionHook, 'contextPressure');
+      const occupiedCtx =
+        pressureFace !== null && typeof pressureFace === 'object'
+          ? typeof pressureFace.projectedTokens === 'number'
+            ? pressureFace.projectedTokens
+            : typeof pressureFace.pressureTokens === 'number'
+              ? pressureFace.pressureTokens
+              : null
+          : pressureFace;
+      const windowCtx =
+        pressureFace !== null && typeof pressureFace === 'object' && typeof pressureFace.contextWindow === 'number'
+          ? pressureFace.contextWindow
+          : null;
+      /* The ribbon reads both projections from the same guarded door: the model
+         it names, and the context band that decides whether the marker is drawn
+         beside it. Reading them here rather than from the strip is what keeps the
+         marker in the header when the strip is off, floating, or not docked. */
+      const modelFace = useFaceValue(projectionHook, 'modelSelection');
+      const selection = readSelection(modelFace);
+      const ctxPercent =
+        typeof occupiedCtx === 'number' && windowCtx !== null && windowCtx > 0
+          ? Math.min(100, Math.round((occupiedCtx / windowCtx) * 100))
+          : null;
+      const ctxMark = ctxMarker(ctxPercent, t);
 
       const [on, setOn] = React.useState(readRibbon);
       const [theme, setTheme] = React.useState(() => readStored(STORE_THEME, 'deepseek', THEME_IDS));
@@ -1511,6 +1548,13 @@ window.__ModuleLoader__.load({
         selection.effort === ''
           ? null
           : h('span', { className: 'sb-rb-effort' }, selection.effort),
+        /* The compaction marker, in its own dashed room on the ribbon. It is
+           drawn in the same pass as the model because it is read from the same
+           seat, and the dashed edge is what keeps the two apart: the tag names
+           where the session *is*, the square says whether that place can still
+           hold the next step. No dot between them, because a dot would join
+           what the dashes are meant to separate. */
+        ctxMark === null ? null : h('span', { className: 'sb-rb-room' }, ctxMark),
       );
     }
 
@@ -2354,19 +2398,9 @@ window.__ModuleLoader__.load({
           : t('metric.ctx') + ': ' + contextPercent + '% (' + compact(occupied) + ' / ' + compact(windowSize) + ')';
       const ctxGauge = contextOn ? contextGauge(contextPercent, ctxTitle) : null;
 
-      /* The compaction marker sits at the head of the right-hand cluster, before
-         the cache meter and the token split: it is the one figure there that can
-         demand an action, so it is not buried among readings. It is drawn
-         whenever the context passes the amber line, whatever the settings above
-         say - a warning you have to switch on is not a warning. */
-      const ctxMark = ctxMarker(contextPercent, t);
-      const markSep = ctxMark === null ? null : h('span', { className: 'sb-sep' }, '\u00B7');
-
       const rightGroup = h(
         'div',
         { className: 'sb-group end' },
-        ctxMark,
-        markSep,
         ctxGauge,
         ctxGauge === null ? null : h('span', { className: 'sb-sep' }, '\u00B7'),
         cachePercent === null
