@@ -519,6 +519,20 @@ irm https://raw.githubusercontent.com/mtitc-ir/DSH-statusline/main/install.ps1 |
 
 From a checkout, `.\update.cmd` (or `.\install.ps1 -Update`) does the same: `git pull --ff-only`, then `dsh plugin remove` + `add` so DSH builds a new module generation, then re-registers the bundle. Reload with Ctrl+Shift+R; restart if the old strip is still on screen.
 
+### From a temp file (PowerShell)
+
+If you have extracted the installer to a temp location, you can run the update directly:
+
+```powershell
+& "$env:TEMP\i.ps1" -Update
+```
+
+or, from cmd.exe:
+
+```bat
+powershell -NoProfile -ExecutionPolicy Bypass -Command "& \"$env:TEMP\i.ps1\" -Update"
+```
+
 Settings survive: theme, pixel, FX, phrases, context and bar choices live in the browser's `localStorage`, not in the repo.
 
 The install is a link, not a copy: the profile points at the checkout, so the checkout is the installed code. Do not move or delete it afterwards; re-run the one-liner from the new location if you do. `client.js` is committed, so a normal update needs no build step; the installer only rebuilds when a developer checkout has a newer `client.src.js` or `statusbar.css`.
