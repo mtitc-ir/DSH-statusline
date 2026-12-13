@@ -4,6 +4,9 @@ Notable changes, newest first. This project uses [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added — temp-file update command in README
+Added `& "$env:TEMP\i.ps1" -Update` (and the equivalent cmd invocation) to the **Updating** section of `README.md`, so users can run the installer from a downloaded copy with the `-Update` flag.
+
 ### Added — the model ribbon, and the relabel warning
 
 A read-only tag in the session header naming the model the session is actually running, registered into `conversation.session.header.utilities` as a fresh id so nothing shipped is shadowed.
