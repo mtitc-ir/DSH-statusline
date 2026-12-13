@@ -10,7 +10,13 @@ It also puts a **model ribbon** in the session header that names the model being
 ✻ ◇ deepseek-v4.1-flash · ◌ in the ether Zzzz      · •••••••• · 42 tok/s           ⚡99% ▰▰▰▰▰ · ↑1.4M / ↓18k · ⏱ 15m
 ```
 
-**Jump to:** [Install](#install) · [The header ribbon](#the-header-ribbon) · [When the name and the route disagree](#when-the-name-and-the-route-disagree) · [Settings](#the-settings-page) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Configuration reference](docs/CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md)
+**## Highlights
+
+* **Vaziri Font Support:** Context pills and the model ribbon render in the **Vaziri** Persian font, making Persian model names and context percentages clear and bold.
+* **Keyword Separation & Color Coding:** Key context thresholds (**OK**, **warning**, **danger**) are displayed in distinct colors and bold weight, so you instantly recognize when context is running low.
+* **Bold & Readable:** All important terms are bolded for quick scanning.
+
+Jump to:** [Install](#install) · [The header ribbon](#the-header-ribbon) · [When the name and the route disagree](#when-the-name-and-the-route-disagree) · [Settings](#the-settings-page) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Configuration reference](docs/CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md)
 
 The facts the shipped pills report — decode rate, cache-hit share, input/output split, wall time — rendered as a terminal strip that breathes at 16 bpm while working and 12 bpm while idle. The chip names the model that is actually running, with a family mark; the agent's own checklist appears beside the flow lane as one box per step. Billed totals and context occupancy stay in the hover card rather than competing with the harness's own context meter. A `demo` toggle in the card plays the whole working state on demand, so you can look at the motion without spending a prompt, and the card carries `w` / `h` steppers that resize the strip where you want it.
 
