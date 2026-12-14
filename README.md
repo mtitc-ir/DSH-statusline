@@ -10,26 +10,14 @@ It also puts a **model ribbon** in the session header that names the model being
 ✻ ◇ deepseek-v4.1-flash · ◌ in the ether Zzzz      · •••••••• · 42 tok/s           ⚡99% ▰▰▰▰▰ · ↑1.4M / ↓18k · ⏱ 15m
 ```
 
-**## Highlights 🌟**
+## Highlights
 
-**Color your harness** – Give DeepSeek Harness a fresh look with the **Vaziri** Persian font, so every model name and context percentage is clear, bold, and easy to read in your native language.
+- **The page follows the palette.** Pick a colour from the strip's swatches and the harness's own accent aliases move with it - brand, links, selection, focus ring - while every background, label and semantic colour (error, warning, success) is left alone. It is a tint, not a repaint: contrasts survive, and a warning stays a warning. Switch it off with **page tint** in Settings → Plugins.
+- **Context at a glance.** The pill beside the model ribbon names its band in colour: grey *Initializing Context* (no reading yet), still green *Context Usage OK*, pulsing amber *compacting soon* from 20%, and a red/amber handover *Compacting Required* from 25%.
+- **Soft reset.** A **soft reset** button in the settings footer reloads the Web UI without closing the app; a hard reset (closing and reopening DeepSeek Harness) is still the way to clear a cached module generation.
+- **Follows your font.** The strip inherits the harness's own UI face instead of shipping one, so a Persian host font (Vazir, Vazirmatn) is picked up automatically - the plugin never overrides it.
 
-**Highlight what matters** – Key context thresholds (**OK** 🟢, **warning** 🟠, **danger** 🔴) are color‑coded and bolded at a glance, so you instantly see when your context is running low – no squinting required.
-
-**One‑click soft restart** – The new **“Soft Reset”** button (bottom‑right, green) reloads the client module without closing the app. Perfect after theme, font, or accent‑color changes – just click, confirm, and you’re done.
-
-**Fully customizable accent** – Set `localStorage.setItem('dsh.statusbar.accentColor', 'green|amber|red')` to switch the glow, sparkline and other accent elements to your favourite colour in a single line.
-
-**Why you’ll love it:**
-- ✅ Persian‑friendly UI (Vaziri font)
-- ✅ Instant context awareness (bold + color)
-- ✅ No app restart needed (soft reset)
-- ✅ Personalized accent colour
-- ✅ Easy one‑line install/update
-
-**How it works:** The **“Soft Reset”** button sets `localStorage.setItem('dsh.statusbar.softReset', 'true')` internally, then `window.location.reload()`. The next time the page loads, the fresh `client.js` bundle is fetched, applying any new settings (accent color, Vaziri font, etc.).
-
-Jump to:** [Install](#install) · [The header ribbon](#the-header-ribbon) · [When the name and the route disagree](#when-the-name-and-the-route-disagree) · [Settings](#the-settings-page) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Configuration reference](docs/CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md)
+**Jump to:** [Install](#install) · [The header ribbon](#the-header-ribbon) · [When the name and the route disagree](#when-the-name-and-the-route-disagree) · [Settings](#the-settings-page) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Configuration reference](docs/CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md)
 
 The facts the shipped pills report — decode rate, cache-hit share, input/output split, wall time — rendered as a terminal strip that breathes at 16 bpm while working and 12 bpm while idle. The chip names the model that is actually running, with a family mark; the agent's own checklist appears beside the flow lane as one box per step. Billed totals and context occupancy stay in the hover card rather than competing with the harness's own context meter. A `demo` toggle in the card plays the whole working state on demand, so you can look at the motion without spending a prompt, and the card carries `w` / `h` steppers that resize the strip where you want it.
 

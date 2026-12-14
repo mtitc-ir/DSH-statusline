@@ -1,4 +1,4 @@
-﻿window.__ModuleLoader__.load({
+window.__ModuleLoader__.load({
   id: '@local/dsh-statusbar',
   factory(require) {
     const React = require('react');
@@ -405,7 +405,7 @@
          ancestor (or :root) and both the reading and the arc take it;
          --dsh-sb-ctx-hover covers the hover / expanded state. Unset, these
          rules resolve to the exact tokens the shipped meter already uses.
-         Selector is structural on purpose Ã¢â‚¬â€ the shipped class hash changes
+         Selector is structural on purpose — the shipped class hash changes
          between builds, but [data-composer-dock] and the 14px ring do not. */
       '[data-composer-dock]>span:has(>button>svg[viewBox="0 0 14 14"])>button{color:var(--dsh-sb-ctx,var(--dsw-alias-label-tertiary))}' +
       '[data-composer-dock]>span:has(>button>svg[viewBox="0 0 14 14"])>button>svg>circle+circle{stroke:var(--dsh-sb-ctx,var(--dsw-alias-label-tertiary))}' +
@@ -438,7 +438,7 @@
          The tint follows the palette accent like everything else here, so a
          themed header never argues with the strip beneath it - a fixed amber
          chip in a red or violet UI reads as a different component rather than
-         as a warning. The meaning lives in the dashed border and the `Ã¢â€°Â `, which
+         as a warning. The meaning lives in the dashed border and the `≠`, which
          is also the more accessible arrangement: a warning signalled by colour
          alone is invisible to a reader who cannot separate the two hues. */
       '.dsh-sb-ribbon[data-sb-rb="relabel"]{border-style:dashed;border-color:var(--dsw-alias-state-business-primary,var(--dsw-alias-border-l2,rgba(128,136,152,.55)))}' +
@@ -501,7 +501,7 @@
 
     const GLYPHS = ['\u273B', '\u273D', '\u2736', '\u2733', '\u2722', '\u00B7'];
 
-    /* The spinner vocabulary, verbatim from Claude Code's own array Ã¢â‚¬â€ 187 words
+    /* The spinner vocabulary, verbatim from Claude Code's own array — 187 words
        pulled out of the shipped binary. The terminal picks one per session and
        holds it; the strip rotates, which is the only deliberate departure.
        Trailing dots are drawn separately, so no ellipsis belongs in the word. */
@@ -541,7 +541,7 @@
     ];
 
     /* A second, much smaller array: the past tenses Claude Code prints when a
-       turn ends Ã¢â‚¬â€ `Ã¢Å“Â» Crunched for 4s`. Eight words, no more. */
+       turn ends — `✻ Crunched for 4s`. Eight words, no more. */
     const PAST_VERBS = ['Baked', 'Brewed', 'Churned', 'Cogitated', 'Cooked', 'Crunched', 'Saut\u00E9ed', 'Worked'];
 
     /* One ECG complex, 32 units wide on a 17-unit-tall baseline, repeated four
@@ -622,7 +622,7 @@
 
     /* Idle is a sleeping animal, not a screensaver: the phrase lands about
        every second breath and the glyph steps ~2x slower. Working stays brisk
-       Ã¢â‚¬â€ there the motion is the only visible signal that tokens are moving. */
+       — there the motion is the only visible signal that tokens are moving. */
     const PHRASE_MS = { work: 3750, idle: 11000 };
     const GLYPH_MS = { work: 130, idle: 700 };
     /* Pixel mode quantises both to a low frame rate; its idle step is slower
@@ -630,7 +630,7 @@
     const GLYPH_MS_PIXEL = { work: 320, idle: 900 };
     /* How long the turn-end word stays up before the strip drops back to idle. */
     const DONE_MS = 6000;
-    /* Shorter than this is not a turn worth naming Ã¢â‚¬â€ a misfire or a keystroke. */
+    /* Shorter than this is not a turn worth naming — a misfire or a keystroke. */
     const DONE_MIN_MS = 800;
 
     const THEMES = [
@@ -649,6 +649,59 @@
     ];
     const THEME_IDS = THEMES.map((theme) => theme.id);
 
+    /* The harness's own accent aliases, shifted to follow the strip's palette.
+       Only accent roles are listed - never a semantic one (error, warn, success,
+       danger) and never a background or label token. That is what makes this a
+       tint rather than a repaint: the page keeps every one of its own contrasts
+       and only the accent hue moves, so a warning stays a warning. */
+    const PAGE_TINT_VARS = [
+      '--dsw-alias-brand-primary',
+      '--dsw-alias-brand-text',
+      '--dsw-alias-link',
+      '--dsw-alias-border-selected',
+      '--dsw-alias-interactive-bg-hover-accent',
+      '--dsw-alias-trajectory-accent',
+      '--dsw-specific-sidebar-nav-item-active-accent',
+      '--dsw-alias-onboarding-accent',
+      '--dsw-focus-ring-color',
+    ];
+
+    function themeAccent(id) {
+      for (let i = 0; i < THEMES.length; i += 1) {
+        if (THEMES[i].id === id) return THEMES[i].dot;
+      }
+      return THEMES[0].dot;
+    }
+
+    /* Readable on both grounds: a near-white accent (super black, ice) used raw
+       would erase itself as an accent fill, so very light accents are pulled
+       toward black before they are handed to the page. */
+    function tintColor(accent) {
+      const hex = String(accent).replace('#', '');
+      if (hex.length !== 6) return accent;
+      const r = parseInt(hex.slice(0, 2), 16);
+      const g = parseInt(hex.slice(2, 4), 16);
+      const b = parseInt(hex.slice(4, 6), 16);
+      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      if (!isFinite(lum) || lum < 0.72) return accent;
+      return 'color-mix(in srgb, ' + accent + ' 62%, #000000)';
+    }
+
+    /* Apply (or lift) the page tint from whatever is stored right now. Called at
+       module load, on every settings announcement and from the card's own theme
+       button - one function, so the three paths cannot drift apart. */
+    function syncPageTint() {
+      if (typeof document === 'undefined' || !document.documentElement) return;
+      const root = document.documentElement;
+      const on = readStored(STORE_PAGE_TINT, 'on') !== 'off';
+      if (!on) {
+        for (let i = 0; i < PAGE_TINT_VARS.length; i += 1) root.style.removeProperty(PAGE_TINT_VARS[i]);
+        return;
+      }
+      const color = tintColor(themeAccent(readStored(STORE_THEME, 'deepseek', THEME_IDS)));
+      for (let i = 0; i < PAGE_TINT_VARS.length; i += 1) root.style.setProperty(PAGE_TINT_VARS[i], color);
+    }
+
     const STORE_THEME = 'dsh.statusbar.theme';
     const STORE_FX = 'dsh.statusbar.fx';
     const STORE_PIXEL = 'dsh.statusbar.pixel';
@@ -665,6 +718,7 @@
     const STORE_WIDTH = 'dsh.statusbar.width';
     const STORE_HEIGHT = 'dsh.statusbar.height';
     const STORE_RIBBON = 'dsh.statusbar.ribbon';
+    const STORE_PAGE_TINT = 'dsh.statusbar.pageTint';
 
     /* Size steppers. The strip is capped at 980px by the shell so it lines up
        with the conversation column; `full` drops the cap for readers who want
@@ -1293,7 +1347,7 @@
       return 'pending';
     }
 
-    /** 3821456 Ã¢â€ â€™ "3.8M", 42100 Ã¢â€ â€™ "42.1k", 820 Ã¢â€ â€™ "820". */
+    /** 3821456 → "3.8M", 42100 → "42.1k", 820 → "820". */
     function compact(value) {
       const n = num(value);
       if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
@@ -1302,7 +1356,7 @@
       return String(Math.round(n));
     }
 
-    /** Milliseconds Ã¢â€ â€™ "38s", "4m", "1h 12m". */
+    /** Milliseconds → "38s", "4m", "1h 12m". */
     function duration(ms) {
       const total = Math.max(0, Math.round(num(ms) / 1000));
       if (total < 60) return total + 's';
@@ -1311,7 +1365,7 @@
       return Math.floor(minutes / 60) + 'h ' + (minutes % 60) + 'm';
     }
 
-    /** Turn length the way Claude Code prints it: "4s", "1m 4s" Ã¢â‚¬â€ seconds never
+    /** Turn length the way Claude Code prints it: "4s", "1m 4s" — seconds never
      *  dropped once a minute is in play. */
     function turnDuration(ms) {
       const total = Math.max(0, Math.round(num(ms) / 1000));
@@ -1465,7 +1519,7 @@
      * This is the honest answer to "my model is DeepSeek 4.1 but it answered
      * as something else". A route is free to name a model anything; what the
      * harness records is the *route* it called, and a reseller route serving a
-     * model called `deepseek-Ã¢â‚¬Â¦` is a relabel, not a lie the client can prove
+     * model called `deepseek-…` is a relabel, not a lie the client can prove
      * beyond that. So the tag shows both and lets the reader see the seam,
      * instead of repeating one of them as if it were the truth.
      * @param selection - the live selection.
@@ -1555,7 +1609,7 @@
       /* The one thing this tag exists to make impossible to miss: the id names
          a vendor the route does not belong to. A reseller may call a model
          anything, and the harness only knows which route it called - so the two
-         are shown side by side with `Ã¢â€°Â ` between them rather than one silently
+         are shown side by side with `≠` between them rather than one silently
          standing in for the other. */
       const relabel = routeMismatch(selection);
       const vendor = relabel ? modelVendor(selection.model) : '';
@@ -1593,7 +1647,7 @@
         /* A real separator element, not just the flex gap: adjacent spans carry
            no whitespace between them, so a screen reader would run the id and
            the effort together into "deepseek-v4.1-flashhigh". It is read aloud
-           (not aria-hidden) for exactly that reason, and it is the same `Ã‚Â·` the
+           (not aria-hidden) for exactly that reason, and it is the same `·` the
            strip already uses as its separator everywhere. */
         selection.effort === ''
           ? null
@@ -1782,6 +1836,7 @@
           setContextOn(readStored(STORE_CONTEXT, HIDE, [SHOW, HIDE]) === SHOW);
           setHarnessBar(readStored(STORE_HARNESS, SHOW, [SHOW, HIDE]) === SHOW);
           setFloatPos(readFloatBox());
+          syncPageTint();
         };
         window.addEventListener(SETTINGS_EVENT, sync);
         return () => window.removeEventListener(SETTINGS_EVENT, sync);
@@ -1813,7 +1868,7 @@
 
       /* The turn-end word, borrowed from Claude Code's past-tense line: mark when
          work starts, spend the mark when it stops, hold the result for a beat,
-         then fall back to idle. Busy edges are the only signal used Ã¢â‚¬â€ the same
+         then fall back to idle. Busy edges are the only signal used — the same
          session-status stream that drives the breath. */
       React.useEffect(() => {
         if (working) {
@@ -2094,6 +2149,7 @@
       const chooseTheme = (id) => {
         setTheme(id);
         writeStored(STORE_THEME, id);
+        syncPageTint();
         announceSettings();
       };
       const toggleFx = () => {
@@ -2987,6 +3043,7 @@
         context: readStored(STORE_CONTEXT, HIDE, [SHOW, HIDE]),
         harness: readStored(STORE_HARNESS, SHOW, [SHOW, HIDE]),
         ribbon: readStored(STORE_RIBBON, SHOW, [SHOW, HIDE]),
+        pageTint: readStored(STORE_PAGE_TINT, 'on') !== 'off',
         phrases: readStored(STORE_PHRASES, ''),
         widthStep: readStoredIndex(STORE_WIDTH, WIDTH_DEFAULT, WIDTH_STEPS.length),
         heightStep: readStoredIndex(STORE_HEIGHT, HEIGHT_DEFAULT, HEIGHT_STEPS.length),
@@ -3013,6 +3070,7 @@
            switches the other off rather than drawing the line twice. */
         if (key === STORE_STRIP && value === SHOW) writeStored(STORE_FLOAT, HIDE);
         if (key === STORE_FLOAT && value === SHOW) writeStored(STORE_STRIP, HIDE);
+        if (key === STORE_THEME || key === STORE_PAGE_TINT) syncPageTint();
         commit();
       };
       const resetPosition = () => put(STORE_FLOATPOS, 'null');
@@ -3152,6 +3210,15 @@
                   onClick: () => put(STORE_THEME, entry.id),
                 }),
               ),
+            ),
+          ),
+          row(
+            t('settings.pageTint'),
+            h(
+              'span',
+              { className: 'sb-set-choices' },
+              choice(t('common.on'), prefs.pageTint, () => put(STORE_PAGE_TINT, 'on'), t('pageTint.title.on')),
+              choice(t('common.off'), !prefs.pageTint, () => put(STORE_PAGE_TINT, 'off'), t('pageTint.title.off')),
             ),
           ),
         ),
@@ -3320,12 +3387,24 @@
                 writeStored(STORE_RIBBON, SHOW);
                 writeStored(STORE_FLOATPOS, 'null');
                 writeStored(STORE_PHRASES, '');
+                writeStored(STORE_PAGE_TINT, 'on');
                 writeStored(STORE_WIDTH, String(WIDTH_DEFAULT));
                 writeStored(STORE_HEIGHT, String(HEIGHT_DEFAULT));
+                syncPageTint();
                 commit();
               },
             },
             t('settings.reset'),
+          ),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'sb-set-choice',
+              title: t('softReset.title'),
+              onClick: () => window.location.reload(),
+            },
+            t('settings.softReset'),
           ),
           h('span', { className: 'sb-set-hint' }, t('settings.reset.hint')),
         ),
@@ -3356,9 +3435,9 @@
       'flow.term.idle': 'a terminal line, typed slowly',
       'flow.traffic.busy': 'cars on a two-lane road: more cars and a faster road as the token rate climbs',
       'flow.traffic.idle': 'one car, and a nearly empty road',
-      'metric.cache': 'prompt tokens served from cache Ã¢â‚¬â€',
+      'metric.cache': 'prompt tokens served from cache —',
       'metric.cache.pending': 'no cached prompt sample yet',
-      'metric.split': 'uncached input Ã‚Â· output',
+      'metric.split': 'uncached input · output',
       'metric.in': 'prompt tokens sent to the model, excluding cache hits',
       'metric.out': 'tokens the model has returned this session',
       'metric.wall': 'model plus tool wall time this session',
@@ -3448,7 +3527,7 @@
       'context.title.show': 'show the context window gauge on the strip',
       'context.title.hide': 'hide the context window gauge',
       'metric.ctx': 'context window',
-      'ctx.warn': 'context filling Ã¢â‚¬â€ compacting soon',
+      'ctx.warn': 'context filling — compacting soon',
       'ctx.danger': 'Compacting Required',
       'ctx.idle': 'Initializing Context',
       'ctx.ok': 'Context Usage OK',
@@ -3470,10 +3549,11 @@
       'settings.behaviour': 'behaviour',
       'settings.size': 'size',
       'settings.theme': 'theme',
-      'settings.accentColor': 'accent color',
-      'settings.accentColor.green': 'Green',
-      'settings.accentColor.amber': 'Amber',
-      'settings.accentColor.red': 'Red',
+      'settings.pageTint': 'page tint',
+      'pageTint.title.on': "shift the harness's own accent colours to match the strip's palette - the page keeps its contrasts, only the hue follows",
+      'pageTint.title.off': 'leave the harness page in its own colours; the strip keeps its palette',
+      'settings.softReset': 'soft reset',
+      'softReset.title': 'reload the Web UI without restarting the app - a hard reset is closing and reopening DeepSeek Harness',
       'settings.fx': 'full-surface FX',
       'settings.pixel': 'low frame rate',
       'settings.lane': 'flow lane',
@@ -3484,157 +3564,154 @@
       'settings.step.up': 'one step up',
       'settings.reset': 'reset to defaults',
       'settings.reset.hint': 'palette, effects, lane, anchor and size',
-      'settings.softReset': 'Soft Reset (reload page)',
-      'settings.softReset.desc': 'Reloads the client module without closing the app. Equivalent to a soft restart.',
       'settings.preview.caption': 'status line',
       'settings.preview.phrase': 'this is how it moves',
     };
     const zh = {
-      'bar.label': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦Â Â',
-      'state.working': 'Ã¥Â·Â¥Ã¤Â½Å“Ã¤Â¸Â­',
-      'state.idle': 'Ã§Â©ÂºÃ©â€”Â²',
-      'flow.busy': 'Ã§Â²â€™Ã¥Â­ÂÃ¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦ÂµÂÃ¥Å Â¨',
-      'flow.idle': 'Ã§Â²â€™Ã¥Â­ÂÃ§Â¼â€œÃ§Â¼â€œÃ¦Â¼â€šÃ§Â§Â»',
-      'flow.ecg.busy': 'Ã¥Â¿Æ’Ã§â€ÂµÃ¦â€ºÂ²Ã§ÂºÂ¿Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦â€°Â«Ã¨Â¿â€¡',
-      'flow.ecg.idle': 'Ã¥Â¹Â³Ã§ÂºÂ¿ Ã¢â‚¬â€ Ã¥Â½â€œÃ¥â€°ÂÃ¦Â²Â¡Ã¦Å“â€°Ã¨Â§Â£Ã§Â Â',
-      'flow.wave.busy': 'Ã¤Â¸Â¤Ã¥Â±â€šÃ¦Â°Â´Ã¦Â³Â¢Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦ÂµÂÃ¥Å Â¨',
-      'flow.wave.idle': 'Ã©Ââ„¢Ã¦Â°Â´Ã¯Â¼Å’Ã§Â¼â€œÃ§Â¼â€œÃ¨ÂµÂ·Ã¤Â¼Â',
-      'flow.term.busy': 'Ã§Â»Ë†Ã§Â«Â¯Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã©â‚¬ÂÃ¥Â­â€”Ã¦â€¢Â²Ã¥â€¡Âº',
-      'flow.term.idle': 'Ã§Â»Ë†Ã§Â«Â¯Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’Ã¯Â¼Å’Ã¦â€¦Â¢Ã¦â€¦Â¢Ã¦â€¢Â²Ã¥â€¡Âº',
-      'flow.traffic.busy': 'Ã¥ÂÅ’Ã¨Â½Â¦Ã©Ââ€œÃ¨Â½Â¦Ã¦ÂµÂÃ¯Â¼Å¡token Ã©â‚¬Å¸Ã§Å½â€¡Ã¨Â¶Å Ã©Â«ËœÃ¯Â¼Å’Ã¨Â½Â¦Ã¨Â¶Å Ã¥Â¤Å¡Ã£â‚¬ÂÃ¨Â·Â¯Ã¨Â¶Å Ã¥Â¿Â«',
-      'flow.traffic.idle': 'Ã¥ÂÂªÃ¦Å“â€°Ã¤Â¸â‚¬Ã¨Â¾â€ Ã¨Â½Â¦Ã¯Â¼Å’Ã¨Â·Â¯Ã©ÂÂ¢Ã§Â©ÂºÃ¨ÂÂ¡',
-      'metric.cache': 'Ã§Â¼â€œÃ¥Â­ËœÃ¥â€˜Â½Ã¤Â¸Â­Ã§Å¡â€žÃ¦ÂÂÃ§Â¤ÂºÃ¨Â¯ÂÃ¦Â¯â€Ã¤Â¾â€¹ Ã¢â‚¬â€',
-      'metric.cache.pending': 'Ã¥Â°Å¡Ã¦â€”Â Ã§Â¼â€œÃ¥Â­ËœÃ¦Â Â·Ã¦Å“Â¬',
-      'metric.split': 'Ã¦Å“ÂªÃ§Â¼â€œÃ¥Â­ËœÃ¨Â¾â€œÃ¥â€¦Â¥ Ã‚Â· Ã¨Â¾â€œÃ¥â€¡Âº',
-      'metric.in': 'Ã¥Ââ€˜Ã§Â»â„¢Ã¦Â¨Â¡Ã¥Å¾â€¹Ã§Å¡â€žÃ¦Å“ÂªÃ§Â¼â€œÃ¥Â­ËœÃ¦ÂÂÃ§Â¤ÂºÃ¨Â¯Â token',
-      'metric.out': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¥Â·Â²Ã¨Â¿â€Ã¥â€ºÅ¾Ã§Å¡â€ž token',
-      'metric.wall': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¤Â¸Å½Ã¥Â·Â¥Ã¥â€¦Â·Ã¨â‚¬â€”Ã¦â€”Â¶',
-      'metric.tps': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¨Â§Â£Ã§Â ÂÃ©â‚¬Å¸Ã§Å½â€¡',
-      'card.title': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦Â Â',
-      'card.state': 'Ã§Å Â¶Ã¦â‚¬Â',
-      'card.turns': 'Ã¨Â½Â®Ã¦Â¬Â¡ / Ã¦Â­Â¥Ã¦â€¢Â°',
-      'card.rate': 'Ã¨Â§Â£Ã§Â ÂÃ©â‚¬Å¸Ã§Å½â€¡',
-      'card.tokens': 'Ã¨Â®Â¡Ã¨Â´Â¹ token',
-      'card.cache': 'Ã§Â¼â€œÃ¥Â­ËœÃ¥â€˜Â½Ã¤Â¸Â­',
-      'card.context': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡',
-      'card.surface': 'Ã¨Â¡Â¨Ã©ÂÂ¢Ã§Â§Â¯',
-      'card.hint': 'Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦â€¢Â°Ã¦ÂÂ®Ã¤Â¸Å½Ã©â€¦ÂÃ¨â€°Â²',
-      'fx.off': 'Ã§â€°Â¹Ã¦â€¢Ë†Ã¥â€¦Â³',
-      'fx.on': 'Ã§â€°Â¹Ã¦â€¢Ë†Ã¥Â¼â‚¬',
-      'fx.title.on': 'Ã¦â€¢Â´Ã¦ÂÂ¡Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã§Å¡â€žÃ§â€°Â¹Ã¦â€¢Ë†Ã¥Â¼â‚¬Ã§Ââ‚¬Ã¯Â¼Ë†Ã¥â€˜Â¼Ã¥ÂÂ¸Ã£â‚¬ÂÃ¦Â³Â¢Ã§ÂºÂ¹Ã£â‚¬ÂÃ¥â€¦â€°Ã¦â„¢â€¢Ã¯Â¼â€°Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥â€¦Â³Ã©â€”Â­',
-      'fx.title.off': 'Ã§â€°Â¹Ã¦â€¢Ë†Ã¥Â·Â²Ã¥â€¦Â³Ã©â€”Â­ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦ÂÂ¢Ã¥Â¤ÂÃ¥â€˜Â¼Ã¥ÂÂ¸Ã£â‚¬ÂÃ¦Â³Â¢Ã§ÂºÂ¹Ã¥â€™Å’Ã¥â€¦â€°Ã¦â„¢â€¢',
-      'pixel.off': 'Ã¤Â½Å½Ã¥Â¸Â§',
-      'pixel.on': 'Ã¤Â½Å½Ã¥Â¸Â§ Ã¥Â¼â‚¬',
-      'pixel.title.off': 'Ã¦Å Å Ã¥Å Â¨Ã§â€Â»Ã©â„¢ÂÃ¥Ë†Â°Ã¤Â½Å½Ã¥Â¸Â§Ã§Å½â€¡Ã¯Â¼Ë†Ã©â‚¬â€šÃ¥ÂË†Ã¨Â¿Å“Ã§Â¨â€¹Ã¦Â¡Å’Ã©ÂÂ¢ / Ã¨Â½Â¯Ã¤Â»Â¶Ã¦Â¸Â²Ã¦Å¸â€œÃ¯Â¼â€°',
-      'pixel.title.on': 'Ã¤Â½Å½Ã¥Â¸Â§Ã¦Â¨Â¡Ã¥Â¼ÂÃ¥Â·Â²Ã¥Â¼â‚¬Ã¥ÂÂ¯ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦ÂÂ¢Ã¥Â¤ÂÃ¥Â¹Â³Ã¦Â»â€˜Ã¥Å Â¨Ã§â€Â»',
-      'flowmode.beads': 'Ã§Â²â€™Ã¥Â­Â',
-      'flowmode.ecg': 'Ã¥Â¿Æ’Ã§â€Âµ',
-      'flowmode.wave': 'Ã¦Â°Â´Ã¦Â³Â¢',
-      'flowmode.term': 'Ã§Â»Ë†Ã§Â«Â¯',
-      'flowmode.traffic': 'Ã¨Â½Â¦Ã¦ÂµÂ',
-      'flowmode.title.beads': 'Ã¦ÂµÂÃ¥Å Â¨Ã§Å¡â€ž token Ã§Â²â€™Ã¥Â­Â Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ¥Â¹Â³Ã§ÂºÂ¿Ã¥Â¿Æ’Ã§â€Âµ',
-      'flowmode.title.ecg': 'Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã§Å¡â€žÃ¥Â¿Æ’Ã§â€ÂµÃ¦â€ºÂ²Ã§ÂºÂ¿ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ¤Â¸Â¤Ã¥Â±â€šÃ¦ÂµÂÃ¥Å Â¨Ã§Å¡â€žÃ¦Â°Â´Ã¦Â³Â¢',
-      'flowmode.title.wave': 'Ã¤Â¸Â¤Ã¥Â±â€šÃ¦Â°Â´Ã¦Â³Â¢Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦ÂµÂÃ¥Å Â¨ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ§Â»Ë†Ã§Â«Â¯Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’',
-      'flowmode.title.term': 'Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã©â‚¬ÂÃ¥Â­â€”Ã¦â€¢Â²Ã¥â€¡Âº Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ©Â«ËœÃ©â‚¬Å¸Ã¥â€¦Â¬Ã¨Â·Â¯Ã¨Â½Â¦Ã¦ÂµÂ',
-      'flowmode.title.traffic': 'Ã¥ÂÅ’Ã¨Â½Â¦Ã©Ââ€œÃ¨Â½Â¦Ã¦ÂµÂÃ¯Â¼Å’Ã©â‚¬Å¸Ã§Å½â€¡Ã¨Â¶Å Ã©Â«ËœÃ¨Â½Â¦Ã¨Â¶Å Ã¥Â¤Å¡ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¥â€ºÅ¾Ã¦ÂµÂÃ¥Å Â¨Ã§Â²â€™Ã¥Â­Â',
-      'demo.off': 'Ã¦Â¼â€Ã§Â¤Âº',
-      'demo.on': 'Ã¦Â¼â€Ã§Â¤Âº Ã¥Â¼â‚¬',
-      'demo.title.off': 'Ã¤Â¸ÂÃ¥Ââ€˜Ã©â‚¬ÂÃ¦Â¶Ë†Ã¦ÂÂ¯Ã¯Â¼Å’Ã§â€ºÂ´Ã¦Å½Â¥Ã¦â€™Â­Ã¦â€Â¾Ã¥Â·Â¥Ã¤Â½Å“Ã¤Â¸Â­Ã§Å¡â€žÃ¥Å Â¨Ã§â€Â»',
-      'demo.title.on': 'Ã§Â»â€œÃ¦ÂÅ¸Ã¦Â¼â€Ã§Â¤Âº Ã¢â‚¬â€ Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¼Å¡Ã¥ÂÅ“Ã¤Â¸â€¹Ã¥Â¹Â¶Ã¦Å Â¥Ã¥â€¡ÂºÃ¨Â¿â„¢Ã¦Â¬Â¡Ã¨Â·â€˜Ã¤Âºâ€ Ã¥Â¤Å¡Ã¤Â¹â€¦',
-      'state.demo': 'Ã¥Â·Â¥Ã¤Â½Å“Ã¤Â¸Â­Ã¯Â¼Ë†Ã¦Â¼â€Ã§Â¤ÂºÃ¯Â¼â€°',
-      'anchor.above': 'Ã¤Â¸Å Ã¦â€“Â¹',
-      'anchor.corner': 'Ã¨Â§â€™Ã¤Â¸Å ',
-      'anchor.title.above': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¦Å’â€šÃ¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦â€“Â¹Ã£â‚¬ÂÃ¥Â·Â¦Ã¥Â¯Â¹Ã©Â½Â Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦â€Â¹Ã¤Â¸ÂºÃ¨Â´Â´Ã¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Â·Â¦Ã¨Â§â€™',
-      'anchor.title.corner': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¨Â´Â´Ã¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Â·Â¦Ã¤Â¸Å Ã¨Â§â€™ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦â€Â¹Ã¥â€ºÅ¾Ã¦Å’â€šÃ¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦â€“Â¹',
-      'anchor.title.tight': 'Ã¨Â§â€™Ã¤Â¸Å Ã¦Â¨Â¡Ã¥Â¼ÂÃ©Å“â‚¬Ã¨Â¦ÂÃ§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Â·Â¦Ã¤Â¾Â§Ã§â€¢â„¢Ã¥â€¡ÂºÃ§ÂºÂ¦Ã¤Â¸â‚¬Ã¥Â¼Â Ã¥ÂÂ¡Ã§â€°â€¡Ã§Å¡â€žÃ¥Â®Â½Ã¥ÂºÂ¦ Ã¢â‚¬â€ Ã¨Â¿â„¢Ã©â€¡Å’Ã¦â€Â¾Ã¤Â¸ÂÃ¤Â¸â€¹Ã¯Â¼Å’Ã¥ÂÂ¡Ã§â€°â€¡Ã¥â€¦Ë†Ã¦Å’â€šÃ¥Å“Â¨Ã¤Â¸Å Ã©ÂÂ¢',
-      'board.activity': 'Ã¦Â´Â»Ã¥Å Â¨',
+      'bar.label': '状态栏',
+      'state.working': '工作中',
+      'state.idle': '空闲',
+      'flow.busy': '粒子按实时速率流动',
+      'flow.idle': '粒子缓缓漂移',
+      'flow.ecg.busy': '心电曲线按实时速率扫过',
+      'flow.ecg.idle': '平线 — 当前没有解码',
+      'flow.wave.busy': '两层水波按实时速率流动',
+      'flow.wave.idle': '静水，缓缓起伏',
+      'flow.term.busy': '终端命令行按实时速率逐字敲出',
+      'flow.term.idle': '终端命令行，慢慢敲出',
+      'flow.traffic.busy': '双车道车流：token 速率越高，车越多、路越快',
+      'flow.traffic.idle': '只有一辆车，路面空荡',
+      'metric.cache': '缓存命中的提示词比例 —',
+      'metric.cache.pending': '尚无缓存样本',
+      'metric.split': '未缓存输入 · 输出',
+      'metric.in': '发给模型的未缓存提示词 token',
+      'metric.out': '本会话模型已返回的 token',
+      'metric.wall': '本会话模型与工具耗时',
+      'metric.tps': '本会话解码速率',
+      'card.title': '状态栏',
+      'card.state': '状态',
+      'card.turns': '轮次 / 步数',
+      'card.rate': '解码速率',
+      'card.tokens': '计费 token',
+      'card.cache': '缓存命中',
+      'card.context': '上下文',
+      'card.surface': '表面积',
+      'card.hint': '会话数据与配色',
+      'fx.off': '特效关',
+      'fx.on': '特效开',
+      'fx.title.on': '整条状态条的特效开着（呼吸、波纹、光晕）— 点击关闭',
+      'fx.title.off': '特效已关闭 — 点击恢复呼吸、波纹和光晕',
+      'pixel.off': '低帧',
+      'pixel.on': '低帧 开',
+      'pixel.title.off': '把动画降到低帧率（适合远程桌面 / 软件渲染）',
+      'pixel.title.on': '低帧模式已开启 — 点击恢复平滑动画',
+      'flowmode.beads': '粒子',
+      'flowmode.ecg': '心电',
+      'flowmode.wave': '水波',
+      'flowmode.term': '终端',
+      'flowmode.traffic': '车流',
+      'flowmode.title.beads': '流动的 token 粒子 — 点击切换为平线心电',
+      'flowmode.title.ecg': '实时速率的心电曲线 — 点击切换为两层流动的水波',
+      'flowmode.title.wave': '两层水波按实时速率流动 — 点击切换为终端命令行',
+      'flowmode.title.term': '命令行按实时速率逐字敲出 — 点击切换为高速公路车流',
+      'flowmode.title.traffic': '双车道车流，速率越高车越多 — 点击切回流动粒子',
+      'demo.off': '演示',
+      'demo.on': '演示 开',
+      'demo.title.off': '不发送消息，直接播放工作中的动画',
+      'demo.title.on': '结束演示 — 状态条会停下并报出这次跑了多久',
+      'state.demo': '工作中（演示）',
+      'anchor.above': '上方',
+      'anchor.corner': '角上',
+      'anchor.title.above': '卡片挂在状态条上方、左对齐 — 点击改为贴在状态条左角',
+      'anchor.title.corner': '卡片贴在状态条左上角 — 点击改回挂在状态条上方',
+      'anchor.title.tight': '角上模式需要状态条左侧留出约一张卡片的宽度 — 这里放不下，卡片先挂在上面',
+      'board.activity': '活动',
       'board.tokens': 'token',
-      'board.context': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡',
-      'board.turns': 'Ã¨Â½Â®Ã¦Â¬Â¡ / Ã¦Â­Â¥Ã¦â€¢Â°',
-      'board.llm': 'Ã¦Â¨Â¡Ã¥Å¾â€¹Ã¨â‚¬â€”Ã¦â€”Â¶',
-      'board.tools': 'Ã¥Â·Â¥Ã¥â€¦Â·Ã¨â‚¬â€”Ã¦â€”Â¶',
-      'board.billed': 'Ã¨Â®Â¡Ã¨Â´Â¹',
-      'board.in': 'Ã¨Â¾â€œÃ¥â€¦Â¥',
-      'board.out': 'Ã¨Â¾â€œÃ¥â€¡Âº',
-      'board.cached': 'Ã§Â¼â€œÃ¥Â­Ëœ',
-      'board.write': 'Ã¥â€ â„¢Ã¥â€¦Â¥',
-      'board.hit': 'Ã¥â€˜Â½Ã¤Â¸Â­',
-      'board.messages': 'Ã¦Â¶Ë†Ã¦ÂÂ¯',
-      'board.systemTools': 'Ã§Â³Â»Ã§Â»Å¸Ã¥Â·Â¥Ã¥â€¦Â·',
-      'board.systemPrompt': 'Ã§Â³Â»Ã§Â»Å¸Ã¦ÂÂÃ§Â¤Âº',
-      'board.surface': 'Ã¦â‚¬Â»Ã¨Â¡Â¨Ã©ÂÂ¢Ã§Â§Â¯',
-      'board.of': 'Ã¥â€¦Â±',
-      'view.card': 'Ã¥ÂÂ¡Ã§â€°â€¡',
-      'view.board': 'Ã©ÂÂ¢Ã¦ÂÂ¿',
-      'view.title.card': 'Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¥â€ºÅ¾Ã§Â´Â§Ã¥â€¡â€˜Ã¥ÂÂ¡Ã§â€°â€¡',
-      'view.title.board': 'Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ¤Â¸â€°Ã¦Â ÂÃ©ÂÂ¢Ã¦ÂÂ¿',
-      'view.title.collapse': 'Ã¦Å Å Ã©ÂÂ¢Ã¦ÂÂ¿Ã¦Å ËœÃ¥ÂÂ Ã¦Ë†ÂÃ¤Â¸â‚¬Ã¨Â¡Å’Ã¦â€˜ËœÃ¨Â¦Â',
-      'view.title.expand': 'Ã¥Â±â€¢Ã¥Â¼â‚¬Ã©ÂÂ¢Ã¦ÂÂ¿',
-      'settings.panel': 'Ã©ÂÂ¢Ã¦ÂÂ¿',
-      'common.on': 'Ã¥Â¼â‚¬',
-      'common.off': 'Ã¥â€¦Â³',
-      'settings.strip': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
-      'settings.float': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡',
-      'settings.panel': 'Ã©ÂÂ¢Ã¦ÂÂ¿',
-      'strip.title.show': 'Ã¦ËœÂ¾Ã§Â¤ÂºÃ¨Â¾â€œÃ¥â€¦Â¥Ã¦Â¡â€ Ã¤Â¸â€¹Ã¦â€“Â¹Ã§Å¡â€žÃ§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
-      'strip.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¯Â¼â€ºÃ¦ÂµÂ®Ã¥Å Â¨Ã¥ÂÂ¡Ã§â€°â€¡Ã¥Ââ€¢Ã§â€¹Â¬Ã¥Â¼â‚¬Ã¥â€¦Â³',
-      'float.title.show': 'Ã¦ËœÂ¾Ã§Â¤ÂºÃ¦ÂµÂ®Ã¥Å Â¨Ã§Å¡â€žÃ§Å Â¶Ã¦â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡',
-      'float.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ¦ÂµÂ®Ã¥Å Â¨Ã§Å¡â€žÃ§Å Â¶Ã¦â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡',
-      'settings.phrases': 'Ã¨â€¡ÂªÃ¥Â®Å¡Ã¤Â¹â€°Ã§Å¸Â­Ã¨Â¯Â­',
-      'phrases.placeholder': 'Ã¦Â¯ÂÃ¨Â¡Å’Ã¤Â¸â‚¬Ã¥ÂÂ¥Ã¯Â¼Å’Ã©Å¡ÂÃ¦â€žÂÃ¦Â·Â»Ã¥Å Â Ã¯Â¼Å’Ã¤Â¾â€¹Ã¥Â¦â€šÃ¯Â¼Å¡Cogitating / Jitterbugging',
-      'settings.harness': 'Harness Ã§Å Â¶Ã¦â‚¬ÂÃ¦Â Â',
-      'settings.ribbon': 'Ã¦Â¨Â¡Ã¥Å¾â€¹Ã©â€œÂ­Ã§â€°Å’',
-      'ribbon.title': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦Å½Â¥Ã¤Â¸â€¹Ã¦ÂÂ¥Ã¨Â¦ÂÃ§â€Â¨Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹',
-      'ribbon.title.last': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¤Â¸Å Ã¦Â¬Â¡Ã¤Â½Â¿Ã§â€Â¨Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹',
-      'ribbon.relabel': 'Ã¨Â¿â„¢Ã¦ÂÂ¡Ã¨Â·Â¯Ã§â€Â±Ã¯Â¼Ë†{route}Ã¯Â¼â€°Ã¥Â¹Â¶Ã©ÂÅ¾ {vendor}Ã¯Â¼Å¡Harness Ã¨Â°Æ’Ã§â€Â¨Ã§Å¡â€žÃ¦ËœÂ¯Ã¥Â®Æ’Ã¦Â â€¡Ã¦Â³Â¨Ã¤Â¸Âº {model} Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¯Â¼Å’Ã¤Â½â€ Ã¨Â½Â¬Ã¥â€Â®Ã¨Â·Â¯Ã§â€Â±Ã¥ÂÂ¯Ã¤Â»Â¥Ã¨â€¡ÂªÃ¨Â¡Å’Ã¥â€˜Â½Ã¥ÂÂÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¯Â¼Å’Ã¥â€ºÂ Ã¦Â­Â¤Ã¨Â¿â„¢Ã¤Â¸ÂªÃ¥ÂÂÃ¥Â­â€”Ã¤Â¸ÂÃ¨Æ’Â½Ã¨Â¯ÂÃ¦ËœÅ½Ã¥Â°Â±Ã¦ËœÂ¯Ã¥Å½Å¸Ã¥Å½â€šÃ§Å¡â€žÃ¦ÂÆ’Ã©â€¡Â',
-      'ribbon.title.show': 'Ã¥Å“Â¨Ã¤Â¼Å¡Ã¨Â¯ÂÃ¥Â¤Â´Ã©Æ’Â¨Ã§Å¡â€žÃ¥ÂÂ³Ã¤Â¾Â§Ã¥Â·Â¥Ã¥â€¦Â·Ã¥Å’ÂºÃ¦ËœÂ¾Ã§Â¤ÂºÃ¥Â½â€œÃ¥â€°ÂÃ¨Â¿ÂÃ¨Â¡Å’Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¯Â¼Ë†Ã¥Â¤Â´Ã©Æ’Â¨Ã¥Â®Â½Ã¥ÂºÂ¦Ã¤Â¸ÂÃ¨Â¶Â³Ã§ÂºÂ¦ 420px Ã¦â€”Â¶Ã¨â€¡ÂªÃ¥Å Â¨Ã©Å¡ÂÃ¨â€”ÂÃ¯Â¼â€°',
-      'ribbon.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ¤Â¼Å¡Ã¨Â¯ÂÃ¥Â¤Â´Ã©Æ’Â¨Ã©â€¡Å’Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹Ã©â€œÂ­Ã§â€°Å’',
-      'harness.title.show': 'Ã¤Â¿ÂÃ§â€¢â„¢ Harness Ã¨â€¡ÂªÃ¥Â¸Â¦Ã§Å¡â€žÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¥Å“â€ Ã§Å½Â¯',
-      'harness.title.hide': 'Ã©Å¡ÂÃ¨â€”Â Harness Ã¨â€¡ÂªÃ¥Â¸Â¦Ã§Å¡â€žÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¥Å“â€ Ã§Å½Â¯',
-      'settings.context': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¤Â»ÂªÃ¨Â¡Â¨',
-      'context.title.show': 'Ã¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦ËœÂ¾Ã§Â¤ÂºÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§Âªâ€”Ã¥ÂÂ£Ã¤Â»ÂªÃ¨Â¡Â¨',
-      'context.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§Âªâ€”Ã¥ÂÂ£Ã¤Â»ÂªÃ¨Â¡Â¨',
-      'metric.ctx': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§Âªâ€”Ã¥ÂÂ£',
-      'ctx.warn': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¦Å½Â¥Ã¨Â¿â€˜Ã¥ÂÂ Ã¦Â»Â¡ Ã¢â‚¬â€ Ã¥ÂÂ³Ã¥Â°â€ Ã©Å“â‚¬Ã¨Â¦ÂÃ¥Å½â€¹Ã§Â¼Â©',
-      'ctx.danger': 'Ã©Å“â‚¬Ã¨Â¦ÂÃ¥Å½â€¹Ã§Â¼Â©Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡',
-      'ctx.idle': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¥Ë†ÂÃ¥Â§â€¹Ã¥Å’â€“Ã¤Â¸Â­',
-      'ctx.ok': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§â€Â¨Ã©â€¡ÂÃ¦Â­Â£Ã¥Â¸Â¸',
-      'settings.float.position': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¤Â½ÂÃ§Â½Â®',
-      'float.reset': 'Ã¦â€Â¾Ã¥â€ºÅ¾Ã¥Å½Å¸Ã¥Â¤â€ž',
-      'float.reset.title': 'Ã¦Å Å Ã¦ÂµÂ®Ã¥Å Â¨Ã¥ÂÂ¡Ã§â€°â€¡Ã¦â€Â¾Ã¥â€ºÅ¾Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦â€“Â¹',
-      'card.drag': 'Ã¦â€¹â€“Ã¥Å Â¨Ã¥ÂÂ¯Ã§Â§Â»Ã¥Å Â¨ Ã¢â‚¬â€ Ã¥ÂÅ’Ã¥â€¡Â»Ã¥Â¤ÂÃ¤Â½Â',
-      'card.close': 'Ã¥â€¦Â³Ã©â€”Â­',
-      'size.width': 'Ã¥Â®Â½',
-      'size.height': 'Ã©Â«Ëœ',
-      'size.full': 'Ã¦Â»Â¡Ã¥Â®Â½',
-      'size.narrower': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¦â€Â¶Ã§Âªâ€žÃ¤Â¸â‚¬Ã¦Â¡Â£',
-      'size.wider': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Å Â Ã¥Â®Â½Ã¤Â¸â‚¬Ã¦Â¡Â£ Ã¢â‚¬â€ Ã¦Â»Â¡Ã¥Â®Â½Ã¦â€”Â¶Ã©â€œÂºÃ¦Â»Â¡Ã¦â€¢Â´Ã¨Â¡Å’',
-      'size.shorter': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Å½â€¹Ã¦â€°ÂÃ¤Â¸â‚¬Ã¦Â¡Â£',
-      'size.taller': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Å Â Ã©Â«ËœÃ¤Â¸â‚¬Ã¦Â¡Â£',
-      'settings.title': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
-      'settings.intro': 'Ã¨Â®Â¾Ã§Â½Â®Ã¤Â¿ÂÃ¥Â­ËœÃ¥Å“Â¨Ã¥Â½â€œÃ¥â€°ÂÃ¦ÂµÂÃ¨Â§Ë†Ã¥â„¢Â¨Ã©â€¡Å’Ã£â‚¬â€šÃ¦â€Â¹Ã¥Å Â¨Ã¤Â¼Å¡Ã§Â«â€¹Ã¥Ë†Â»Ã¤Â½Å“Ã§â€Â¨Ã¥Ë†Â°Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¯Â¼Å’Ã¤Â¸Å Ã©ÂÂ¢Ã§Å¡â€žÃ©Â¢â€žÃ¨Â§Ë†Ã¦ËœÂ¯Ã§Å“Å¸Ã¥Â®Å¾Ã§Å¡â€žÃ¯Â¼Å’Ã¤Â¸ÂÃ¦ËœÂ¯Ã§Â¤ÂºÃ¦â€žÂÃ¥â€ºÂ¾Ã£â‚¬â€š',
-      'settings.appearance': 'Ã¥Â¤â€“Ã¨Â§â€š',
-      'settings.behaviour': 'Ã¨Â¡Å’Ã¤Â¸Âº',
-      'settings.size': 'Ã¥Â°ÂºÃ¥Â¯Â¸',
-      'settings.theme': 'Ã©â€¦ÂÃ¨â€°Â²',
-      'settings.fx': 'Ã¦â€¢Â´Ã¦ÂÂ¡Ã§â€°Â¹Ã¦â€¢Ë†',
-      'settings.pixel': 'Ã¤Â½Å½Ã¥Â¸Â§Ã§Å½â€¡',
-      'settings.lane': 'Ã¦ÂµÂÃ¥Å Â¨Ã¦â€¢Ë†Ã¦Å¾Å“',
-      'settings.anchor': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¤Â½ÂÃ§Â½Â®',
-      'settings.width': 'Ã¥Â®Â½Ã¥ÂºÂ¦',
-      'settings.height': 'Ã©Â«ËœÃ¥ÂºÂ¦',
-      'settings.step.down': 'Ã©â„¢ÂÃ¤Â½Å½Ã¤Â¸â‚¬Ã¦Â¡Â£',
-      'settings.step.up': 'Ã¦ÂÂÃ©Â«ËœÃ¤Â¸â‚¬Ã¦Â¡Â£',
-      'settings.reset': 'Ã¦ÂÂ¢Ã¥Â¤ÂÃ©Â»ËœÃ¨Â®Â¤',
-      'settings.reset.hint': 'Ã©â€¦ÂÃ¨â€°Â²Ã£â‚¬ÂÃ§â€°Â¹Ã¦â€¢Ë†Ã£â‚¬ÂÃ¦ÂµÂÃ¥Å Â¨Ã¦â€¢Ë†Ã¦Å¾Å“Ã£â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡Ã¤Â½ÂÃ§Â½Â®Ã¥â€™Å’Ã¥Â°ÂºÃ¥Â¯Â¸',
-      'settings.preview.caption': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
-      'settings.preview.phrase': 'Ã¥Â®Æ’Ã¥Â°Â±Ã¦ËœÂ¯Ã¨Â¿â„¢Ã¤Â¹Ë†Ã¥Å Â¨Ã§Å¡â€ž',
-      'settings.softReset': 'è»Ÿé‡å•Ÿï¼ˆé‡æ–°è¼‰å…¥é é¢ï¼‰',
-      'settings.softReset.desc': 'é‡æ–°è¼‰å…¥ç”¨æˆ¶ç«¯æ¨¡çµ„è€Œä¸é—œé–‰æ‡‰ç”¨ç¨‹å¼ã€‚ç­‰åƒ¹æ–¼è»Ÿé‡å•Ÿã€‚',
-      'settings.accentColor': 'Ã©â€¦ÂÃ¨â€°Â² accent',
-      'settings.accentColor.green': 'Ã§Â»Â¿Ã¨â€°Â²',
-      'settings.accentColor.amber': 'amber',
-      'settings.accentColor.red': 'red',
+      'board.context': '上下文',
+      'board.turns': '轮次 / 步数',
+      'board.llm': '模型耗时',
+      'board.tools': '工具耗时',
+      'board.billed': '计费',
+      'board.in': '输入',
+      'board.out': '输出',
+      'board.cached': '缓存',
+      'board.write': '写入',
+      'board.hit': '命中',
+      'board.messages': '消息',
+      'board.systemTools': '系统工具',
+      'board.systemPrompt': '系统提示',
+      'board.surface': '总表面积',
+      'board.of': '共',
+      'view.card': '卡片',
+      'view.board': '面板',
+      'view.title.card': '切换回紧凑卡片',
+      'view.title.board': '切换为三栏面板',
+      'view.title.collapse': '把面板折叠成一行摘要',
+      'view.title.expand': '展开面板',
+      'settings.panel': '面板',
+      'common.on': '开',
+      'common.off': '关',
+      'settings.strip': '状态条',
+      'settings.float': '状态卡片',
+      'settings.panel': '面板',
+      'strip.title.show': '显示输入框下方的状态条',
+      'strip.title.hide': '隐藏状态条；浮动卡片单独开关',
+      'float.title.show': '显示浮动的状态卡片',
+      'float.title.hide': '隐藏浮动的状态卡片',
+      'settings.phrases': '自定义短语',
+      'phrases.placeholder': '每行一句，随意添加，例如：Cogitating / Jitterbugging',
+      'settings.harness': 'Harness 状态栏',
+      'settings.ribbon': '模型铭牌',
+      'ribbon.title': '本会话接下来要用的模型',
+      'ribbon.title.last': '本会话上次使用的模型',
+      'ribbon.relabel': '这条路由（{route}）并非 {vendor}：Harness 调用的是它标注为 {model} 的模型，但转售路由可以自行命名模型，因此这个名字不能证明就是原厂的权重',
+      'ribbon.title.show': '在会话头部的右侧工具区显示当前运行的模型（头部宽度不足约 420px 时自动隐藏）',
+      'ribbon.title.hide': '隐藏会话头部里的模型铭牌',
+      'harness.title.show': '保留 Harness 自带的上下文圆环',
+      'harness.title.hide': '隐藏 Harness 自带的上下文圆环',
+      'settings.context': '上下文仪表',
+      'context.title.show': '在状态条上显示上下文窗口仪表',
+      'context.title.hide': '隐藏上下文窗口仪表',
+      'metric.ctx': '上下文窗口',
+      'ctx.warn': '上下文接近占满 — 即将需要压缩',
+      'ctx.danger': '需要压缩上下文',
+      'ctx.idle': '上下文初始化中',
+      'ctx.ok': '上下文用量正常',
+      'settings.float.position': '卡片位置',
+      'float.reset': '放回原处',
+      'float.reset.title': '把浮动卡片放回状态条上方',
+      'card.drag': '拖动可移动 — 双击复位',
+      'card.close': '关闭',
+      'size.width': '宽',
+      'size.height': '高',
+      'size.full': '满宽',
+      'size.narrower': '把状态条收窄一档',
+      'size.wider': '把状态条加宽一档 — 满宽时铺满整行',
+      'size.shorter': '把状态条压扁一档',
+      'size.taller': '把状态条加高一档',
+      'settings.title': '状态条',
+      'settings.intro': '设置保存在当前浏览器里。改动会立刻作用到状态条，上面的预览是真实的，不是示意图。',
+      'settings.appearance': '外观',
+      'settings.behaviour': '行为',
+      'settings.size': '尺寸',
+      'settings.theme': '配色',
+      'settings.pageTint': '页面配色跟随',
+      'pageTint.title.on': '把哈尼斯自身的强调色调整为状态条的配色 — 只改变色相，页面对比度保持不变',
+      'pageTint.title.off': '保持哈尼斯页面原有配色，状态条使用自己的配色',
+      'settings.softReset': '软重启',
+      'softReset.title': '重新加载网页界面而不重启应用 — 硬重启是关闭并重新打开 DeepSeek Harness',
+      'settings.fx': '整条特效',
+      'settings.pixel': '低帧率',
+      'settings.lane': '流动效果',
+      'settings.anchor': '卡片位置',
+      'settings.width': '宽度',
+      'settings.height': '高度',
+      'settings.step.down': '降低一档',
+      'settings.step.up': '提高一档',
+      'settings.reset': '恢复默认',
+      'settings.reset.hint': '配色、特效、流动效果、卡片位置和尺寸',
+      'settings.preview.caption': '状态条',
+      'settings.preview.phrase': '它就是这么动的',
     };
 
     /**
@@ -3717,46 +3794,10 @@
       );
     }
 
+    /* One tint at module load, before anything renders: the page follows the
+       stored palette even in a session where the strip itself is switched off. */
+    syncPageTint();
+
     return { inject, apply };
   },
 });
-// --- accentâ€‘color theme (optional, set via localStorage) ---
-(function () {
-  const map = {
-    green:   '#00e676',   // Context OK
-    amber:   '#ffc400',   // Context warning
-    red:     '#ff3b30',   // Context danger
-  };
-  const key = 'dsh.statusbar.accentColor';
-  const stored = localStorage.getItem(key);
-  const choose = stored && map[stored.toLowerCase()];
-  if (choose) {
-    document.documentElement.style.setProperty('--dsh-sb-accent', choose);
-  }
-})();
-// --- Soft Reset (page reload) ---
-(function () {
-  const btn = document.createElement('button');
-  btn.id = 'soft-reset-btn';
-  btn.innerText = 'Soft Reset (reload page)';
-  btn.style.cssText = [
-    'position:fixed',
-    'bottom:20px',
-    'right:20px',
-    'z-index:9999',
-    'padding:6px 12px',
-    'background:#00e676',
-    'color:#000',
-    'border:none',
-    'border-radius:4px',
-    'cursor:pointer',
-    'font-family:inherit',
-    'font-size:12px',
-  ].join(';');
-  btn.onclick = () => {
-    if (confirm('Really soft‑reset (reload the client module)?')) {
-      window.location.reload();
-    }
-  };
-  document.body.appendChild(btn);
-})();

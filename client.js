@@ -649,6 +649,59 @@ window.__ModuleLoader__.load({
     ];
     const THEME_IDS = THEMES.map((theme) => theme.id);
 
+    /* The harness's own accent aliases, shifted to follow the strip's palette.
+       Only accent roles are listed - never a semantic one (error, warn, success,
+       danger) and never a background or label token. That is what makes this a
+       tint rather than a repaint: the page keeps every one of its own contrasts
+       and only the accent hue moves, so a warning stays a warning. */
+    const PAGE_TINT_VARS = [
+      '--dsw-alias-brand-primary',
+      '--dsw-alias-brand-text',
+      '--dsw-alias-link',
+      '--dsw-alias-border-selected',
+      '--dsw-alias-interactive-bg-hover-accent',
+      '--dsw-alias-trajectory-accent',
+      '--dsw-specific-sidebar-nav-item-active-accent',
+      '--dsw-alias-onboarding-accent',
+      '--dsw-focus-ring-color',
+    ];
+
+    function themeAccent(id) {
+      for (let i = 0; i < THEMES.length; i += 1) {
+        if (THEMES[i].id === id) return THEMES[i].dot;
+      }
+      return THEMES[0].dot;
+    }
+
+    /* Readable on both grounds: a near-white accent (super black, ice) used raw
+       would erase itself as an accent fill, so very light accents are pulled
+       toward black before they are handed to the page. */
+    function tintColor(accent) {
+      const hex = String(accent).replace('#', '');
+      if (hex.length !== 6) return accent;
+      const r = parseInt(hex.slice(0, 2), 16);
+      const g = parseInt(hex.slice(2, 4), 16);
+      const b = parseInt(hex.slice(4, 6), 16);
+      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      if (!isFinite(lum) || lum < 0.72) return accent;
+      return 'color-mix(in srgb, ' + accent + ' 62%, #000000)';
+    }
+
+    /* Apply (or lift) the page tint from whatever is stored right now. Called at
+       module load, on every settings announcement and from the card's own theme
+       button - one function, so the three paths cannot drift apart. */
+    function syncPageTint() {
+      if (typeof document === 'undefined' || !document.documentElement) return;
+      const root = document.documentElement;
+      const on = readStored(STORE_PAGE_TINT, 'on') !== 'off';
+      if (!on) {
+        for (let i = 0; i < PAGE_TINT_VARS.length; i += 1) root.style.removeProperty(PAGE_TINT_VARS[i]);
+        return;
+      }
+      const color = tintColor(themeAccent(readStored(STORE_THEME, 'deepseek', THEME_IDS)));
+      for (let i = 0; i < PAGE_TINT_VARS.length; i += 1) root.style.setProperty(PAGE_TINT_VARS[i], color);
+    }
+
     const STORE_THEME = 'dsh.statusbar.theme';
     const STORE_FX = 'dsh.statusbar.fx';
     const STORE_PIXEL = 'dsh.statusbar.pixel';
@@ -665,6 +718,7 @@ window.__ModuleLoader__.load({
     const STORE_WIDTH = 'dsh.statusbar.width';
     const STORE_HEIGHT = 'dsh.statusbar.height';
     const STORE_RIBBON = 'dsh.statusbar.ribbon';
+    const STORE_PAGE_TINT = 'dsh.statusbar.pageTint';
 
     /* Size steppers. The strip is capped at 980px by the shell so it lines up
        with the conversation column; `full` drops the cap for readers who want
@@ -1782,6 +1836,7 @@ window.__ModuleLoader__.load({
           setContextOn(readStored(STORE_CONTEXT, HIDE, [SHOW, HIDE]) === SHOW);
           setHarnessBar(readStored(STORE_HARNESS, SHOW, [SHOW, HIDE]) === SHOW);
           setFloatPos(readFloatBox());
+          syncPageTint();
         };
         window.addEventListener(SETTINGS_EVENT, sync);
         return () => window.removeEventListener(SETTINGS_EVENT, sync);
@@ -2094,6 +2149,7 @@ window.__ModuleLoader__.load({
       const chooseTheme = (id) => {
         setTheme(id);
         writeStored(STORE_THEME, id);
+        syncPageTint();
         announceSettings();
       };
       const toggleFx = () => {
@@ -2987,6 +3043,7 @@ window.__ModuleLoader__.load({
         context: readStored(STORE_CONTEXT, HIDE, [SHOW, HIDE]),
         harness: readStored(STORE_HARNESS, SHOW, [SHOW, HIDE]),
         ribbon: readStored(STORE_RIBBON, SHOW, [SHOW, HIDE]),
+        pageTint: readStored(STORE_PAGE_TINT, 'on') !== 'off',
         phrases: readStored(STORE_PHRASES, ''),
         widthStep: readStoredIndex(STORE_WIDTH, WIDTH_DEFAULT, WIDTH_STEPS.length),
         heightStep: readStoredIndex(STORE_HEIGHT, HEIGHT_DEFAULT, HEIGHT_STEPS.length),
@@ -3013,6 +3070,7 @@ window.__ModuleLoader__.load({
            switches the other off rather than drawing the line twice. */
         if (key === STORE_STRIP && value === SHOW) writeStored(STORE_FLOAT, HIDE);
         if (key === STORE_FLOAT && value === SHOW) writeStored(STORE_STRIP, HIDE);
+        if (key === STORE_THEME || key === STORE_PAGE_TINT) syncPageTint();
         commit();
       };
       const resetPosition = () => put(STORE_FLOATPOS, 'null');
@@ -3152,6 +3210,15 @@ window.__ModuleLoader__.load({
                   onClick: () => put(STORE_THEME, entry.id),
                 }),
               ),
+            ),
+          ),
+          row(
+            t('settings.pageTint'),
+            h(
+              'span',
+              { className: 'sb-set-choices' },
+              choice(t('common.on'), prefs.pageTint, () => put(STORE_PAGE_TINT, 'on'), t('pageTint.title.on')),
+              choice(t('common.off'), !prefs.pageTint, () => put(STORE_PAGE_TINT, 'off'), t('pageTint.title.off')),
             ),
           ),
         ),
@@ -3320,12 +3387,24 @@ window.__ModuleLoader__.load({
                 writeStored(STORE_RIBBON, SHOW);
                 writeStored(STORE_FLOATPOS, 'null');
                 writeStored(STORE_PHRASES, '');
+                writeStored(STORE_PAGE_TINT, 'on');
                 writeStored(STORE_WIDTH, String(WIDTH_DEFAULT));
                 writeStored(STORE_HEIGHT, String(HEIGHT_DEFAULT));
+                syncPageTint();
                 commit();
               },
             },
             t('settings.reset'),
+          ),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'sb-set-choice',
+              title: t('softReset.title'),
+              onClick: () => window.location.reload(),
+            },
+            t('settings.softReset'),
           ),
           h('span', { className: 'sb-set-hint' }, t('settings.reset.hint')),
         ),
@@ -3470,6 +3549,11 @@ window.__ModuleLoader__.load({
       'settings.behaviour': 'behaviour',
       'settings.size': 'size',
       'settings.theme': 'theme',
+      'settings.pageTint': 'page tint',
+      'pageTint.title.on': "shift the harness's own accent colours to match the strip's palette - the page keeps its contrasts, only the hue follows",
+      'pageTint.title.off': 'leave the harness page in its own colours; the strip keeps its palette',
+      'settings.softReset': 'soft reset',
+      'softReset.title': 'reload the Web UI without restarting the app - a hard reset is closing and reopening DeepSeek Harness',
       'settings.fx': 'full-surface FX',
       'settings.pixel': 'low frame rate',
       'settings.lane': 'flow lane',
@@ -3611,6 +3695,11 @@ window.__ModuleLoader__.load({
       'settings.behaviour': '行为',
       'settings.size': '尺寸',
       'settings.theme': '配色',
+      'settings.pageTint': '页面配色跟随',
+      'pageTint.title.on': '把哈尼斯自身的强调色调整为状态条的配色 — 只改变色相，页面对比度保持不变',
+      'pageTint.title.off': '保持哈尼斯页面原有配色，状态条使用自己的配色',
+      'settings.softReset': '软重启',
+      'softReset.title': '重新加载网页界面而不重启应用 — 硬重启是关闭并重新打开 DeepSeek Harness',
       'settings.fx': '整条特效',
       'settings.pixel': '低帧率',
       'settings.lane': '流动效果',
@@ -3704,6 +3793,10 @@ window.__ModuleLoader__.load({
         ),
       );
     }
+
+    /* One tint at module load, before anything renders: the page follows the
+       stored palette even in a session where the strip itself is switched off. */
+    syncPageTint();
 
     return { inject, apply };
   },
