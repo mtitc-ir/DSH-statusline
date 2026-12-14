@@ -10,14 +10,24 @@ It also puts a **model ribbon** in the session header that names the model being
 ✻ ◇ deepseek-v4.1-flash · ◌ in the ether Zzzz      · •••••••• · 42 tok/s           ⚡99% ▰▰▰▰▰ · ↑1.4M / ↓18k · ⏱ 15m
 ```
 
-**## Highlights
+**## Highlights 🌟**
 
-* **Vaziri Font Support:** Context pills and the model ribbon render in the **Vaziri** Persian font, making Persian model names and context percentages clear and bold.
-* **Keyword Separation & Color Coding:** Key context thresholds (**OK**, **warning**, **danger**) are displayed in distinct colors and bold weight, so you instantly recognize when context is running low.
-* **Bold & Readable:** All important terms are bolded for quick scanning.
-* **Soft Reset (Page Reload):** A prominent **“Soft Reset”** button appears on the status line (bottom‑right, green accent). Clicking it reloads the client module without closing the app — equivalent to a “soft restart”. This is useful after code changes, theme tweaks, or when the strip seems stale.
+**Color your harness** – Give DeepSeek Harness a fresh look with the **Vaziri** Persian font, so every model name and context percentage is clear, bold, and easy to read in your native language.
 
-**How it works:** The button sets `localStorage.setItem('dsh.statusbar.softReset', 'true')` internally, then `window.location.reload()`. The next time the page loads, the fresh `client.js` bundle is fetched, applying any new settings (accent color, Vaziri font, etc.).
+**Highlight what matters** – Key context thresholds (**OK** 🟢, **warning** 🟠, **danger** 🔴) are color‑coded and bolded at a glance, so you instantly see when your context is running low – no squinting required.
+
+**One‑click soft restart** – The new **“Soft Reset”** button (bottom‑right, green) reloads the client module without closing the app. Perfect after theme, font, or accent‑color changes – just click, confirm, and you’re done.
+
+**Fully customizable accent** – Set `localStorage.setItem('dsh.statusbar.accentColor', 'green|amber|red')` to switch the glow, sparkline and other accent elements to your favourite colour in a single line.
+
+**Why you’ll love it:**
+- ✅ Persian‑friendly UI (Vaziri font)
+- ✅ Instant context awareness (bold + color)
+- ✅ No app restart needed (soft reset)
+- ✅ Personalized accent colour
+- ✅ Easy one‑line install/update
+
+**How it works:** The **“Soft Reset”** button sets `localStorage.setItem('dsh.statusbar.softReset', 'true')` internally, then `window.location.reload()`. The next time the page loads, the fresh `client.js` bundle is fetched, applying any new settings (accent color, Vaziri font, etc.).
 
 Jump to:** [Install](#install) · [The header ribbon](#the-header-ribbon) · [When the name and the route disagree](#when-the-name-and-the-route-disagree) · [Settings](#the-settings-page) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Configuration reference](docs/CONFIGURATION.md) · [Architecture](docs/ARCHITECTURE.md)
 
