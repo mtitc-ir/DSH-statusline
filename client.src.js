@@ -1,4 +1,4 @@
-window.__ModuleLoader__.load({
+﻿window.__ModuleLoader__.load({
   id: '@local/dsh-statusbar',
   factory(require) {
     const React = require('react');
@@ -405,7 +405,7 @@ window.__ModuleLoader__.load({
          ancestor (or :root) and both the reading and the arc take it;
          --dsh-sb-ctx-hover covers the hover / expanded state. Unset, these
          rules resolve to the exact tokens the shipped meter already uses.
-         Selector is structural on purpose â€” the shipped class hash changes
+         Selector is structural on purpose Ã¢â‚¬â€ the shipped class hash changes
          between builds, but [data-composer-dock] and the 14px ring do not. */
       '[data-composer-dock]>span:has(>button>svg[viewBox="0 0 14 14"])>button{color:var(--dsh-sb-ctx,var(--dsw-alias-label-tertiary))}' +
       '[data-composer-dock]>span:has(>button>svg[viewBox="0 0 14 14"])>button>svg>circle+circle{stroke:var(--dsh-sb-ctx,var(--dsw-alias-label-tertiary))}' +
@@ -438,7 +438,7 @@ window.__ModuleLoader__.load({
          The tint follows the palette accent like everything else here, so a
          themed header never argues with the strip beneath it - a fixed amber
          chip in a red or violet UI reads as a different component rather than
-         as a warning. The meaning lives in the dashed border and the `â‰ `, which
+         as a warning. The meaning lives in the dashed border and the `Ã¢â€°Â `, which
          is also the more accessible arrangement: a warning signalled by colour
          alone is invisible to a reader who cannot separate the two hues. */
       '.dsh-sb-ribbon[data-sb-rb="relabel"]{border-style:dashed;border-color:var(--dsw-alias-state-business-primary,var(--dsw-alias-border-l2,rgba(128,136,152,.55)))}' +
@@ -501,7 +501,7 @@ window.__ModuleLoader__.load({
 
     const GLYPHS = ['\u273B', '\u273D', '\u2736', '\u2733', '\u2722', '\u00B7'];
 
-    /* The spinner vocabulary, verbatim from Claude Code's own array â€” 187 words
+    /* The spinner vocabulary, verbatim from Claude Code's own array Ã¢â‚¬â€ 187 words
        pulled out of the shipped binary. The terminal picks one per session and
        holds it; the strip rotates, which is the only deliberate departure.
        Trailing dots are drawn separately, so no ellipsis belongs in the word. */
@@ -541,7 +541,7 @@ window.__ModuleLoader__.load({
     ];
 
     /* A second, much smaller array: the past tenses Claude Code prints when a
-       turn ends â€” `âœ» Crunched for 4s`. Eight words, no more. */
+       turn ends Ã¢â‚¬â€ `Ã¢Å“Â» Crunched for 4s`. Eight words, no more. */
     const PAST_VERBS = ['Baked', 'Brewed', 'Churned', 'Cogitated', 'Cooked', 'Crunched', 'Saut\u00E9ed', 'Worked'];
 
     /* One ECG complex, 32 units wide on a 17-unit-tall baseline, repeated four
@@ -622,7 +622,7 @@ window.__ModuleLoader__.load({
 
     /* Idle is a sleeping animal, not a screensaver: the phrase lands about
        every second breath and the glyph steps ~2x slower. Working stays brisk
-       â€” there the motion is the only visible signal that tokens are moving. */
+       Ã¢â‚¬â€ there the motion is the only visible signal that tokens are moving. */
     const PHRASE_MS = { work: 3750, idle: 11000 };
     const GLYPH_MS = { work: 130, idle: 700 };
     /* Pixel mode quantises both to a low frame rate; its idle step is slower
@@ -630,7 +630,7 @@ window.__ModuleLoader__.load({
     const GLYPH_MS_PIXEL = { work: 320, idle: 900 };
     /* How long the turn-end word stays up before the strip drops back to idle. */
     const DONE_MS = 6000;
-    /* Shorter than this is not a turn worth naming â€” a misfire or a keystroke. */
+    /* Shorter than this is not a turn worth naming Ã¢â‚¬â€ a misfire or a keystroke. */
     const DONE_MIN_MS = 800;
 
     const THEMES = [
@@ -1293,7 +1293,7 @@ window.__ModuleLoader__.load({
       return 'pending';
     }
 
-    /** 3821456 â†’ "3.8M", 42100 â†’ "42.1k", 820 â†’ "820". */
+    /** 3821456 Ã¢â€ â€™ "3.8M", 42100 Ã¢â€ â€™ "42.1k", 820 Ã¢â€ â€™ "820". */
     function compact(value) {
       const n = num(value);
       if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
@@ -1302,7 +1302,7 @@ window.__ModuleLoader__.load({
       return String(Math.round(n));
     }
 
-    /** Milliseconds â†’ "38s", "4m", "1h 12m". */
+    /** Milliseconds Ã¢â€ â€™ "38s", "4m", "1h 12m". */
     function duration(ms) {
       const total = Math.max(0, Math.round(num(ms) / 1000));
       if (total < 60) return total + 's';
@@ -1311,7 +1311,7 @@ window.__ModuleLoader__.load({
       return Math.floor(minutes / 60) + 'h ' + (minutes % 60) + 'm';
     }
 
-    /** Turn length the way Claude Code prints it: "4s", "1m 4s" â€” seconds never
+    /** Turn length the way Claude Code prints it: "4s", "1m 4s" Ã¢â‚¬â€ seconds never
      *  dropped once a minute is in play. */
     function turnDuration(ms) {
       const total = Math.max(0, Math.round(num(ms) / 1000));
@@ -1465,7 +1465,7 @@ window.__ModuleLoader__.load({
      * This is the honest answer to "my model is DeepSeek 4.1 but it answered
      * as something else". A route is free to name a model anything; what the
      * harness records is the *route* it called, and a reseller route serving a
-     * model called `deepseek-â€¦` is a relabel, not a lie the client can prove
+     * model called `deepseek-Ã¢â‚¬Â¦` is a relabel, not a lie the client can prove
      * beyond that. So the tag shows both and lets the reader see the seam,
      * instead of repeating one of them as if it were the truth.
      * @param selection - the live selection.
@@ -1555,7 +1555,7 @@ window.__ModuleLoader__.load({
       /* The one thing this tag exists to make impossible to miss: the id names
          a vendor the route does not belong to. A reseller may call a model
          anything, and the harness only knows which route it called - so the two
-         are shown side by side with `â‰ ` between them rather than one silently
+         are shown side by side with `Ã¢â€°Â ` between them rather than one silently
          standing in for the other. */
       const relabel = routeMismatch(selection);
       const vendor = relabel ? modelVendor(selection.model) : '';
@@ -1593,7 +1593,7 @@ window.__ModuleLoader__.load({
         /* A real separator element, not just the flex gap: adjacent spans carry
            no whitespace between them, so a screen reader would run the id and
            the effort together into "deepseek-v4.1-flashhigh". It is read aloud
-           (not aria-hidden) for exactly that reason, and it is the same `Â·` the
+           (not aria-hidden) for exactly that reason, and it is the same `Ã‚Â·` the
            strip already uses as its separator everywhere. */
         selection.effort === ''
           ? null
@@ -1813,7 +1813,7 @@ window.__ModuleLoader__.load({
 
       /* The turn-end word, borrowed from Claude Code's past-tense line: mark when
          work starts, spend the mark when it stops, hold the result for a beat,
-         then fall back to idle. Busy edges are the only signal used â€” the same
+         then fall back to idle. Busy edges are the only signal used Ã¢â‚¬â€ the same
          session-status stream that drives the breath. */
       React.useEffect(() => {
         if (working) {
@@ -3356,9 +3356,9 @@ window.__ModuleLoader__.load({
       'flow.term.idle': 'a terminal line, typed slowly',
       'flow.traffic.busy': 'cars on a two-lane road: more cars and a faster road as the token rate climbs',
       'flow.traffic.idle': 'one car, and a nearly empty road',
-      'metric.cache': 'prompt tokens served from cache â€”',
+      'metric.cache': 'prompt tokens served from cache Ã¢â‚¬â€',
       'metric.cache.pending': 'no cached prompt sample yet',
-      'metric.split': 'uncached input Â· output',
+      'metric.split': 'uncached input Ã‚Â· output',
       'metric.in': 'prompt tokens sent to the model, excluding cache hits',
       'metric.out': 'tokens the model has returned this session',
       'metric.wall': 'model plus tool wall time this session',
@@ -3448,7 +3448,7 @@ window.__ModuleLoader__.load({
       'context.title.show': 'show the context window gauge on the strip',
       'context.title.hide': 'hide the context window gauge',
       'metric.ctx': 'context window',
-      'ctx.warn': 'context filling â€” compacting soon',
+      'ctx.warn': 'context filling Ã¢â‚¬â€ compacting soon',
       'ctx.danger': 'Compacting Required',
       'ctx.idle': 'Initializing Context',
       'ctx.ok': 'Context Usage OK',
@@ -3490,149 +3490,149 @@ window.__ModuleLoader__.load({
       'settings.preview.phrase': 'this is how it moves',
     };
     const zh = {
-      'bar.label': 'çŠ¶æ€æ ',
-      'state.working': 'å·¥ä½œä¸­',
-      'state.idle': 'ç©ºé—²',
-      'flow.busy': 'ç²’å­æŒ‰å®žæ—¶é€ŸçŽ‡æµåŠ¨',
-      'flow.idle': 'ç²’å­ç¼“ç¼“æ¼‚ç§»',
-      'flow.ecg.busy': 'å¿ƒç”µæ›²çº¿æŒ‰å®žæ—¶é€ŸçŽ‡æ‰«è¿‡',
-      'flow.ecg.idle': 'å¹³çº¿ â€” å½“å‰æ²¡æœ‰è§£ç ',
-      'flow.wave.busy': 'ä¸¤å±‚æ°´æ³¢æŒ‰å®žæ—¶é€ŸçŽ‡æµåŠ¨',
-      'flow.wave.idle': 'é™æ°´ï¼Œç¼“ç¼“èµ·ä¼',
-      'flow.term.busy': 'ç»ˆç«¯å‘½ä»¤è¡ŒæŒ‰å®žæ—¶é€ŸçŽ‡é€å­—æ•²å‡º',
-      'flow.term.idle': 'ç»ˆç«¯å‘½ä»¤è¡Œï¼Œæ…¢æ…¢æ•²å‡º',
-      'flow.traffic.busy': 'åŒè½¦é“è½¦æµï¼štoken é€ŸçŽ‡è¶Šé«˜ï¼Œè½¦è¶Šå¤šã€è·¯è¶Šå¿«',
-      'flow.traffic.idle': 'åªæœ‰ä¸€è¾†è½¦ï¼Œè·¯é¢ç©ºè¡',
-      'metric.cache': 'ç¼“å­˜å‘½ä¸­çš„æç¤ºè¯æ¯”ä¾‹ â€”',
-      'metric.cache.pending': 'å°šæ— ç¼“å­˜æ ·æœ¬',
-      'metric.split': 'æœªç¼“å­˜è¾“å…¥ Â· è¾“å‡º',
-      'metric.in': 'å‘ç»™æ¨¡åž‹çš„æœªç¼“å­˜æç¤ºè¯ token',
-      'metric.out': 'æœ¬ä¼šè¯æ¨¡åž‹å·²è¿”å›žçš„ token',
-      'metric.wall': 'æœ¬ä¼šè¯æ¨¡åž‹ä¸Žå·¥å…·è€—æ—¶',
-      'metric.tps': 'æœ¬ä¼šè¯è§£ç é€ŸçŽ‡',
-      'card.title': 'çŠ¶æ€æ ',
-      'card.state': 'çŠ¶æ€',
-      'card.turns': 'è½®æ¬¡ / æ­¥æ•°',
-      'card.rate': 'è§£ç é€ŸçŽ‡',
-      'card.tokens': 'è®¡è´¹ token',
-      'card.cache': 'ç¼“å­˜å‘½ä¸­',
-      'card.context': 'ä¸Šä¸‹æ–‡',
-      'card.surface': 'è¡¨é¢ç§¯',
-      'card.hint': 'ä¼šè¯æ•°æ®ä¸Žé…è‰²',
-      'fx.off': 'ç‰¹æ•ˆå…³',
-      'fx.on': 'ç‰¹æ•ˆå¼€',
-      'fx.title.on': 'æ•´æ¡çŠ¶æ€æ¡çš„ç‰¹æ•ˆå¼€ç€ï¼ˆå‘¼å¸ã€æ³¢çº¹ã€å…‰æ™•ï¼‰â€” ç‚¹å‡»å…³é—­',
-      'fx.title.off': 'ç‰¹æ•ˆå·²å…³é—­ â€” ç‚¹å‡»æ¢å¤å‘¼å¸ã€æ³¢çº¹å’Œå…‰æ™•',
-      'pixel.off': 'ä½Žå¸§',
-      'pixel.on': 'ä½Žå¸§ å¼€',
-      'pixel.title.off': 'æŠŠåŠ¨ç”»é™åˆ°ä½Žå¸§çŽ‡ï¼ˆé€‚åˆè¿œç¨‹æ¡Œé¢ / è½¯ä»¶æ¸²æŸ“ï¼‰',
-      'pixel.title.on': 'ä½Žå¸§æ¨¡å¼å·²å¼€å¯ â€” ç‚¹å‡»æ¢å¤å¹³æ»‘åŠ¨ç”»',
-      'flowmode.beads': 'ç²’å­',
-      'flowmode.ecg': 'å¿ƒç”µ',
-      'flowmode.wave': 'æ°´æ³¢',
-      'flowmode.term': 'ç»ˆç«¯',
-      'flowmode.traffic': 'è½¦æµ',
-      'flowmode.title.beads': 'æµåŠ¨çš„ token ç²’å­ â€” ç‚¹å‡»åˆ‡æ¢ä¸ºå¹³çº¿å¿ƒç”µ',
-      'flowmode.title.ecg': 'å®žæ—¶é€ŸçŽ‡çš„å¿ƒç”µæ›²çº¿ â€” ç‚¹å‡»åˆ‡æ¢ä¸ºä¸¤å±‚æµåŠ¨çš„æ°´æ³¢',
-      'flowmode.title.wave': 'ä¸¤å±‚æ°´æ³¢æŒ‰å®žæ—¶é€ŸçŽ‡æµåŠ¨ â€” ç‚¹å‡»åˆ‡æ¢ä¸ºç»ˆç«¯å‘½ä»¤è¡Œ',
-      'flowmode.title.term': 'å‘½ä»¤è¡ŒæŒ‰å®žæ—¶é€ŸçŽ‡é€å­—æ•²å‡º â€” ç‚¹å‡»åˆ‡æ¢ä¸ºé«˜é€Ÿå…¬è·¯è½¦æµ',
-      'flowmode.title.traffic': 'åŒè½¦é“è½¦æµï¼Œé€ŸçŽ‡è¶Šé«˜è½¦è¶Šå¤š â€” ç‚¹å‡»åˆ‡å›žæµåŠ¨ç²’å­',
-      'demo.off': 'æ¼”ç¤º',
-      'demo.on': 'æ¼”ç¤º å¼€',
-      'demo.title.off': 'ä¸å‘é€æ¶ˆæ¯ï¼Œç›´æŽ¥æ’­æ”¾å·¥ä½œä¸­çš„åŠ¨ç”»',
-      'demo.title.on': 'ç»“æŸæ¼”ç¤º â€” çŠ¶æ€æ¡ä¼šåœä¸‹å¹¶æŠ¥å‡ºè¿™æ¬¡è·‘äº†å¤šä¹…',
-      'state.demo': 'å·¥ä½œä¸­ï¼ˆæ¼”ç¤ºï¼‰',
-      'anchor.above': 'ä¸Šæ–¹',
-      'anchor.corner': 'è§’ä¸Š',
-      'anchor.title.above': 'å¡ç‰‡æŒ‚åœ¨çŠ¶æ€æ¡ä¸Šæ–¹ã€å·¦å¯¹é½ â€” ç‚¹å‡»æ”¹ä¸ºè´´åœ¨çŠ¶æ€æ¡å·¦è§’',
-      'anchor.title.corner': 'å¡ç‰‡è´´åœ¨çŠ¶æ€æ¡å·¦ä¸Šè§’ â€” ç‚¹å‡»æ”¹å›žæŒ‚åœ¨çŠ¶æ€æ¡ä¸Šæ–¹',
-      'anchor.title.tight': 'è§’ä¸Šæ¨¡å¼éœ€è¦çŠ¶æ€æ¡å·¦ä¾§ç•™å‡ºçº¦ä¸€å¼ å¡ç‰‡çš„å®½åº¦ â€” è¿™é‡Œæ”¾ä¸ä¸‹ï¼Œå¡ç‰‡å…ˆæŒ‚åœ¨ä¸Šé¢',
-      'board.activity': 'æ´»åŠ¨',
+      'bar.label': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦Â Â',
+      'state.working': 'Ã¥Â·Â¥Ã¤Â½Å“Ã¤Â¸Â­',
+      'state.idle': 'Ã§Â©ÂºÃ©â€”Â²',
+      'flow.busy': 'Ã§Â²â€™Ã¥Â­ÂÃ¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦ÂµÂÃ¥Å Â¨',
+      'flow.idle': 'Ã§Â²â€™Ã¥Â­ÂÃ§Â¼â€œÃ§Â¼â€œÃ¦Â¼â€šÃ§Â§Â»',
+      'flow.ecg.busy': 'Ã¥Â¿Æ’Ã§â€ÂµÃ¦â€ºÂ²Ã§ÂºÂ¿Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦â€°Â«Ã¨Â¿â€¡',
+      'flow.ecg.idle': 'Ã¥Â¹Â³Ã§ÂºÂ¿ Ã¢â‚¬â€ Ã¥Â½â€œÃ¥â€°ÂÃ¦Â²Â¡Ã¦Å“â€°Ã¨Â§Â£Ã§Â Â',
+      'flow.wave.busy': 'Ã¤Â¸Â¤Ã¥Â±â€šÃ¦Â°Â´Ã¦Â³Â¢Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦ÂµÂÃ¥Å Â¨',
+      'flow.wave.idle': 'Ã©Ââ„¢Ã¦Â°Â´Ã¯Â¼Å’Ã§Â¼â€œÃ§Â¼â€œÃ¨ÂµÂ·Ã¤Â¼Â',
+      'flow.term.busy': 'Ã§Â»Ë†Ã§Â«Â¯Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã©â‚¬ÂÃ¥Â­â€”Ã¦â€¢Â²Ã¥â€¡Âº',
+      'flow.term.idle': 'Ã§Â»Ë†Ã§Â«Â¯Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’Ã¯Â¼Å’Ã¦â€¦Â¢Ã¦â€¦Â¢Ã¦â€¢Â²Ã¥â€¡Âº',
+      'flow.traffic.busy': 'Ã¥ÂÅ’Ã¨Â½Â¦Ã©Ââ€œÃ¨Â½Â¦Ã¦ÂµÂÃ¯Â¼Å¡token Ã©â‚¬Å¸Ã§Å½â€¡Ã¨Â¶Å Ã©Â«ËœÃ¯Â¼Å’Ã¨Â½Â¦Ã¨Â¶Å Ã¥Â¤Å¡Ã£â‚¬ÂÃ¨Â·Â¯Ã¨Â¶Å Ã¥Â¿Â«',
+      'flow.traffic.idle': 'Ã¥ÂÂªÃ¦Å“â€°Ã¤Â¸â‚¬Ã¨Â¾â€ Ã¨Â½Â¦Ã¯Â¼Å’Ã¨Â·Â¯Ã©ÂÂ¢Ã§Â©ÂºÃ¨ÂÂ¡',
+      'metric.cache': 'Ã§Â¼â€œÃ¥Â­ËœÃ¥â€˜Â½Ã¤Â¸Â­Ã§Å¡â€žÃ¦ÂÂÃ§Â¤ÂºÃ¨Â¯ÂÃ¦Â¯â€Ã¤Â¾â€¹ Ã¢â‚¬â€',
+      'metric.cache.pending': 'Ã¥Â°Å¡Ã¦â€”Â Ã§Â¼â€œÃ¥Â­ËœÃ¦Â Â·Ã¦Å“Â¬',
+      'metric.split': 'Ã¦Å“ÂªÃ§Â¼â€œÃ¥Â­ËœÃ¨Â¾â€œÃ¥â€¦Â¥ Ã‚Â· Ã¨Â¾â€œÃ¥â€¡Âº',
+      'metric.in': 'Ã¥Ââ€˜Ã§Â»â„¢Ã¦Â¨Â¡Ã¥Å¾â€¹Ã§Å¡â€žÃ¦Å“ÂªÃ§Â¼â€œÃ¥Â­ËœÃ¦ÂÂÃ§Â¤ÂºÃ¨Â¯Â token',
+      'metric.out': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¥Â·Â²Ã¨Â¿â€Ã¥â€ºÅ¾Ã§Å¡â€ž token',
+      'metric.wall': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¤Â¸Å½Ã¥Â·Â¥Ã¥â€¦Â·Ã¨â‚¬â€”Ã¦â€”Â¶',
+      'metric.tps': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¨Â§Â£Ã§Â ÂÃ©â‚¬Å¸Ã§Å½â€¡',
+      'card.title': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦Â Â',
+      'card.state': 'Ã§Å Â¶Ã¦â‚¬Â',
+      'card.turns': 'Ã¨Â½Â®Ã¦Â¬Â¡ / Ã¦Â­Â¥Ã¦â€¢Â°',
+      'card.rate': 'Ã¨Â§Â£Ã§Â ÂÃ©â‚¬Å¸Ã§Å½â€¡',
+      'card.tokens': 'Ã¨Â®Â¡Ã¨Â´Â¹ token',
+      'card.cache': 'Ã§Â¼â€œÃ¥Â­ËœÃ¥â€˜Â½Ã¤Â¸Â­',
+      'card.context': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡',
+      'card.surface': 'Ã¨Â¡Â¨Ã©ÂÂ¢Ã§Â§Â¯',
+      'card.hint': 'Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦â€¢Â°Ã¦ÂÂ®Ã¤Â¸Å½Ã©â€¦ÂÃ¨â€°Â²',
+      'fx.off': 'Ã§â€°Â¹Ã¦â€¢Ë†Ã¥â€¦Â³',
+      'fx.on': 'Ã§â€°Â¹Ã¦â€¢Ë†Ã¥Â¼â‚¬',
+      'fx.title.on': 'Ã¦â€¢Â´Ã¦ÂÂ¡Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã§Å¡â€žÃ§â€°Â¹Ã¦â€¢Ë†Ã¥Â¼â‚¬Ã§Ââ‚¬Ã¯Â¼Ë†Ã¥â€˜Â¼Ã¥ÂÂ¸Ã£â‚¬ÂÃ¦Â³Â¢Ã§ÂºÂ¹Ã£â‚¬ÂÃ¥â€¦â€°Ã¦â„¢â€¢Ã¯Â¼â€°Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥â€¦Â³Ã©â€”Â­',
+      'fx.title.off': 'Ã§â€°Â¹Ã¦â€¢Ë†Ã¥Â·Â²Ã¥â€¦Â³Ã©â€”Â­ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦ÂÂ¢Ã¥Â¤ÂÃ¥â€˜Â¼Ã¥ÂÂ¸Ã£â‚¬ÂÃ¦Â³Â¢Ã§ÂºÂ¹Ã¥â€™Å’Ã¥â€¦â€°Ã¦â„¢â€¢',
+      'pixel.off': 'Ã¤Â½Å½Ã¥Â¸Â§',
+      'pixel.on': 'Ã¤Â½Å½Ã¥Â¸Â§ Ã¥Â¼â‚¬',
+      'pixel.title.off': 'Ã¦Å Å Ã¥Å Â¨Ã§â€Â»Ã©â„¢ÂÃ¥Ë†Â°Ã¤Â½Å½Ã¥Â¸Â§Ã§Å½â€¡Ã¯Â¼Ë†Ã©â‚¬â€šÃ¥ÂË†Ã¨Â¿Å“Ã§Â¨â€¹Ã¦Â¡Å’Ã©ÂÂ¢ / Ã¨Â½Â¯Ã¤Â»Â¶Ã¦Â¸Â²Ã¦Å¸â€œÃ¯Â¼â€°',
+      'pixel.title.on': 'Ã¤Â½Å½Ã¥Â¸Â§Ã¦Â¨Â¡Ã¥Â¼ÂÃ¥Â·Â²Ã¥Â¼â‚¬Ã¥ÂÂ¯ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦ÂÂ¢Ã¥Â¤ÂÃ¥Â¹Â³Ã¦Â»â€˜Ã¥Å Â¨Ã§â€Â»',
+      'flowmode.beads': 'Ã§Â²â€™Ã¥Â­Â',
+      'flowmode.ecg': 'Ã¥Â¿Æ’Ã§â€Âµ',
+      'flowmode.wave': 'Ã¦Â°Â´Ã¦Â³Â¢',
+      'flowmode.term': 'Ã§Â»Ë†Ã§Â«Â¯',
+      'flowmode.traffic': 'Ã¨Â½Â¦Ã¦ÂµÂ',
+      'flowmode.title.beads': 'Ã¦ÂµÂÃ¥Å Â¨Ã§Å¡â€ž token Ã§Â²â€™Ã¥Â­Â Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ¥Â¹Â³Ã§ÂºÂ¿Ã¥Â¿Æ’Ã§â€Âµ',
+      'flowmode.title.ecg': 'Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã§Å¡â€žÃ¥Â¿Æ’Ã§â€ÂµÃ¦â€ºÂ²Ã§ÂºÂ¿ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ¤Â¸Â¤Ã¥Â±â€šÃ¦ÂµÂÃ¥Å Â¨Ã§Å¡â€žÃ¦Â°Â´Ã¦Â³Â¢',
+      'flowmode.title.wave': 'Ã¤Â¸Â¤Ã¥Â±â€šÃ¦Â°Â´Ã¦Â³Â¢Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã¦ÂµÂÃ¥Å Â¨ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ§Â»Ë†Ã§Â«Â¯Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’',
+      'flowmode.title.term': 'Ã¥â€˜Â½Ã¤Â»Â¤Ã¨Â¡Å’Ã¦Å’â€°Ã¥Â®Å¾Ã¦â€”Â¶Ã©â‚¬Å¸Ã§Å½â€¡Ã©â‚¬ÂÃ¥Â­â€”Ã¦â€¢Â²Ã¥â€¡Âº Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ©Â«ËœÃ©â‚¬Å¸Ã¥â€¦Â¬Ã¨Â·Â¯Ã¨Â½Â¦Ã¦ÂµÂ',
+      'flowmode.title.traffic': 'Ã¥ÂÅ’Ã¨Â½Â¦Ã©Ââ€œÃ¨Â½Â¦Ã¦ÂµÂÃ¯Â¼Å’Ã©â‚¬Å¸Ã§Å½â€¡Ã¨Â¶Å Ã©Â«ËœÃ¨Â½Â¦Ã¨Â¶Å Ã¥Â¤Å¡ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¥Ë†â€¡Ã¥â€ºÅ¾Ã¦ÂµÂÃ¥Å Â¨Ã§Â²â€™Ã¥Â­Â',
+      'demo.off': 'Ã¦Â¼â€Ã§Â¤Âº',
+      'demo.on': 'Ã¦Â¼â€Ã§Â¤Âº Ã¥Â¼â‚¬',
+      'demo.title.off': 'Ã¤Â¸ÂÃ¥Ââ€˜Ã©â‚¬ÂÃ¦Â¶Ë†Ã¦ÂÂ¯Ã¯Â¼Å’Ã§â€ºÂ´Ã¦Å½Â¥Ã¦â€™Â­Ã¦â€Â¾Ã¥Â·Â¥Ã¤Â½Å“Ã¤Â¸Â­Ã§Å¡â€žÃ¥Å Â¨Ã§â€Â»',
+      'demo.title.on': 'Ã§Â»â€œÃ¦ÂÅ¸Ã¦Â¼â€Ã§Â¤Âº Ã¢â‚¬â€ Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¼Å¡Ã¥ÂÅ“Ã¤Â¸â€¹Ã¥Â¹Â¶Ã¦Å Â¥Ã¥â€¡ÂºÃ¨Â¿â„¢Ã¦Â¬Â¡Ã¨Â·â€˜Ã¤Âºâ€ Ã¥Â¤Å¡Ã¤Â¹â€¦',
+      'state.demo': 'Ã¥Â·Â¥Ã¤Â½Å“Ã¤Â¸Â­Ã¯Â¼Ë†Ã¦Â¼â€Ã§Â¤ÂºÃ¯Â¼â€°',
+      'anchor.above': 'Ã¤Â¸Å Ã¦â€“Â¹',
+      'anchor.corner': 'Ã¨Â§â€™Ã¤Â¸Å ',
+      'anchor.title.above': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¦Å’â€šÃ¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦â€“Â¹Ã£â‚¬ÂÃ¥Â·Â¦Ã¥Â¯Â¹Ã©Â½Â Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦â€Â¹Ã¤Â¸ÂºÃ¨Â´Â´Ã¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Â·Â¦Ã¨Â§â€™',
+      'anchor.title.corner': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¨Â´Â´Ã¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Â·Â¦Ã¤Â¸Å Ã¨Â§â€™ Ã¢â‚¬â€ Ã§â€šÂ¹Ã¥â€¡Â»Ã¦â€Â¹Ã¥â€ºÅ¾Ã¦Å’â€šÃ¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦â€“Â¹',
+      'anchor.title.tight': 'Ã¨Â§â€™Ã¤Â¸Å Ã¦Â¨Â¡Ã¥Â¼ÂÃ©Å“â‚¬Ã¨Â¦ÂÃ§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Â·Â¦Ã¤Â¾Â§Ã§â€¢â„¢Ã¥â€¡ÂºÃ§ÂºÂ¦Ã¤Â¸â‚¬Ã¥Â¼Â Ã¥ÂÂ¡Ã§â€°â€¡Ã§Å¡â€žÃ¥Â®Â½Ã¥ÂºÂ¦ Ã¢â‚¬â€ Ã¨Â¿â„¢Ã©â€¡Å’Ã¦â€Â¾Ã¤Â¸ÂÃ¤Â¸â€¹Ã¯Â¼Å’Ã¥ÂÂ¡Ã§â€°â€¡Ã¥â€¦Ë†Ã¦Å’â€šÃ¥Å“Â¨Ã¤Â¸Å Ã©ÂÂ¢',
+      'board.activity': 'Ã¦Â´Â»Ã¥Å Â¨',
       'board.tokens': 'token',
-      'board.context': 'ä¸Šä¸‹æ–‡',
-      'board.turns': 'è½®æ¬¡ / æ­¥æ•°',
-      'board.llm': 'æ¨¡åž‹è€—æ—¶',
-      'board.tools': 'å·¥å…·è€—æ—¶',
-      'board.billed': 'è®¡è´¹',
-      'board.in': 'è¾“å…¥',
-      'board.out': 'è¾“å‡º',
-      'board.cached': 'ç¼“å­˜',
-      'board.write': 'å†™å…¥',
-      'board.hit': 'å‘½ä¸­',
-      'board.messages': 'æ¶ˆæ¯',
-      'board.systemTools': 'ç³»ç»Ÿå·¥å…·',
-      'board.systemPrompt': 'ç³»ç»Ÿæç¤º',
-      'board.surface': 'æ€»è¡¨é¢ç§¯',
-      'board.of': 'å…±',
-      'view.card': 'å¡ç‰‡',
-      'view.board': 'é¢æ¿',
-      'view.title.card': 'åˆ‡æ¢å›žç´§å‡‘å¡ç‰‡',
-      'view.title.board': 'åˆ‡æ¢ä¸ºä¸‰æ é¢æ¿',
-      'view.title.collapse': 'æŠŠé¢æ¿æŠ˜å æˆä¸€è¡Œæ‘˜è¦',
-      'view.title.expand': 'å±•å¼€é¢æ¿',
-      'settings.panel': 'é¢æ¿',
-      'common.on': 'å¼€',
-      'common.off': 'å…³',
-      'settings.strip': 'çŠ¶æ€æ¡',
-      'settings.float': 'çŠ¶æ€å¡ç‰‡',
-      'settings.panel': 'é¢æ¿',
-      'strip.title.show': 'æ˜¾ç¤ºè¾“å…¥æ¡†ä¸‹æ–¹çš„çŠ¶æ€æ¡',
-      'strip.title.hide': 'éšè—çŠ¶æ€æ¡ï¼›æµ®åŠ¨å¡ç‰‡å•ç‹¬å¼€å…³',
-      'float.title.show': 'æ˜¾ç¤ºæµ®åŠ¨çš„çŠ¶æ€å¡ç‰‡',
-      'float.title.hide': 'éšè—æµ®åŠ¨çš„çŠ¶æ€å¡ç‰‡',
-      'settings.phrases': 'è‡ªå®šä¹‰çŸ­è¯­',
-      'phrases.placeholder': 'æ¯è¡Œä¸€å¥ï¼Œéšæ„æ·»åŠ ï¼Œä¾‹å¦‚ï¼šCogitating / Jitterbugging',
-      'settings.harness': 'Harness çŠ¶æ€æ ',
-      'settings.ribbon': 'æ¨¡åž‹é“­ç‰Œ',
-      'ribbon.title': 'æœ¬ä¼šè¯æŽ¥ä¸‹æ¥è¦ç”¨çš„æ¨¡åž‹',
-      'ribbon.title.last': 'æœ¬ä¼šè¯ä¸Šæ¬¡ä½¿ç”¨çš„æ¨¡åž‹',
-      'ribbon.relabel': 'è¿™æ¡è·¯ç”±ï¼ˆ{route}ï¼‰å¹¶éž {vendor}ï¼šHarness è°ƒç”¨çš„æ˜¯å®ƒæ ‡æ³¨ä¸º {model} çš„æ¨¡åž‹ï¼Œä½†è½¬å”®è·¯ç”±å¯ä»¥è‡ªè¡Œå‘½åæ¨¡åž‹ï¼Œå› æ­¤è¿™ä¸ªåå­—ä¸èƒ½è¯æ˜Žå°±æ˜¯åŽŸåŽ‚çš„æƒé‡',
-      'ribbon.title.show': 'åœ¨ä¼šè¯å¤´éƒ¨çš„å³ä¾§å·¥å…·åŒºæ˜¾ç¤ºå½“å‰è¿è¡Œçš„æ¨¡åž‹ï¼ˆå¤´éƒ¨å®½åº¦ä¸è¶³çº¦ 420px æ—¶è‡ªåŠ¨éšè—ï¼‰',
-      'ribbon.title.hide': 'éšè—ä¼šè¯å¤´éƒ¨é‡Œçš„æ¨¡åž‹é“­ç‰Œ',
-      'harness.title.show': 'ä¿ç•™ Harness è‡ªå¸¦çš„ä¸Šä¸‹æ–‡åœ†çŽ¯',
-      'harness.title.hide': 'éšè— Harness è‡ªå¸¦çš„ä¸Šä¸‹æ–‡åœ†çŽ¯',
-      'settings.context': 'ä¸Šä¸‹æ–‡ä»ªè¡¨',
-      'context.title.show': 'åœ¨çŠ¶æ€æ¡ä¸Šæ˜¾ç¤ºä¸Šä¸‹æ–‡çª—å£ä»ªè¡¨',
-      'context.title.hide': 'éšè—ä¸Šä¸‹æ–‡çª—å£ä»ªè¡¨',
-      'metric.ctx': 'ä¸Šä¸‹æ–‡çª—å£',
-      'ctx.warn': 'ä¸Šä¸‹æ–‡æŽ¥è¿‘å æ»¡ â€” å³å°†éœ€è¦åŽ‹ç¼©',
-      'ctx.danger': 'éœ€è¦åŽ‹ç¼©ä¸Šä¸‹æ–‡',
-      'ctx.idle': 'ä¸Šä¸‹æ–‡åˆå§‹åŒ–ä¸­',
-      'ctx.ok': 'ä¸Šä¸‹æ–‡ç”¨é‡æ­£å¸¸',
-      'settings.float.position': 'å¡ç‰‡ä½ç½®',
-      'float.reset': 'æ”¾å›žåŽŸå¤„',
-      'float.reset.title': 'æŠŠæµ®åŠ¨å¡ç‰‡æ”¾å›žçŠ¶æ€æ¡ä¸Šæ–¹',
-      'card.drag': 'æ‹–åŠ¨å¯ç§»åŠ¨ â€” åŒå‡»å¤ä½',
-      'card.close': 'å…³é—­',
-      'size.width': 'å®½',
-      'size.height': 'é«˜',
-      'size.full': 'æ»¡å®½',
-      'size.narrower': 'æŠŠçŠ¶æ€æ¡æ”¶çª„ä¸€æ¡£',
-      'size.wider': 'æŠŠçŠ¶æ€æ¡åŠ å®½ä¸€æ¡£ â€” æ»¡å®½æ—¶é“ºæ»¡æ•´è¡Œ',
-      'size.shorter': 'æŠŠçŠ¶æ€æ¡åŽ‹æ‰ä¸€æ¡£',
-      'size.taller': 'æŠŠçŠ¶æ€æ¡åŠ é«˜ä¸€æ¡£',
-      'settings.title': 'çŠ¶æ€æ¡',
-      'settings.intro': 'è®¾ç½®ä¿å­˜åœ¨å½“å‰æµè§ˆå™¨é‡Œã€‚æ”¹åŠ¨ä¼šç«‹åˆ»ä½œç”¨åˆ°çŠ¶æ€æ¡ï¼Œä¸Šé¢çš„é¢„è§ˆæ˜¯çœŸå®žçš„ï¼Œä¸æ˜¯ç¤ºæ„å›¾ã€‚',
-      'settings.appearance': 'å¤–è§‚',
-      'settings.behaviour': 'è¡Œä¸º',
-      'settings.size': 'å°ºå¯¸',
-      'settings.theme': 'é…è‰²',
-      'settings.fx': 'æ•´æ¡ç‰¹æ•ˆ',
-      'settings.pixel': 'ä½Žå¸§çŽ‡',
-      'settings.lane': 'æµåŠ¨æ•ˆæžœ',
-      'settings.anchor': 'å¡ç‰‡ä½ç½®',
-      'settings.width': 'å®½åº¦',
-      'settings.height': 'é«˜åº¦',
-      'settings.step.down': 'é™ä½Žä¸€æ¡£',
-      'settings.step.up': 'æé«˜ä¸€æ¡£',
-      'settings.reset': 'æ¢å¤é»˜è®¤',
-      'settings.reset.hint': 'é…è‰²ã€ç‰¹æ•ˆã€æµåŠ¨æ•ˆæžœã€å¡ç‰‡ä½ç½®å’Œå°ºå¯¸',
-      'settings.preview.caption': 'çŠ¶æ€æ¡',
-      'settings.preview.phrase': 'å®ƒå°±æ˜¯è¿™ä¹ˆåŠ¨çš„',
-      'settings.softReset': '軟重啟（重新載入頁面）',
-      'settings.softReset.desc': '重新載入用戶端模組而不關閉應用程式。等價於軟重啟。',
-      'settings.accentColor': 'é…è‰² accent',
-      'settings.accentColor.green': 'ç»¿è‰²',
+      'board.context': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡',
+      'board.turns': 'Ã¨Â½Â®Ã¦Â¬Â¡ / Ã¦Â­Â¥Ã¦â€¢Â°',
+      'board.llm': 'Ã¦Â¨Â¡Ã¥Å¾â€¹Ã¨â‚¬â€”Ã¦â€”Â¶',
+      'board.tools': 'Ã¥Â·Â¥Ã¥â€¦Â·Ã¨â‚¬â€”Ã¦â€”Â¶',
+      'board.billed': 'Ã¨Â®Â¡Ã¨Â´Â¹',
+      'board.in': 'Ã¨Â¾â€œÃ¥â€¦Â¥',
+      'board.out': 'Ã¨Â¾â€œÃ¥â€¡Âº',
+      'board.cached': 'Ã§Â¼â€œÃ¥Â­Ëœ',
+      'board.write': 'Ã¥â€ â„¢Ã¥â€¦Â¥',
+      'board.hit': 'Ã¥â€˜Â½Ã¤Â¸Â­',
+      'board.messages': 'Ã¦Â¶Ë†Ã¦ÂÂ¯',
+      'board.systemTools': 'Ã§Â³Â»Ã§Â»Å¸Ã¥Â·Â¥Ã¥â€¦Â·',
+      'board.systemPrompt': 'Ã§Â³Â»Ã§Â»Å¸Ã¦ÂÂÃ§Â¤Âº',
+      'board.surface': 'Ã¦â‚¬Â»Ã¨Â¡Â¨Ã©ÂÂ¢Ã§Â§Â¯',
+      'board.of': 'Ã¥â€¦Â±',
+      'view.card': 'Ã¥ÂÂ¡Ã§â€°â€¡',
+      'view.board': 'Ã©ÂÂ¢Ã¦ÂÂ¿',
+      'view.title.card': 'Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¥â€ºÅ¾Ã§Â´Â§Ã¥â€¡â€˜Ã¥ÂÂ¡Ã§â€°â€¡',
+      'view.title.board': 'Ã¥Ë†â€¡Ã¦ÂÂ¢Ã¤Â¸ÂºÃ¤Â¸â€°Ã¦Â ÂÃ©ÂÂ¢Ã¦ÂÂ¿',
+      'view.title.collapse': 'Ã¦Å Å Ã©ÂÂ¢Ã¦ÂÂ¿Ã¦Å ËœÃ¥ÂÂ Ã¦Ë†ÂÃ¤Â¸â‚¬Ã¨Â¡Å’Ã¦â€˜ËœÃ¨Â¦Â',
+      'view.title.expand': 'Ã¥Â±â€¢Ã¥Â¼â‚¬Ã©ÂÂ¢Ã¦ÂÂ¿',
+      'settings.panel': 'Ã©ÂÂ¢Ã¦ÂÂ¿',
+      'common.on': 'Ã¥Â¼â‚¬',
+      'common.off': 'Ã¥â€¦Â³',
+      'settings.strip': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
+      'settings.float': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡',
+      'settings.panel': 'Ã©ÂÂ¢Ã¦ÂÂ¿',
+      'strip.title.show': 'Ã¦ËœÂ¾Ã§Â¤ÂºÃ¨Â¾â€œÃ¥â€¦Â¥Ã¦Â¡â€ Ã¤Â¸â€¹Ã¦â€“Â¹Ã§Å¡â€žÃ§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
+      'strip.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¯Â¼â€ºÃ¦ÂµÂ®Ã¥Å Â¨Ã¥ÂÂ¡Ã§â€°â€¡Ã¥Ââ€¢Ã§â€¹Â¬Ã¥Â¼â‚¬Ã¥â€¦Â³',
+      'float.title.show': 'Ã¦ËœÂ¾Ã§Â¤ÂºÃ¦ÂµÂ®Ã¥Å Â¨Ã§Å¡â€žÃ§Å Â¶Ã¦â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡',
+      'float.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ¦ÂµÂ®Ã¥Å Â¨Ã§Å¡â€žÃ§Å Â¶Ã¦â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡',
+      'settings.phrases': 'Ã¨â€¡ÂªÃ¥Â®Å¡Ã¤Â¹â€°Ã§Å¸Â­Ã¨Â¯Â­',
+      'phrases.placeholder': 'Ã¦Â¯ÂÃ¨Â¡Å’Ã¤Â¸â‚¬Ã¥ÂÂ¥Ã¯Â¼Å’Ã©Å¡ÂÃ¦â€žÂÃ¦Â·Â»Ã¥Å Â Ã¯Â¼Å’Ã¤Â¾â€¹Ã¥Â¦â€šÃ¯Â¼Å¡Cogitating / Jitterbugging',
+      'settings.harness': 'Harness Ã§Å Â¶Ã¦â‚¬ÂÃ¦Â Â',
+      'settings.ribbon': 'Ã¦Â¨Â¡Ã¥Å¾â€¹Ã©â€œÂ­Ã§â€°Å’',
+      'ribbon.title': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¦Å½Â¥Ã¤Â¸â€¹Ã¦ÂÂ¥Ã¨Â¦ÂÃ§â€Â¨Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹',
+      'ribbon.title.last': 'Ã¦Å“Â¬Ã¤Â¼Å¡Ã¨Â¯ÂÃ¤Â¸Å Ã¦Â¬Â¡Ã¤Â½Â¿Ã§â€Â¨Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹',
+      'ribbon.relabel': 'Ã¨Â¿â„¢Ã¦ÂÂ¡Ã¨Â·Â¯Ã§â€Â±Ã¯Â¼Ë†{route}Ã¯Â¼â€°Ã¥Â¹Â¶Ã©ÂÅ¾ {vendor}Ã¯Â¼Å¡Harness Ã¨Â°Æ’Ã§â€Â¨Ã§Å¡â€žÃ¦ËœÂ¯Ã¥Â®Æ’Ã¦Â â€¡Ã¦Â³Â¨Ã¤Â¸Âº {model} Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¯Â¼Å’Ã¤Â½â€ Ã¨Â½Â¬Ã¥â€Â®Ã¨Â·Â¯Ã§â€Â±Ã¥ÂÂ¯Ã¤Â»Â¥Ã¨â€¡ÂªÃ¨Â¡Å’Ã¥â€˜Â½Ã¥ÂÂÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¯Â¼Å’Ã¥â€ºÂ Ã¦Â­Â¤Ã¨Â¿â„¢Ã¤Â¸ÂªÃ¥ÂÂÃ¥Â­â€”Ã¤Â¸ÂÃ¨Æ’Â½Ã¨Â¯ÂÃ¦ËœÅ½Ã¥Â°Â±Ã¦ËœÂ¯Ã¥Å½Å¸Ã¥Å½â€šÃ§Å¡â€žÃ¦ÂÆ’Ã©â€¡Â',
+      'ribbon.title.show': 'Ã¥Å“Â¨Ã¤Â¼Å¡Ã¨Â¯ÂÃ¥Â¤Â´Ã©Æ’Â¨Ã§Å¡â€žÃ¥ÂÂ³Ã¤Â¾Â§Ã¥Â·Â¥Ã¥â€¦Â·Ã¥Å’ÂºÃ¦ËœÂ¾Ã§Â¤ÂºÃ¥Â½â€œÃ¥â€°ÂÃ¨Â¿ÂÃ¨Â¡Å’Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹Ã¯Â¼Ë†Ã¥Â¤Â´Ã©Æ’Â¨Ã¥Â®Â½Ã¥ÂºÂ¦Ã¤Â¸ÂÃ¨Â¶Â³Ã§ÂºÂ¦ 420px Ã¦â€”Â¶Ã¨â€¡ÂªÃ¥Å Â¨Ã©Å¡ÂÃ¨â€”ÂÃ¯Â¼â€°',
+      'ribbon.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ¤Â¼Å¡Ã¨Â¯ÂÃ¥Â¤Â´Ã©Æ’Â¨Ã©â€¡Å’Ã§Å¡â€žÃ¦Â¨Â¡Ã¥Å¾â€¹Ã©â€œÂ­Ã§â€°Å’',
+      'harness.title.show': 'Ã¤Â¿ÂÃ§â€¢â„¢ Harness Ã¨â€¡ÂªÃ¥Â¸Â¦Ã§Å¡â€žÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¥Å“â€ Ã§Å½Â¯',
+      'harness.title.hide': 'Ã©Å¡ÂÃ¨â€”Â Harness Ã¨â€¡ÂªÃ¥Â¸Â¦Ã§Å¡â€žÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¥Å“â€ Ã§Å½Â¯',
+      'settings.context': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¤Â»ÂªÃ¨Â¡Â¨',
+      'context.title.show': 'Ã¥Å“Â¨Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦ËœÂ¾Ã§Â¤ÂºÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§Âªâ€”Ã¥ÂÂ£Ã¤Â»ÂªÃ¨Â¡Â¨',
+      'context.title.hide': 'Ã©Å¡ÂÃ¨â€”ÂÃ¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§Âªâ€”Ã¥ÂÂ£Ã¤Â»ÂªÃ¨Â¡Â¨',
+      'metric.ctx': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§Âªâ€”Ã¥ÂÂ£',
+      'ctx.warn': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¦Å½Â¥Ã¨Â¿â€˜Ã¥ÂÂ Ã¦Â»Â¡ Ã¢â‚¬â€ Ã¥ÂÂ³Ã¥Â°â€ Ã©Å“â‚¬Ã¨Â¦ÂÃ¥Å½â€¹Ã§Â¼Â©',
+      'ctx.danger': 'Ã©Å“â‚¬Ã¨Â¦ÂÃ¥Å½â€¹Ã§Â¼Â©Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡',
+      'ctx.idle': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã¥Ë†ÂÃ¥Â§â€¹Ã¥Å’â€“Ã¤Â¸Â­',
+      'ctx.ok': 'Ã¤Â¸Å Ã¤Â¸â€¹Ã¦â€“â€¡Ã§â€Â¨Ã©â€¡ÂÃ¦Â­Â£Ã¥Â¸Â¸',
+      'settings.float.position': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¤Â½ÂÃ§Â½Â®',
+      'float.reset': 'Ã¦â€Â¾Ã¥â€ºÅ¾Ã¥Å½Å¸Ã¥Â¤â€ž',
+      'float.reset.title': 'Ã¦Å Å Ã¦ÂµÂ®Ã¥Å Â¨Ã¥ÂÂ¡Ã§â€°â€¡Ã¦â€Â¾Ã¥â€ºÅ¾Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¤Â¸Å Ã¦â€“Â¹',
+      'card.drag': 'Ã¦â€¹â€“Ã¥Å Â¨Ã¥ÂÂ¯Ã§Â§Â»Ã¥Å Â¨ Ã¢â‚¬â€ Ã¥ÂÅ’Ã¥â€¡Â»Ã¥Â¤ÂÃ¤Â½Â',
+      'card.close': 'Ã¥â€¦Â³Ã©â€”Â­',
+      'size.width': 'Ã¥Â®Â½',
+      'size.height': 'Ã©Â«Ëœ',
+      'size.full': 'Ã¦Â»Â¡Ã¥Â®Â½',
+      'size.narrower': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¦â€Â¶Ã§Âªâ€žÃ¤Â¸â‚¬Ã¦Â¡Â£',
+      'size.wider': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Å Â Ã¥Â®Â½Ã¤Â¸â‚¬Ã¦Â¡Â£ Ã¢â‚¬â€ Ã¦Â»Â¡Ã¥Â®Â½Ã¦â€”Â¶Ã©â€œÂºÃ¦Â»Â¡Ã¦â€¢Â´Ã¨Â¡Å’',
+      'size.shorter': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Å½â€¹Ã¦â€°ÂÃ¤Â¸â‚¬Ã¦Â¡Â£',
+      'size.taller': 'Ã¦Å Å Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¥Å Â Ã©Â«ËœÃ¤Â¸â‚¬Ã¦Â¡Â£',
+      'settings.title': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
+      'settings.intro': 'Ã¨Â®Â¾Ã§Â½Â®Ã¤Â¿ÂÃ¥Â­ËœÃ¥Å“Â¨Ã¥Â½â€œÃ¥â€°ÂÃ¦ÂµÂÃ¨Â§Ë†Ã¥â„¢Â¨Ã©â€¡Å’Ã£â‚¬â€šÃ¦â€Â¹Ã¥Å Â¨Ã¤Â¼Å¡Ã§Â«â€¹Ã¥Ë†Â»Ã¤Â½Å“Ã§â€Â¨Ã¥Ë†Â°Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡Ã¯Â¼Å’Ã¤Â¸Å Ã©ÂÂ¢Ã§Å¡â€žÃ©Â¢â€žÃ¨Â§Ë†Ã¦ËœÂ¯Ã§Å“Å¸Ã¥Â®Å¾Ã§Å¡â€žÃ¯Â¼Å’Ã¤Â¸ÂÃ¦ËœÂ¯Ã§Â¤ÂºÃ¦â€žÂÃ¥â€ºÂ¾Ã£â‚¬â€š',
+      'settings.appearance': 'Ã¥Â¤â€“Ã¨Â§â€š',
+      'settings.behaviour': 'Ã¨Â¡Å’Ã¤Â¸Âº',
+      'settings.size': 'Ã¥Â°ÂºÃ¥Â¯Â¸',
+      'settings.theme': 'Ã©â€¦ÂÃ¨â€°Â²',
+      'settings.fx': 'Ã¦â€¢Â´Ã¦ÂÂ¡Ã§â€°Â¹Ã¦â€¢Ë†',
+      'settings.pixel': 'Ã¤Â½Å½Ã¥Â¸Â§Ã§Å½â€¡',
+      'settings.lane': 'Ã¦ÂµÂÃ¥Å Â¨Ã¦â€¢Ë†Ã¦Å¾Å“',
+      'settings.anchor': 'Ã¥ÂÂ¡Ã§â€°â€¡Ã¤Â½ÂÃ§Â½Â®',
+      'settings.width': 'Ã¥Â®Â½Ã¥ÂºÂ¦',
+      'settings.height': 'Ã©Â«ËœÃ¥ÂºÂ¦',
+      'settings.step.down': 'Ã©â„¢ÂÃ¤Â½Å½Ã¤Â¸â‚¬Ã¦Â¡Â£',
+      'settings.step.up': 'Ã¦ÂÂÃ©Â«ËœÃ¤Â¸â‚¬Ã¦Â¡Â£',
+      'settings.reset': 'Ã¦ÂÂ¢Ã¥Â¤ÂÃ©Â»ËœÃ¨Â®Â¤',
+      'settings.reset.hint': 'Ã©â€¦ÂÃ¨â€°Â²Ã£â‚¬ÂÃ§â€°Â¹Ã¦â€¢Ë†Ã£â‚¬ÂÃ¦ÂµÂÃ¥Å Â¨Ã¦â€¢Ë†Ã¦Å¾Å“Ã£â‚¬ÂÃ¥ÂÂ¡Ã§â€°â€¡Ã¤Â½ÂÃ§Â½Â®Ã¥â€™Å’Ã¥Â°ÂºÃ¥Â¯Â¸',
+      'settings.preview.caption': 'Ã§Å Â¶Ã¦â‚¬ÂÃ¦ÂÂ¡',
+      'settings.preview.phrase': 'Ã¥Â®Æ’Ã¥Â°Â±Ã¦ËœÂ¯Ã¨Â¿â„¢Ã¤Â¹Ë†Ã¥Å Â¨Ã§Å¡â€ž',
+      'settings.softReset': 'è»Ÿé‡å•Ÿï¼ˆé‡æ–°è¼‰å…¥é é¢ï¼‰',
+      'settings.softReset.desc': 'é‡æ–°è¼‰å…¥ç”¨æˆ¶ç«¯æ¨¡çµ„è€Œä¸é—œé–‰æ‡‰ç”¨ç¨‹å¼ã€‚ç­‰åƒ¹æ–¼è»Ÿé‡å•Ÿã€‚',
+      'settings.accentColor': 'Ã©â€¦ÂÃ¨â€°Â² accent',
+      'settings.accentColor.green': 'Ã§Â»Â¿Ã¨â€°Â²',
       'settings.accentColor.amber': 'amber',
       'settings.accentColor.red': 'red',
     };
@@ -3720,7 +3720,7 @@ window.__ModuleLoader__.load({
     return { inject, apply };
   },
 });
-// --- accent‑color theme (optional, set via localStorage) ---
+// --- accentâ€‘color theme (optional, set via localStorage) ---
 (function () {
   const map = {
     green:   '#00e676',   // Context OK
@@ -3733,4 +3733,30 @@ window.__ModuleLoader__.load({
   if (choose) {
     document.documentElement.style.setProperty('--dsh-sb-accent', choose);
   }
+})();
+// --- Soft Reset (page reload) ---
+(function () {
+  const btn = document.createElement('button');
+  btn.id = 'soft-reset-btn';
+  btn.innerText = 'Soft Reset (reload page)';
+  btn.style.cssText = [
+    'position:fixed',
+    'bottom:20px',
+    'right:20px',
+    'z-index:9999',
+    'padding:6px 12px',
+    'background:#00e676',
+    'color:#000',
+    'border:none',
+    'border-radius:4px',
+    'cursor:pointer',
+    'font-family:inherit',
+    'font-size:12px',
+  ].join(';');
+  btn.onclick = () => {
+    if (confirm('Really soft‑reset (reload the client module)?')) {
+      window.location.reload();
+    }
+  };
+  document.body.appendChild(btn);
 })();
