@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 Notable changes, newest first. This project uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) structure and does not yet follow semantic versioning â€” the package version tracks the bundle, and a user-visible change bumps the minor.
 
@@ -94,3 +94,11 @@ Switchable in **Settings â†’ Plugins â†’ model ribbon**; `localStorage
 ### Removed
 
 - The diving-whale lane, superseded by the highway.
+
+### Added — user‑friendly highlights
+Updated **README.md** with a new **“Highlights 🌟”** section that includes:
+- **Color your harness** (Vaziri Persian font)
+- **Highlight what matters** (color‑coded, bold context thresholds)
+- **One‑click soft restart** (Soft Reset button)
+- **Fully customizable accent** (green/amber/red via localStorage)
+- A concise **“Why you’ll love it”** bullet list
