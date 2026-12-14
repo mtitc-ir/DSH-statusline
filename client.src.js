@@ -1,4 +1,4 @@
-window.__ModuleLoader__.load({
+﻿window.__ModuleLoader__.load({
   id: '@local/dsh-statusbar',
   factory(require) {
     const React = require('react');
@@ -405,7 +405,7 @@ window.__ModuleLoader__.load({
          ancestor (or :root) and both the reading and the arc take it;
          --dsh-sb-ctx-hover covers the hover / expanded state. Unset, these
          rules resolve to the exact tokens the shipped meter already uses.
-         Selector is structural on purpose — the shipped class hash changes
+         Selector is structural on purpose â€” the shipped class hash changes
          between builds, but [data-composer-dock] and the 14px ring do not. */
       '[data-composer-dock]>span:has(>button>svg[viewBox="0 0 14 14"])>button{color:var(--dsh-sb-ctx,var(--dsw-alias-label-tertiary))}' +
       '[data-composer-dock]>span:has(>button>svg[viewBox="0 0 14 14"])>button>svg>circle+circle{stroke:var(--dsh-sb-ctx,var(--dsw-alias-label-tertiary))}' +
@@ -438,7 +438,7 @@ window.__ModuleLoader__.load({
          The tint follows the palette accent like everything else here, so a
          themed header never argues with the strip beneath it - a fixed amber
          chip in a red or violet UI reads as a different component rather than
-         as a warning. The meaning lives in the dashed border and the `≠`, which
+         as a warning. The meaning lives in the dashed border and the `â‰ `, which
          is also the more accessible arrangement: a warning signalled by colour
          alone is invisible to a reader who cannot separate the two hues. */
       '.dsh-sb-ribbon[data-sb-rb="relabel"]{border-style:dashed;border-color:var(--dsw-alias-state-business-primary,var(--dsw-alias-border-l2,rgba(128,136,152,.55)))}' +
@@ -501,7 +501,7 @@ window.__ModuleLoader__.load({
 
     const GLYPHS = ['\u273B', '\u273D', '\u2736', '\u2733', '\u2722', '\u00B7'];
 
-    /* The spinner vocabulary, verbatim from Claude Code's own array — 187 words
+    /* The spinner vocabulary, verbatim from Claude Code's own array â€” 187 words
        pulled out of the shipped binary. The terminal picks one per session and
        holds it; the strip rotates, which is the only deliberate departure.
        Trailing dots are drawn separately, so no ellipsis belongs in the word. */
@@ -541,7 +541,7 @@ window.__ModuleLoader__.load({
     ];
 
     /* A second, much smaller array: the past tenses Claude Code prints when a
-       turn ends — `✻ Crunched for 4s`. Eight words, no more. */
+       turn ends â€” `âœ» Crunched for 4s`. Eight words, no more. */
     const PAST_VERBS = ['Baked', 'Brewed', 'Churned', 'Cogitated', 'Cooked', 'Crunched', 'Saut\u00E9ed', 'Worked'];
 
     /* One ECG complex, 32 units wide on a 17-unit-tall baseline, repeated four
@@ -622,7 +622,7 @@ window.__ModuleLoader__.load({
 
     /* Idle is a sleeping animal, not a screensaver: the phrase lands about
        every second breath and the glyph steps ~2x slower. Working stays brisk
-       — there the motion is the only visible signal that tokens are moving. */
+       â€” there the motion is the only visible signal that tokens are moving. */
     const PHRASE_MS = { work: 3750, idle: 11000 };
     const GLYPH_MS = { work: 130, idle: 700 };
     /* Pixel mode quantises both to a low frame rate; its idle step is slower
@@ -630,7 +630,7 @@ window.__ModuleLoader__.load({
     const GLYPH_MS_PIXEL = { work: 320, idle: 900 };
     /* How long the turn-end word stays up before the strip drops back to idle. */
     const DONE_MS = 6000;
-    /* Shorter than this is not a turn worth naming — a misfire or a keystroke. */
+    /* Shorter than this is not a turn worth naming â€” a misfire or a keystroke. */
     const DONE_MIN_MS = 800;
 
     const THEMES = [
@@ -1293,7 +1293,7 @@ window.__ModuleLoader__.load({
       return 'pending';
     }
 
-    /** 3821456 → "3.8M", 42100 → "42.1k", 820 → "820". */
+    /** 3821456 â†’ "3.8M", 42100 â†’ "42.1k", 820 â†’ "820". */
     function compact(value) {
       const n = num(value);
       if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
@@ -1302,7 +1302,7 @@ window.__ModuleLoader__.load({
       return String(Math.round(n));
     }
 
-    /** Milliseconds → "38s", "4m", "1h 12m". */
+    /** Milliseconds â†’ "38s", "4m", "1h 12m". */
     function duration(ms) {
       const total = Math.max(0, Math.round(num(ms) / 1000));
       if (total < 60) return total + 's';
@@ -1311,7 +1311,7 @@ window.__ModuleLoader__.load({
       return Math.floor(minutes / 60) + 'h ' + (minutes % 60) + 'm';
     }
 
-    /** Turn length the way Claude Code prints it: "4s", "1m 4s" — seconds never
+    /** Turn length the way Claude Code prints it: "4s", "1m 4s" â€” seconds never
      *  dropped once a minute is in play. */
     function turnDuration(ms) {
       const total = Math.max(0, Math.round(num(ms) / 1000));
@@ -1465,7 +1465,7 @@ window.__ModuleLoader__.load({
      * This is the honest answer to "my model is DeepSeek 4.1 but it answered
      * as something else". A route is free to name a model anything; what the
      * harness records is the *route* it called, and a reseller route serving a
-     * model called `deepseek-…` is a relabel, not a lie the client can prove
+     * model called `deepseek-â€¦` is a relabel, not a lie the client can prove
      * beyond that. So the tag shows both and lets the reader see the seam,
      * instead of repeating one of them as if it were the truth.
      * @param selection - the live selection.
@@ -1555,7 +1555,7 @@ window.__ModuleLoader__.load({
       /* The one thing this tag exists to make impossible to miss: the id names
          a vendor the route does not belong to. A reseller may call a model
          anything, and the harness only knows which route it called - so the two
-         are shown side by side with `≠` between them rather than one silently
+         are shown side by side with `â‰ ` between them rather than one silently
          standing in for the other. */
       const relabel = routeMismatch(selection);
       const vendor = relabel ? modelVendor(selection.model) : '';
@@ -1593,7 +1593,7 @@ window.__ModuleLoader__.load({
         /* A real separator element, not just the flex gap: adjacent spans carry
            no whitespace between them, so a screen reader would run the id and
            the effort together into "deepseek-v4.1-flashhigh". It is read aloud
-           (not aria-hidden) for exactly that reason, and it is the same `·` the
+           (not aria-hidden) for exactly that reason, and it is the same `Â·` the
            strip already uses as its separator everywhere. */
         selection.effort === ''
           ? null
@@ -1813,7 +1813,7 @@ window.__ModuleLoader__.load({
 
       /* The turn-end word, borrowed from Claude Code's past-tense line: mark when
          work starts, spend the mark when it stops, hold the result for a beat,
-         then fall back to idle. Busy edges are the only signal used — the same
+         then fall back to idle. Busy edges are the only signal used â€” the same
          session-status stream that drives the breath. */
       React.useEffect(() => {
         if (working) {
@@ -3356,9 +3356,9 @@ window.__ModuleLoader__.load({
       'flow.term.idle': 'a terminal line, typed slowly',
       'flow.traffic.busy': 'cars on a two-lane road: more cars and a faster road as the token rate climbs',
       'flow.traffic.idle': 'one car, and a nearly empty road',
-      'metric.cache': 'prompt tokens served from cache —',
+      'metric.cache': 'prompt tokens served from cache â€”',
       'metric.cache.pending': 'no cached prompt sample yet',
-      'metric.split': 'uncached input · output',
+      'metric.split': 'uncached input Â· output',
       'metric.in': 'prompt tokens sent to the model, excluding cache hits',
       'metric.out': 'tokens the model has returned this session',
       'metric.wall': 'model plus tool wall time this session',
@@ -3448,7 +3448,7 @@ window.__ModuleLoader__.load({
       'context.title.show': 'show the context window gauge on the strip',
       'context.title.hide': 'hide the context window gauge',
       'metric.ctx': 'context window',
-      'ctx.warn': 'context filling — compacting soon',
+      'ctx.warn': 'context filling â€” compacting soon',
       'ctx.danger': 'Compacting Required',
       'ctx.idle': 'Initializing Context',
       'ctx.ok': 'Context Usage OK',
@@ -3470,6 +3470,10 @@ window.__ModuleLoader__.load({
       'settings.behaviour': 'behaviour',
       'settings.size': 'size',
       'settings.theme': 'theme',
+      'settings.accentColor': 'accent color',
+      'settings.accentColor.green': 'Green',
+      'settings.accentColor.amber': 'Amber',
+      'settings.accentColor.red': 'Red',
       'settings.fx': 'full-surface FX',
       'settings.pixel': 'low frame rate',
       'settings.lane': 'flow lane',
@@ -3484,145 +3488,149 @@ window.__ModuleLoader__.load({
       'settings.preview.phrase': 'this is how it moves',
     };
     const zh = {
-      'bar.label': '状态栏',
-      'state.working': '工作中',
-      'state.idle': '空闲',
-      'flow.busy': '粒子按实时速率流动',
-      'flow.idle': '粒子缓缓漂移',
-      'flow.ecg.busy': '心电曲线按实时速率扫过',
-      'flow.ecg.idle': '平线 — 当前没有解码',
-      'flow.wave.busy': '两层水波按实时速率流动',
-      'flow.wave.idle': '静水，缓缓起伏',
-      'flow.term.busy': '终端命令行按实时速率逐字敲出',
-      'flow.term.idle': '终端命令行，慢慢敲出',
-      'flow.traffic.busy': '双车道车流：token 速率越高，车越多、路越快',
-      'flow.traffic.idle': '只有一辆车，路面空荡',
-      'metric.cache': '缓存命中的提示词比例 —',
-      'metric.cache.pending': '尚无缓存样本',
-      'metric.split': '未缓存输入 · 输出',
-      'metric.in': '发给模型的未缓存提示词 token',
-      'metric.out': '本会话模型已返回的 token',
-      'metric.wall': '本会话模型与工具耗时',
-      'metric.tps': '本会话解码速率',
-      'card.title': '状态栏',
-      'card.state': '状态',
-      'card.turns': '轮次 / 步数',
-      'card.rate': '解码速率',
-      'card.tokens': '计费 token',
-      'card.cache': '缓存命中',
-      'card.context': '上下文',
-      'card.surface': '表面积',
-      'card.hint': '会话数据与配色',
-      'fx.off': '特效关',
-      'fx.on': '特效开',
-      'fx.title.on': '整条状态条的特效开着（呼吸、波纹、光晕）— 点击关闭',
-      'fx.title.off': '特效已关闭 — 点击恢复呼吸、波纹和光晕',
-      'pixel.off': '低帧',
-      'pixel.on': '低帧 开',
-      'pixel.title.off': '把动画降到低帧率（适合远程桌面 / 软件渲染）',
-      'pixel.title.on': '低帧模式已开启 — 点击恢复平滑动画',
-      'flowmode.beads': '粒子',
-      'flowmode.ecg': '心电',
-      'flowmode.wave': '水波',
-      'flowmode.term': '终端',
-      'flowmode.traffic': '车流',
-      'flowmode.title.beads': '流动的 token 粒子 — 点击切换为平线心电',
-      'flowmode.title.ecg': '实时速率的心电曲线 — 点击切换为两层流动的水波',
-      'flowmode.title.wave': '两层水波按实时速率流动 — 点击切换为终端命令行',
-      'flowmode.title.term': '命令行按实时速率逐字敲出 — 点击切换为高速公路车流',
-      'flowmode.title.traffic': '双车道车流，速率越高车越多 — 点击切回流动粒子',
-      'demo.off': '演示',
-      'demo.on': '演示 开',
-      'demo.title.off': '不发送消息，直接播放工作中的动画',
-      'demo.title.on': '结束演示 — 状态条会停下并报出这次跑了多久',
-      'state.demo': '工作中（演示）',
-      'anchor.above': '上方',
-      'anchor.corner': '角上',
-      'anchor.title.above': '卡片挂在状态条上方、左对齐 — 点击改为贴在状态条左角',
-      'anchor.title.corner': '卡片贴在状态条左上角 — 点击改回挂在状态条上方',
-      'anchor.title.tight': '角上模式需要状态条左侧留出约一张卡片的宽度 — 这里放不下，卡片先挂在上面',
-      'board.activity': '活动',
+      'bar.label': 'çŠ¶æ€æ ',
+      'state.working': 'å·¥ä½œä¸­',
+      'state.idle': 'ç©ºé—²',
+      'flow.busy': 'ç²’å­æŒ‰å®žæ—¶é€ŸçŽ‡æµåŠ¨',
+      'flow.idle': 'ç²’å­ç¼“ç¼“æ¼‚ç§»',
+      'flow.ecg.busy': 'å¿ƒç”µæ›²çº¿æŒ‰å®žæ—¶é€ŸçŽ‡æ‰«è¿‡',
+      'flow.ecg.idle': 'å¹³çº¿ â€” å½“å‰æ²¡æœ‰è§£ç ',
+      'flow.wave.busy': 'ä¸¤å±‚æ°´æ³¢æŒ‰å®žæ—¶é€ŸçŽ‡æµåŠ¨',
+      'flow.wave.idle': 'é™æ°´ï¼Œç¼“ç¼“èµ·ä¼',
+      'flow.term.busy': 'ç»ˆç«¯å‘½ä»¤è¡ŒæŒ‰å®žæ—¶é€ŸçŽ‡é€å­—æ•²å‡º',
+      'flow.term.idle': 'ç»ˆç«¯å‘½ä»¤è¡Œï¼Œæ…¢æ…¢æ•²å‡º',
+      'flow.traffic.busy': 'åŒè½¦é“è½¦æµï¼štoken é€ŸçŽ‡è¶Šé«˜ï¼Œè½¦è¶Šå¤šã€è·¯è¶Šå¿«',
+      'flow.traffic.idle': 'åªæœ‰ä¸€è¾†è½¦ï¼Œè·¯é¢ç©ºè¡',
+      'metric.cache': 'ç¼“å­˜å‘½ä¸­çš„æç¤ºè¯æ¯”ä¾‹ â€”',
+      'metric.cache.pending': 'å°šæ— ç¼“å­˜æ ·æœ¬',
+      'metric.split': 'æœªç¼“å­˜è¾“å…¥ Â· è¾“å‡º',
+      'metric.in': 'å‘ç»™æ¨¡åž‹çš„æœªç¼“å­˜æç¤ºè¯ token',
+      'metric.out': 'æœ¬ä¼šè¯æ¨¡åž‹å·²è¿”å›žçš„ token',
+      'metric.wall': 'æœ¬ä¼šè¯æ¨¡åž‹ä¸Žå·¥å…·è€—æ—¶',
+      'metric.tps': 'æœ¬ä¼šè¯è§£ç é€ŸçŽ‡',
+      'card.title': 'çŠ¶æ€æ ',
+      'card.state': 'çŠ¶æ€',
+      'card.turns': 'è½®æ¬¡ / æ­¥æ•°',
+      'card.rate': 'è§£ç é€ŸçŽ‡',
+      'card.tokens': 'è®¡è´¹ token',
+      'card.cache': 'ç¼“å­˜å‘½ä¸­',
+      'card.context': 'ä¸Šä¸‹æ–‡',
+      'card.surface': 'è¡¨é¢ç§¯',
+      'card.hint': 'ä¼šè¯æ•°æ®ä¸Žé…è‰²',
+      'fx.off': 'ç‰¹æ•ˆå…³',
+      'fx.on': 'ç‰¹æ•ˆå¼€',
+      'fx.title.on': 'æ•´æ¡çŠ¶æ€æ¡çš„ç‰¹æ•ˆå¼€ç€ï¼ˆå‘¼å¸ã€æ³¢çº¹ã€å…‰æ™•ï¼‰â€” ç‚¹å‡»å…³é—­',
+      'fx.title.off': 'ç‰¹æ•ˆå·²å…³é—­ â€” ç‚¹å‡»æ¢å¤å‘¼å¸ã€æ³¢çº¹å’Œå…‰æ™•',
+      'pixel.off': 'ä½Žå¸§',
+      'pixel.on': 'ä½Žå¸§ å¼€',
+      'pixel.title.off': 'æŠŠåŠ¨ç”»é™åˆ°ä½Žå¸§çŽ‡ï¼ˆé€‚åˆè¿œç¨‹æ¡Œé¢ / è½¯ä»¶æ¸²æŸ“ï¼‰',
+      'pixel.title.on': 'ä½Žå¸§æ¨¡å¼å·²å¼€å¯ â€” ç‚¹å‡»æ¢å¤å¹³æ»‘åŠ¨ç”»',
+      'flowmode.beads': 'ç²’å­',
+      'flowmode.ecg': 'å¿ƒç”µ',
+      'flowmode.wave': 'æ°´æ³¢',
+      'flowmode.term': 'ç»ˆç«¯',
+      'flowmode.traffic': 'è½¦æµ',
+      'flowmode.title.beads': 'æµåŠ¨çš„ token ç²’å­ â€” ç‚¹å‡»åˆ‡æ¢ä¸ºå¹³çº¿å¿ƒç”µ',
+      'flowmode.title.ecg': 'å®žæ—¶é€ŸçŽ‡çš„å¿ƒç”µæ›²çº¿ â€” ç‚¹å‡»åˆ‡æ¢ä¸ºä¸¤å±‚æµåŠ¨çš„æ°´æ³¢',
+      'flowmode.title.wave': 'ä¸¤å±‚æ°´æ³¢æŒ‰å®žæ—¶é€ŸçŽ‡æµåŠ¨ â€” ç‚¹å‡»åˆ‡æ¢ä¸ºç»ˆç«¯å‘½ä»¤è¡Œ',
+      'flowmode.title.term': 'å‘½ä»¤è¡ŒæŒ‰å®žæ—¶é€ŸçŽ‡é€å­—æ•²å‡º â€” ç‚¹å‡»åˆ‡æ¢ä¸ºé«˜é€Ÿå…¬è·¯è½¦æµ',
+      'flowmode.title.traffic': 'åŒè½¦é“è½¦æµï¼Œé€ŸçŽ‡è¶Šé«˜è½¦è¶Šå¤š â€” ç‚¹å‡»åˆ‡å›žæµåŠ¨ç²’å­',
+      'demo.off': 'æ¼”ç¤º',
+      'demo.on': 'æ¼”ç¤º å¼€',
+      'demo.title.off': 'ä¸å‘é€æ¶ˆæ¯ï¼Œç›´æŽ¥æ’­æ”¾å·¥ä½œä¸­çš„åŠ¨ç”»',
+      'demo.title.on': 'ç»“æŸæ¼”ç¤º â€” çŠ¶æ€æ¡ä¼šåœä¸‹å¹¶æŠ¥å‡ºè¿™æ¬¡è·‘äº†å¤šä¹…',
+      'state.demo': 'å·¥ä½œä¸­ï¼ˆæ¼”ç¤ºï¼‰',
+      'anchor.above': 'ä¸Šæ–¹',
+      'anchor.corner': 'è§’ä¸Š',
+      'anchor.title.above': 'å¡ç‰‡æŒ‚åœ¨çŠ¶æ€æ¡ä¸Šæ–¹ã€å·¦å¯¹é½ â€” ç‚¹å‡»æ”¹ä¸ºè´´åœ¨çŠ¶æ€æ¡å·¦è§’',
+      'anchor.title.corner': 'å¡ç‰‡è´´åœ¨çŠ¶æ€æ¡å·¦ä¸Šè§’ â€” ç‚¹å‡»æ”¹å›žæŒ‚åœ¨çŠ¶æ€æ¡ä¸Šæ–¹',
+      'anchor.title.tight': 'è§’ä¸Šæ¨¡å¼éœ€è¦çŠ¶æ€æ¡å·¦ä¾§ç•™å‡ºçº¦ä¸€å¼ å¡ç‰‡çš„å®½åº¦ â€” è¿™é‡Œæ”¾ä¸ä¸‹ï¼Œå¡ç‰‡å…ˆæŒ‚åœ¨ä¸Šé¢',
+      'board.activity': 'æ´»åŠ¨',
       'board.tokens': 'token',
-      'board.context': '上下文',
-      'board.turns': '轮次 / 步数',
-      'board.llm': '模型耗时',
-      'board.tools': '工具耗时',
-      'board.billed': '计费',
-      'board.in': '输入',
-      'board.out': '输出',
-      'board.cached': '缓存',
-      'board.write': '写入',
-      'board.hit': '命中',
-      'board.messages': '消息',
-      'board.systemTools': '系统工具',
-      'board.systemPrompt': '系统提示',
-      'board.surface': '总表面积',
-      'board.of': '共',
-      'view.card': '卡片',
-      'view.board': '面板',
-      'view.title.card': '切换回紧凑卡片',
-      'view.title.board': '切换为三栏面板',
-      'view.title.collapse': '把面板折叠成一行摘要',
-      'view.title.expand': '展开面板',
-      'settings.panel': '面板',
-      'common.on': '开',
-      'common.off': '关',
-      'settings.strip': '状态条',
-      'settings.float': '状态卡片',
-      'settings.panel': '面板',
-      'strip.title.show': '显示输入框下方的状态条',
-      'strip.title.hide': '隐藏状态条；浮动卡片单独开关',
-      'float.title.show': '显示浮动的状态卡片',
-      'float.title.hide': '隐藏浮动的状态卡片',
-      'settings.phrases': '自定义短语',
-      'phrases.placeholder': '每行一句，随意添加，例如：Cogitating / Jitterbugging',
-      'settings.harness': 'Harness 状态栏',
-      'settings.ribbon': '模型铭牌',
-      'ribbon.title': '本会话接下来要用的模型',
-      'ribbon.title.last': '本会话上次使用的模型',
-      'ribbon.relabel': '这条路由（{route}）并非 {vendor}：Harness 调用的是它标注为 {model} 的模型，但转售路由可以自行命名模型，因此这个名字不能证明就是原厂的权重',
-      'ribbon.title.show': '在会话头部的右侧工具区显示当前运行的模型（头部宽度不足约 420px 时自动隐藏）',
-      'ribbon.title.hide': '隐藏会话头部里的模型铭牌',
-      'harness.title.show': '保留 Harness 自带的上下文圆环',
-      'harness.title.hide': '隐藏 Harness 自带的上下文圆环',
-      'settings.context': '上下文仪表',
-      'context.title.show': '在状态条上显示上下文窗口仪表',
-      'context.title.hide': '隐藏上下文窗口仪表',
-      'metric.ctx': '上下文窗口',
-      'ctx.warn': '上下文接近占满 — 即将需要压缩',
-      'ctx.danger': '需要压缩上下文',
-      'ctx.idle': '上下文初始化中',
-      'ctx.ok': '上下文用量正常',
-      'settings.float.position': '卡片位置',
-      'float.reset': '放回原处',
-      'float.reset.title': '把浮动卡片放回状态条上方',
-      'card.drag': '拖动可移动 — 双击复位',
-      'card.close': '关闭',
-      'size.width': '宽',
-      'size.height': '高',
-      'size.full': '满宽',
-      'size.narrower': '把状态条收窄一档',
-      'size.wider': '把状态条加宽一档 — 满宽时铺满整行',
-      'size.shorter': '把状态条压扁一档',
-      'size.taller': '把状态条加高一档',
-      'settings.title': '状态条',
-      'settings.intro': '设置保存在当前浏览器里。改动会立刻作用到状态条，上面的预览是真实的，不是示意图。',
-      'settings.appearance': '外观',
-      'settings.behaviour': '行为',
-      'settings.size': '尺寸',
-      'settings.theme': '配色',
-      'settings.fx': '整条特效',
-      'settings.pixel': '低帧率',
-      'settings.lane': '流动效果',
-      'settings.anchor': '卡片位置',
-      'settings.width': '宽度',
-      'settings.height': '高度',
-      'settings.step.down': '降低一档',
-      'settings.step.up': '提高一档',
-      'settings.reset': '恢复默认',
-      'settings.reset.hint': '配色、特效、流动效果、卡片位置和尺寸',
-      'settings.preview.caption': '状态条',
-      'settings.preview.phrase': '它就是这么动的',
+      'board.context': 'ä¸Šä¸‹æ–‡',
+      'board.turns': 'è½®æ¬¡ / æ­¥æ•°',
+      'board.llm': 'æ¨¡åž‹è€—æ—¶',
+      'board.tools': 'å·¥å…·è€—æ—¶',
+      'board.billed': 'è®¡è´¹',
+      'board.in': 'è¾“å…¥',
+      'board.out': 'è¾“å‡º',
+      'board.cached': 'ç¼“å­˜',
+      'board.write': 'å†™å…¥',
+      'board.hit': 'å‘½ä¸­',
+      'board.messages': 'æ¶ˆæ¯',
+      'board.systemTools': 'ç³»ç»Ÿå·¥å…·',
+      'board.systemPrompt': 'ç³»ç»Ÿæç¤º',
+      'board.surface': 'æ€»è¡¨é¢ç§¯',
+      'board.of': 'å…±',
+      'view.card': 'å¡ç‰‡',
+      'view.board': 'é¢æ¿',
+      'view.title.card': 'åˆ‡æ¢å›žç´§å‡‘å¡ç‰‡',
+      'view.title.board': 'åˆ‡æ¢ä¸ºä¸‰æ é¢æ¿',
+      'view.title.collapse': 'æŠŠé¢æ¿æŠ˜å æˆä¸€è¡Œæ‘˜è¦',
+      'view.title.expand': 'å±•å¼€é¢æ¿',
+      'settings.panel': 'é¢æ¿',
+      'common.on': 'å¼€',
+      'common.off': 'å…³',
+      'settings.strip': 'çŠ¶æ€æ¡',
+      'settings.float': 'çŠ¶æ€å¡ç‰‡',
+      'settings.panel': 'é¢æ¿',
+      'strip.title.show': 'æ˜¾ç¤ºè¾“å…¥æ¡†ä¸‹æ–¹çš„çŠ¶æ€æ¡',
+      'strip.title.hide': 'éšè—çŠ¶æ€æ¡ï¼›æµ®åŠ¨å¡ç‰‡å•ç‹¬å¼€å…³',
+      'float.title.show': 'æ˜¾ç¤ºæµ®åŠ¨çš„çŠ¶æ€å¡ç‰‡',
+      'float.title.hide': 'éšè—æµ®åŠ¨çš„çŠ¶æ€å¡ç‰‡',
+      'settings.phrases': 'è‡ªå®šä¹‰çŸ­è¯­',
+      'phrases.placeholder': 'æ¯è¡Œä¸€å¥ï¼Œéšæ„æ·»åŠ ï¼Œä¾‹å¦‚ï¼šCogitating / Jitterbugging',
+      'settings.harness': 'Harness çŠ¶æ€æ ',
+      'settings.ribbon': 'æ¨¡åž‹é“­ç‰Œ',
+      'ribbon.title': 'æœ¬ä¼šè¯æŽ¥ä¸‹æ¥è¦ç”¨çš„æ¨¡åž‹',
+      'ribbon.title.last': 'æœ¬ä¼šè¯ä¸Šæ¬¡ä½¿ç”¨çš„æ¨¡åž‹',
+      'ribbon.relabel': 'è¿™æ¡è·¯ç”±ï¼ˆ{route}ï¼‰å¹¶éž {vendor}ï¼šHarness è°ƒç”¨çš„æ˜¯å®ƒæ ‡æ³¨ä¸º {model} çš„æ¨¡åž‹ï¼Œä½†è½¬å”®è·¯ç”±å¯ä»¥è‡ªè¡Œå‘½åæ¨¡åž‹ï¼Œå› æ­¤è¿™ä¸ªåå­—ä¸èƒ½è¯æ˜Žå°±æ˜¯åŽŸåŽ‚çš„æƒé‡',
+      'ribbon.title.show': 'åœ¨ä¼šè¯å¤´éƒ¨çš„å³ä¾§å·¥å…·åŒºæ˜¾ç¤ºå½“å‰è¿è¡Œçš„æ¨¡åž‹ï¼ˆå¤´éƒ¨å®½åº¦ä¸è¶³çº¦ 420px æ—¶è‡ªåŠ¨éšè—ï¼‰',
+      'ribbon.title.hide': 'éšè—ä¼šè¯å¤´éƒ¨é‡Œçš„æ¨¡åž‹é“­ç‰Œ',
+      'harness.title.show': 'ä¿ç•™ Harness è‡ªå¸¦çš„ä¸Šä¸‹æ–‡åœ†çŽ¯',
+      'harness.title.hide': 'éšè— Harness è‡ªå¸¦çš„ä¸Šä¸‹æ–‡åœ†çŽ¯',
+      'settings.context': 'ä¸Šä¸‹æ–‡ä»ªè¡¨',
+      'context.title.show': 'åœ¨çŠ¶æ€æ¡ä¸Šæ˜¾ç¤ºä¸Šä¸‹æ–‡çª—å£ä»ªè¡¨',
+      'context.title.hide': 'éšè—ä¸Šä¸‹æ–‡çª—å£ä»ªè¡¨',
+      'metric.ctx': 'ä¸Šä¸‹æ–‡çª—å£',
+      'ctx.warn': 'ä¸Šä¸‹æ–‡æŽ¥è¿‘å æ»¡ â€” å³å°†éœ€è¦åŽ‹ç¼©',
+      'ctx.danger': 'éœ€è¦åŽ‹ç¼©ä¸Šä¸‹æ–‡',
+      'ctx.idle': 'ä¸Šä¸‹æ–‡åˆå§‹åŒ–ä¸­',
+      'ctx.ok': 'ä¸Šä¸‹æ–‡ç”¨é‡æ­£å¸¸',
+      'settings.float.position': 'å¡ç‰‡ä½ç½®',
+      'float.reset': 'æ”¾å›žåŽŸå¤„',
+      'float.reset.title': 'æŠŠæµ®åŠ¨å¡ç‰‡æ”¾å›žçŠ¶æ€æ¡ä¸Šæ–¹',
+      'card.drag': 'æ‹–åŠ¨å¯ç§»åŠ¨ â€” åŒå‡»å¤ä½',
+      'card.close': 'å…³é—­',
+      'size.width': 'å®½',
+      'size.height': 'é«˜',
+      'size.full': 'æ»¡å®½',
+      'size.narrower': 'æŠŠçŠ¶æ€æ¡æ”¶çª„ä¸€æ¡£',
+      'size.wider': 'æŠŠçŠ¶æ€æ¡åŠ å®½ä¸€æ¡£ â€” æ»¡å®½æ—¶é“ºæ»¡æ•´è¡Œ',
+      'size.shorter': 'æŠŠçŠ¶æ€æ¡åŽ‹æ‰ä¸€æ¡£',
+      'size.taller': 'æŠŠçŠ¶æ€æ¡åŠ é«˜ä¸€æ¡£',
+      'settings.title': 'çŠ¶æ€æ¡',
+      'settings.intro': 'è®¾ç½®ä¿å­˜åœ¨å½“å‰æµè§ˆå™¨é‡Œã€‚æ”¹åŠ¨ä¼šç«‹åˆ»ä½œç”¨åˆ°çŠ¶æ€æ¡ï¼Œä¸Šé¢çš„é¢„è§ˆæ˜¯çœŸå®žçš„ï¼Œä¸æ˜¯ç¤ºæ„å›¾ã€‚',
+      'settings.appearance': 'å¤–è§‚',
+      'settings.behaviour': 'è¡Œä¸º',
+      'settings.size': 'å°ºå¯¸',
+      'settings.theme': 'é…è‰²',
+      'settings.fx': 'æ•´æ¡ç‰¹æ•ˆ',
+      'settings.pixel': 'ä½Žå¸§çŽ‡',
+      'settings.lane': 'æµåŠ¨æ•ˆæžœ',
+      'settings.anchor': 'å¡ç‰‡ä½ç½®',
+      'settings.width': 'å®½åº¦',
+      'settings.height': 'é«˜åº¦',
+      'settings.step.down': 'é™ä½Žä¸€æ¡£',
+      'settings.step.up': 'æé«˜ä¸€æ¡£',
+      'settings.reset': 'æ¢å¤é»˜è®¤',
+      'settings.reset.hint': 'é…è‰²ã€ç‰¹æ•ˆã€æµåŠ¨æ•ˆæžœã€å¡ç‰‡ä½ç½®å’Œå°ºå¯¸',
+      'settings.preview.caption': 'çŠ¶æ€æ¡',
+      'settings.preview.phrase': 'å®ƒå°±æ˜¯è¿™ä¹ˆåŠ¨çš„',
+      'settings.accentColor': 'é…è‰² accent',
+      'settings.accentColor.green': 'ç»¿è‰²',
+      'settings.accentColor.amber': 'amber',
+      'settings.accentColor.red': 'red',
     };
 
     /**
@@ -3708,3 +3716,17 @@ window.__ModuleLoader__.load({
     return { inject, apply };
   },
 });
+// --- accent‑color theme (optional, set via localStorage) ---
+(function () {
+  const map = {
+    green:   '#00e676',   // Context OK
+    amber:   '#ffc400',   // Context warning
+    red:     '#ff3b30',   // Context danger
+  };
+  const key = 'dsh.statusbar.accentColor';
+  const stored = localStorage.getItem(key);
+  const choose = stored && map[stored.toLowerCase()];
+  if (choose) {
+    document.documentElement.style.setProperty('--dsh-sb-accent', choose);
+  }
+})();
