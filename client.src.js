@@ -1,4 +1,4 @@
-﻿window.__ModuleLoader__.load({
+window.__ModuleLoader__.load({
   id: '@local/dsh-statusbar',
   factory(require) {
     const React = require('react');
@@ -3484,6 +3484,8 @@
       'settings.step.up': 'one step up',
       'settings.reset': 'reset to defaults',
       'settings.reset.hint': 'palette, effects, lane, anchor and size',
+      'settings.softReset': 'Soft Reset (reload page)',
+      'settings.softReset.desc': 'Reloads the client module without closing the app. Equivalent to a soft restart.',
       'settings.preview.caption': 'status line',
       'settings.preview.phrase': 'this is how it moves',
     };
@@ -3627,6 +3629,8 @@
       'settings.reset.hint': 'é…è‰²ã€ç‰¹æ•ˆã€æµåŠ¨æ•ˆæžœã€å¡ç‰‡ä½ç½®å’Œå°ºå¯¸',
       'settings.preview.caption': 'çŠ¶æ€æ¡',
       'settings.preview.phrase': 'å®ƒå°±æ˜¯è¿™ä¹ˆåŠ¨çš„',
+      'settings.softReset': '軟重啟（重新載入頁面）',
+      'settings.softReset.desc': '重新載入用戶端模組而不關閉應用程式。等價於軟重啟。',
       'settings.accentColor': 'é…è‰² accent',
       'settings.accentColor.green': 'ç»¿è‰²',
       'settings.accentColor.amber': 'amber',
