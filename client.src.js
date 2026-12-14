@@ -651,12 +651,14 @@ window.__ModuleLoader__.load({
 
     /* The harness's own accent aliases, shifted to follow the strip's palette.
        Only accent roles are listed - never a semantic one (error, warn, success,
-       danger) and never a background or label token. That is what makes this a
-       tint rather than a repaint: the page keeps every one of its own contrasts
-       and only the accent hue moves, so a warning stays a warning. */
+       danger), never a background, and never a neutral: `--dsw-alias-brand-primary`
+       and `--dsw-alias-brand-text` resolve to near-black / near-white, so writing
+       an accent into them would recolour body text, not accents. That restraint
+       is what makes this a tint rather than a repaint: the page keeps every one
+       of its own contrasts and only the accent hue moves. */
     const PAGE_TINT_VARS = [
-      '--dsw-alias-brand-primary',
-      '--dsw-alias-brand-text',
+      '--dsw-static-deepseek-450',
+      '--dsw-alias-brand-primary-new-colorprimary-new-color',
       '--dsw-alias-link',
       '--dsw-alias-border-selected',
       '--dsw-alias-interactive-bg-hover-accent',
@@ -691,8 +693,13 @@ window.__ModuleLoader__.load({
        module load, on every settings announcement and from the card's own theme
        button - one function, so the three paths cannot drift apart. */
     function syncPageTint() {
-      if (typeof document === 'undefined' || !document.documentElement) return;
-      const root = document.documentElement;
+      if (typeof document === 'undefined') return;
+      /* `body`, not `documentElement`: the harness defines its theme aliases on
+         the body rule, and a variable set on body wins over the same name
+         inherited from html. Writing to html looked correct and changed nothing -
+         which is exactly how this shipped broken once. */
+      const root = document.body || document.documentElement;
+      if (!root || !root.style) return;
       const on = readStored(STORE_PAGE_TINT, 'on') !== 'off';
       if (!on) {
         for (let i = 0; i < PAGE_TINT_VARS.length; i += 1) root.style.removeProperty(PAGE_TINT_VARS[i]);
@@ -3795,7 +3802,12 @@ window.__ModuleLoader__.load({
     }
 
     /* One tint at module load, before anything renders: the page follows the
-       stored palette even in a session where the strip itself is switched off. */
+       stored palette even in a session where the strip itself is switched off.
+       If the module runs before <body> exists there is nothing to write to yet,
+       so the same call is repeated once the document is parsed. */
+    if (typeof document !== 'undefined' && !document.body && document.addEventListener) {
+      document.addEventListener('DOMContentLoaded', syncPageTint, { once: true });
+    }
     syncPageTint();
 
     return { inject, apply };
